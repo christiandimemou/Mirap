@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Documents officiels" %}{% endblock %}
+{% block content %}
+{% trans "Documents officiels" as t %}
+{% include "partials/page_header.html" with title=t %}
+<section class="section"><div class="container">
+  <form class="filters" method="get">
+    <label>{% trans "Catégorie" %}<select name="categorie" data-autosubmit><option value="">{% trans "Toutes" %}</option>
+      {% for v, l in categories %}<option value="{{ v }}"{% if filters.categorie == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+    <label>{% trans "Année" %}<select name="annee" data-autosubmit><option value="">{% trans "Toutes" %}</option>
+      {% for y in years %}<option value="{{ y }}"{% if filters.annee == y|stringformat:'s' %} selected{% endif %}>{{ y }}</option>{% endfor %}</select></label>
+  </form>
+  <ul class="doc-list">{% for d in documents %}
+    <li><a href="{{ d.file.url }}" download>📄 {{ d.title }}</a> <span class="muted">{{ d.get_category_display }} · {{ d.year }}{% if d.size_label %} · PDF {{ d.size_label }}{% endif %}</span>{% if d.description %}<br><small>{{ d.description }}</small>{% endif %}</li>
+  {% empty %}<li class="empty">{% trans "Aucun document publié." %}</li>{% endfor %}</ul>
+</div></section>
+{% endblock %}

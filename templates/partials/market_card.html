@@ -1,0 +1,22 @@
+{% load i18n mirap_tags %}
+{# Carte « marché » : badge de type, statut, QR code, lieu, dates/récurrence, horaires, lien vers la fiche #}
+<article class="card market-card">
+  <div class="market-card__head">
+    <span class="market-card__badges">
+      {% type_badge market.market_type %}
+      {% if not compact_title %}{% include "partials/state_badge.html" with state=market.state label=market.state_label %}{% endif %}
+    </span>
+    <a class="market-card__qr" href="{% url 'marches:qr' market.slug %}" target="_blank" rel="noopener" title="{% trans 'QR code de la fiche (affiches)' %}">{% include "partials/icon.html" with name="qr" %}{% trans "QR code" %}</a>
+  </div>
+  <h3 class="market-card__title"><a href="{{ market.get_absolute_url }}">{% if compact_title %}{{ market.city.name }} — {{ market.site }}{% else %}{{ market.title }}{% endif %}</a></h3>
+  {% if not compact_title %}<p class="market-card__meta">{{ market.location_label }}</p>{% endif %}
+  <p class="market-card__meta">
+    {% if market.recurrence %}{{ market.recurrence }}
+    {% elif not market.end_date %}{% trans "Ouvert tous les jours" %}
+    {% elif market.end_date == market.start_date %}{{ market.start_date|date:"l j F Y"|capfirst }}
+    {% elif market.start_date.month == market.end_date.month %}{% blocktrans with start=market.start_date|date:"j" end=market.end_date|date:"j F Y" %}Du {{ start }} au {{ end }}{% endblocktrans %}
+    {% else %}{% blocktrans with start=market.start_date|date:"j F" end=market.end_date|date:"j F Y" %}Du {{ start }} au {{ end }}{% endblocktrans %}{% endif %}
+  </p>
+  {% if market.hours_label %}<p class="market-card__meta">{{ market.hours_label }}</p>{% endif %}
+  <a class="link-arrow" href="{{ market.get_absolute_url }}">{% trans "Voir la fiche du marché" %} →</a>
+</article>

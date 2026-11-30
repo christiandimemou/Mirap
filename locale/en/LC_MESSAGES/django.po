@@ -1,0 +1,2649 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MIRAP\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/marches/calendar.html:33
+#, python-format
+msgid "%(counter)s activité"
+msgid_plural "%(counter)s activités"
+msgstr[0] "%(counter)s activity"
+msgstr[1] "%(counter)s activities"
+
+#: templates/partenaires/index.html:8
+#, python-format
+msgid "%(counter)s partenaire référencé"
+msgid_plural "%(counter)s partenaires référencés"
+msgstr[0] "%(counter)s listed partner"
+msgstr[1] "%(counter)s listed partners"
+
+#: templates/core/search.html:14
+#, python-format
+msgid "%(counter)s résultat pour « %(q)s »"
+msgid_plural "%(counter)s résultats pour « %(q)s »"
+msgstr[0] "%(counter)s result for “%(q)s”"
+msgstr[1] "%(counter)s results for “%(q)s”"
+
+#: partenaires/forms.py:60
+#, python-format
+msgid "%(n)d fichiers maximum."
+msgstr "%(n)d files maximum."
+
+#: partenaires/admin.py:106
+msgid "%d partenaire(s) ajouté(s) à l'annuaire."
+msgstr "%d partner(s) added to the directory."
+
+#: core/admin_mixins.py:143
+msgid "%d élément(s) publié(s)."
+msgstr "%d item(s) published."
+
+#: core/admin_mixins.py:151
+msgid "%d élément(s) refusé(s)."
+msgstr "%d item(s) rejected."
+
+#: core/admin_mixins.py:132
+msgid "%d élément(s) soumis à validation."
+msgstr "%d item(s) submitted for approval."
+
+#: partenaires/models.py:92
+msgid "accepte d'apparaître dans l'annuaire"
+msgstr "agrees to appear in the directory"
+
+#: partenaires/models.py:91
+msgid "accepte le traitement des données"
+msgstr "accepts data processing"
+
+#: partenaires/models.py:90
+msgid "accepte les conditions"
+msgstr "accepts the terms"
+
+#: partenaires/admin.py:78
+msgid "Accepter et informer le candidat"
+msgstr "Accept and notify the applicant"
+
+#: partenaires/models.py:72
+msgid "Acceptée"
+msgstr "Accepted"
+
+#: partenaires/models.py:42
+msgid "accord de publication"
+msgstr "publication consent"
+
+#: templates/core/sitemap.html:8 templates/partials/header.html:38
+msgid "Accueil"
+msgstr "Home"
+
+#: partenaires/views.py:67
+msgid "Accusé de réception — candidature de partenariat MIRAP"
+msgstr "Acknowledgement of receipt — MIRAP partnership application"
+
+#: core/views.py:165
+msgid "Accusé de réception — MIRAP"
+msgstr "Acknowledgement of receipt — MIRAP"
+
+#: produits/models.py:41
+msgid "actif"
+msgstr "active"
+
+#: core/models.py:208
+msgid "active"
+msgstr "active"
+
+#: templates/partenaires/conditions.html:11
+msgid "Activité légalement identifiée : pièce d'identité ou statut de la coopérative / GIC ; RCCM et NIU pour les entreprises."
+msgstr "Legally registered activity: ID card or cooperative / CIG articles; trade register (RCCM) and tax number (NIU) for companies."
+
+#: templates/partials/mini_calendar.html:21
+msgid "activité(s)"
+msgstr "activity(ies)"
+
+#: templates/marches/calendar.html:50
+msgid "Activités du mois"
+msgstr "This month's activities"
+
+#: templates/core/home.html:111
+msgid "Activités en cours et à venir"
+msgstr "Current and upcoming activities"
+
+#: mirap/urls.py:24
+msgid "actualites/"
+msgstr "news/"
+
+#: actualites/models.py:27
+msgid "Actualité"
+msgstr "News"
+
+#: actualites/models.py:47
+msgid "actualité / communiqué"
+msgstr "news item / press release"
+
+#: templates/actualites/communiques.html:5 templates/actualites/detail.html:10 templates/core/search.html:17
+msgid "Actualités"
+msgstr "News"
+
+#: templates/actualites/list.html:3 templates/actualites/list.html:5 templates/partials/header.html:77
+msgid "Actualités et communiqués"
+msgstr "News and press releases"
+
+#: actualites/models.py:48
+msgid "actualités et communiqués"
+msgstr "news and press releases"
+
+#: actualites/apps.py:8
+msgid "Actualités et médias"
+msgstr "News and media"
+
+#: partenaires/models.py:185
+msgid "Additif"
+msgstr "Addendum"
+
+#: templates/core/institution/director_word.html:12
+msgid "Administrateur"
+msgstr "Administrator"
+
+#: templates/core/institution/index.html:13
+msgid "Administrateur, Comité de gestion, tutelles, implantations"
+msgstr "Administrator, Management Committee, supervisory ministries, offices"
+
+#: core/admin.py:11
+msgid "Administration MIRAP"
+msgstr "MIRAP administration"
+
+#: core/models.py:157
+msgid "adresse"
+msgstr "address"
+
+#: core/models.py:107
+msgid "adresse du siège"
+msgstr "head office address"
+
+#: core/admin.py:48
+msgid "Affichée"
+msgstr "Displayed"
+
+#: templates/core/home.html:111
+msgid "Agenda"
+msgstr "Agenda"
+
+#: templates/marches/detail.html:63
+msgid "Ajouter à mon agenda"
+msgstr "Add to my calendar"
+
+#: actualites/models.py:108
+msgid "album photo"
+msgstr "photo album"
+
+#: templates/actualites/mediatheque.html:8
+msgid "Albums photo"
+msgstr "Photo albums"
+
+#: actualites/models.py:109
+msgid "albums photo"
+msgstr "photo albums"
+
+#: core/models.py:218
+msgid "alerte"
+msgstr "alert"
+
+#: core/models.py:219
+msgid "alertes"
+msgstr "alerts"
+
+#: templates/base.html:37
+msgid "Aller au contenu"
+msgstr "Skip to content"
+
+#: partenaires/urls.py:10
+msgid "annuaire/"
+msgstr "directory/"
+
+#: templates/actualites/documents.html:11
+msgid "Année"
+msgstr "Year"
+
+#: actualites/models.py:72
+msgid "année"
+msgstr "year"
+
+#: partenaires/models.py:157
+msgid "appel d'offres / avis"
+msgstr "tender / notice"
+
+#: templates/core/sitemap.html:23 templates/partenaires/index.html:11 templates/partenaires/tender_detail.html:5
+msgid "Appels d'offres et avis"
+msgstr "Tenders and notices"
+
+#: partenaires/models.py:158
+msgid "appels d'offres et avis"
+msgstr "tenders and notices"
+
+#: partenaires/urls.py:14
+msgid "appels-d-offres/"
+msgstr "tenders/"
+
+#: partenaires/urls.py:15
+msgid "appels-d-offres/<slug:slug>/"
+msgstr "tenders/<slug:slug>/"
+
+#: actualites/models.py:22
+msgid "Approvisionnement"
+msgstr "Supply"
+
+#: templates/emails/application_decision.txt:3
+#, python-format
+msgid "Après étude, votre candidature de partenariat (%(ref)s) n'a pas pu être retenue pour le moment."
+msgstr "After review, your partnership application (%(ref)s) could not be accepted at this time."
+
+#: templates/actualites/communiques.html:14
+msgid "Archive des alertes"
+msgstr "Alert archive"
+
+#: core/models.py:193
+msgid "Attention"
+msgstr "Warning"
+
+#: partenaires/models.py:145
+msgid "Attribué"
+msgstr "Awarded"
+
+#: partenaires/models.py:153
+msgid "attribué"
+msgstr "awarded"
+
+#: templates/core/home.html:60
+msgid "Au meilleur prix"
+msgstr "At the best price"
+
+#: templates/core/home.html:21
+msgid "Au plus près des ménages"
+msgstr "Close to households"
+
+#: templates/actualites/mediatheque.html:11
+msgid "Aucun album publié."
+msgstr "No album published."
+
+#: templates/partenaires/tender_list.html:16
+msgid "Aucun avis publié."
+msgstr "No notice published."
+
+#: templates/actualites/communiques.html:11
+msgid "Aucun communiqué."
+msgstr "No press release."
+
+#: templates/actualites/documents.html:16
+msgid "Aucun document publié."
+msgstr "No document published."
+
+#: templates/partenaires/tender_detail.html:16
+msgid "Aucun document."
+msgstr "No document."
+
+#: templates/core/home.html:102
+msgid "Aucun marché annoncé ce mois-ci pour le moment."
+msgstr "No market announced this month yet."
+
+#: templates/marches/index.html:20 templates/produits/product_detail.html:32
+msgid "Aucun marché annoncé."
+msgstr "No market announced."
+
+#: templates/marches/index.html:34 templates/marches/type_list.html:13
+msgid "Aucun marché ne correspond à ces critères."
+msgstr "No market matches these criteria."
+
+#: templates/partenaires/directory.html:25
+msgid "Aucun partenaire ne correspond à ces critères."
+msgstr "No partner matches these criteria."
+
+#: templates/marches/map.html:39
+msgid "Aucun point de vente trouvé."
+msgstr "No sales point found."
+
+#: templates/core/home.html:84 templates/produits/price_list.html:22
+msgid "Aucun prix publié pour ces critères."
+msgstr "No price published for these criteria."
+
+#: templates/produits/product_detail.html:20
+msgid "Aucun prix publié."
+msgstr "No price published."
+
+#: templates/marches/calendar.html:51
+msgid "Aucune activité ce mois-ci."
+msgstr "No activity this month."
+
+#: templates/core/home.html:123
+msgid "Aucune activité programmée."
+msgstr "No activity scheduled."
+
+#: templates/core/home.html:144
+msgid "Aucune actualité publiée."
+msgstr "No news published."
+
+#: templates/actualites/list.html:15
+msgid "Aucune actualité."
+msgstr "No news."
+
+#: templates/actualites/communiques.html:15
+msgid "Aucune alerte archivée."
+msgstr "No archived alert."
+
+#: templates/core/faq.html:15
+msgid "Aucune question publiée pour le moment."
+msgstr "No question published yet."
+
+#: templates/actualites/factchecks.html:10
+msgid "Aucune vérification publiée."
+msgstr "No fact-check published."
+
+#: core/models.py:63
+msgid "auteur"
+msgstr "author"
+
+#: templates/marches/map.html:17
+msgid "Autour de moi"
+msgstr "Near me"
+
+#: core/models.py:357 actualites/models.py:68
+msgid "Autre"
+msgstr "Other"
+
+#: templates/marches/detail.html:71
+msgid "Autres marchés de ce type"
+msgstr "Other markets of this type"
+
+#: partenaires/models.py:34
+msgid "autres produits"
+msgstr "other products"
+
+#: templates/partenaires/index.html:9
+msgid "Avantages, engagements, conditions et inscription en ligne"
+msgstr "Benefits, commitments, requirements and online application"
+
+#: templates/partenaires/index.html:11
+msgid "Avis aux fournisseurs et prestataires"
+msgstr "Notices for suppliers and service providers"
+
+#: marches/admin.py:24
+msgid "Badge"
+msgstr "Badge"
+
+#: core/models.py:312
+msgid "biographie"
+msgstr "biography"
+
+#: templates/emails/application_ack.txt:1 templates/emails/application_decision.txt:1 templates/emails/contact_ack.txt:1
+#, python-format
+msgid "Bonjour %(name)s,"
+msgstr "Dear %(name)s,"
+
+#: core/models.py:53
+msgid "Brouillon"
+msgstr "Draft"
+
+#: templates/core/sitemap.html:18 templates/partials/header.html:63
+msgid "Calendrier"
+msgstr "Calendar"
+
+#: templates/partials/mini_calendar.html:6
+msgid "Calendrier complet"
+msgstr "Full calendar"
+
+#: templates/marches/calendar.html:3 templates/marches/calendar.html:5
+msgid "Calendrier des activités"
+msgstr "Activity calendar"
+
+#: marches/urls.py:10
+msgid "calendrier/"
+msgstr "calendar/"
+
+#: templates/partenaires/apply_done.html:3
+msgid "Candidature envoyée"
+msgstr "Application sent"
+
+#: partenaires/models.py:108
+msgid "candidature partenaire"
+msgstr "partner application"
+
+#: partenaires/models.py:109
+msgid "candidatures partenaires"
+msgstr "partner applications"
+
+#: templates/partenaires/conditions.html:13
+msgid "Capacité d'approvisionnement régulière."
+msgstr "Regular supply capacity."
+
+#: templates/marches/map.html:21
+msgid "Carte"
+msgstr "Map"
+
+#: templates/core/sitemap.html:17 templates/marches/map.html:3 templates/marches/map.html:7
+msgid "Carte des points de vente"
+msgstr "Sales points map"
+
+#: templates/marches/map.html:25
+msgid "Carte interactive"
+msgstr "Interactive map"
+
+#: marches/urls.py:11
+msgid "carte/"
+msgstr "map/"
+
+#: templates/actualites/documents.html:9 templates/actualites/list.html:9 templates/partenaires/directory.html:9
+msgid "Catégorie"
+msgstr "Category"
+
+#: produits/models.py:36 partenaires/models.py:28 actualites/models.py:31
+msgid "catégorie"
+msgstr "category"
+
+#: produits/models.py:20
+msgid "catégorie de produits"
+msgstr "product category"
+
+#: produits/models.py:21
+msgid "catégories de produits"
+msgstr "product categories"
+
+#: core/forms.py:104
+msgid "Ce champ est requis pour un signalement."
+msgstr "This field is required for a report."
+
+#: templates/core/home.html:96 marches/utils.py:103
+msgid "Ce mois-ci"
+msgstr "This month"
+
+#: core/models.py:274
+msgid "chapeau"
+msgstr "lead paragraph"
+
+#: templates/core/contact.html:48 templates/partials/footer.html:38
+msgid "Chaîne WhatsApp"
+msgstr "WhatsApp channel"
+
+#: core/models.py:113
+msgid "chaîne WhatsApp"
+msgstr "WhatsApp channel"
+
+#: core/models.py:246
+msgid "chiffre clé"
+msgstr "key figure"
+
+#: core/models.py:247
+msgid "chiffres clés"
+msgstr "key figures"
+
+#: partenaires/models.py:144
+msgid "Clos"
+msgstr "Closed"
+
+#: marches/models.py:54
+msgid "code"
+msgstr "code"
+
+#: core/models.py:118
+msgid "code de mesure d'audience"
+msgstr "analytics code"
+
+#: core/models.py:61
+msgid "commentaire du validateur"
+msgstr "approver's comment"
+
+#: partenaires/models.py:95
+msgid "commentaires internes"
+msgstr "internal comments"
+
+#: actualites/urls.py:10
+msgid "communiques/"
+msgstr "press-releases/"
+
+#: templates/partials/article_card.html:7 actualites/models.py:66
+msgid "Communiqué"
+msgstr "Press release"
+
+#: core/models.py:203 actualites/models.py:171
+msgid "communiqué lié"
+msgstr "related press release"
+
+#: templates/actualites/detail.html:11 actualites/models.py:28
+msgid "Communiqué officiel"
+msgstr "Official press release"
+
+#: actualites/models.py:42
+msgid "Communiqué urgent : publication le jour même, sans attendre la validation."
+msgstr "Urgent press release: published the same day, without waiting for approval."
+
+#: templates/core/sitemap.html:25
+msgid "Communiqués"
+msgstr "Press releases"
+
+#: templates/actualites/communiques.html:3 templates/actualites/communiques.html:5
+msgid "Communiqués officiels"
+msgstr "Official press releases"
+
+#: templates/actualites/list.html:13
+msgid "Communiqués officiels et alertes passées"
+msgstr "Official press releases and past alerts"
+
+#: templates/marches/detail.html:40
+msgid "Conditionnement"
+msgstr "Packaging"
+
+#: produits/models.py:39
+msgid "conditionnement"
+msgstr "packaging"
+
+#: templates/partials/footer.html:48
+msgid "Conditions d'utilisation"
+msgstr "Terms of use"
+
+#: templates/partenaires/conditions.html:9
+msgid "Conditions à remplir"
+msgstr "Requirements"
+
+#: templates/core/sitemap.html:31 templates/partials/footer.html:47
+msgid "Confidentialité et cookies"
+msgstr "Privacy and cookies"
+
+#: templates/partenaires/apply.html:26
+msgid "Consentement"
+msgstr "Consent"
+
+#: core/models.py:375
+msgid "consentement au traitement des données"
+msgstr "consent to data processing"
+
+#: partenaires/admin.py:52
+msgid "Consentements"
+msgstr "Consents"
+
+#: templates/produits/terroir.html:5
+msgid "Consommer local : découvrez les produits et les producteurs partenaires de la MIRAP."
+msgstr "Buy local: discover MIRAP's partner products and producers."
+
+#: templates/partials/header.html:84 templates/partials/header.html:91
+msgid "Contact"
+msgstr "Contact"
+
+#: templates/core/contact.html:3 templates/core/contact.html:5 templates/core/sitemap.html:29
+msgid "Contact et signalement"
+msgstr "Contact and reporting"
+
+#: core/urls.py:18
+msgid "contact/"
+msgstr "contact/"
+
+#: core/urls.py:19
+msgid "contact/merci/"
+msgstr "contact/thank-you/"
+
+#: templates/core/faq.html:17
+msgid "Contactez-nous"
+msgstr "Contact us"
+
+#: core/models.py:275
+msgid "contenu"
+msgstr "content"
+
+#: marches/admin.py:67
+msgid "Contenu"
+msgstr "Content"
+
+#: templates/core/institution/director_word.html:14 templates/core/institution/missions.html:18
+msgid "Contenu en cours de rédaction."
+msgstr "Content being written."
+
+#: templates/produits/terroir.html:20
+msgid "Contenu en préparation."
+msgstr "Content in preparation."
+
+#: partenaires/models.py:16
+msgid "Coopérative / GIC"
+msgstr "Cooperative / CIG"
+
+#: templates/partenaires/apply.html:16 core/admin.py:20 partenaires/admin.py:50
+msgid "Coordonnées"
+msgstr "Contact details"
+
+#: templates/partials/share.html:7
+msgid "Copier le lien"
+msgstr "Copy link"
+
+#: templates/emails/application_ack.txt:7 templates/emails/application_decision.txt:5 templates/emails/contact_ack.txt:8
+msgid "Cordialement,"
+msgstr "Kind regards,"
+
+#: marches/models.py:59
+msgid "couleur du badge"
+msgstr "badge colour"
+
+#: templates/produits/product_detail.html:26
+msgid "Courbe d’évolution des prix"
+msgstr "Price trend chart"
+
+#: actualites/models.py:100
+msgid "couverture"
+msgstr "cover"
+
+#: templates/core/institution/presentation.html:15
+msgid "Création"
+msgstr "Founded"
+
+#: core/models.py:33
+msgid "créé le"
+msgstr "created on"
+
+#: templates/partials/mini_calendar.html:13
+msgctxt "dimanche"
+msgid "D"
+msgstr "S"
+
+#: actualites/models.py:34 actualites/models.py:98 actualites/models.py:142
+msgid "date"
+msgstr "date"
+
+#: core/models.py:373
+msgid "date constatée"
+msgstr "date observed"
+
+#: templates/partials/market_filters.html:26
+msgid "Date croissante"
+msgstr "Earliest first"
+
+#: marches/models.py:128
+msgid "date de début"
+msgstr "start date"
+
+#: marches/models.py:130
+msgid "date de fin"
+msgstr "end date"
+
+#: produits/models.py:92
+msgid "date de mise à jour"
+msgstr "update date"
+
+#: partenaires/models.py:150
+msgid "date de publication"
+msgstr "publication date"
+
+#: templates/partials/market_filters.html:27
+msgid "Date décroissante"
+msgstr "Latest first"
+
+#: templates/partenaires/tender_detail.html:11 templates/partenaires/tender_list.html:11 templates/partenaires/tender_list.html:14
+msgid "Date limite"
+msgstr "Deadline"
+
+#: partenaires/models.py:151
+msgid "date limite"
+msgstr "deadline"
+
+#: templates/marches/detail.html:28
+msgid "Dates"
+msgstr "Dates"
+
+#: marches/admin.py:66
+msgid "Dates et horaires"
+msgstr "Dates and opening hours"
+
+#: core/models.py:353
+msgid "Demande d'information"
+msgstr "Information request"
+
+#: templates/core/institution/governance.html:14 core/models.py:310
+msgid "depuis"
+msgstr "since"
+
+#: templates/partenaires/index.html:21
+msgid "Derniers avis"
+msgstr "Latest notices"
+
+#: templates/core/home.html:140
+msgid "Dernières actualités"
+msgstr "Latest news"
+
+#: core/models.py:292 marches/models.py:57 marches/models.py:143
+msgid "description"
+msgstr "description"
+
+#: core/models.py:277
+msgid "description SEO"
+msgstr "SEO description"
+
+#: core/models.py:121
+msgid "description SEO par défaut"
+msgstr "default SEO description"
+
+#: templates/core/home.html:157 templates/core/sitemap.html:22 templates/partenaires/apply.html:5
+msgid "Devenir partenaire"
+msgstr "Become a partner"
+
+#: partenaires/urls.py:11
+msgid "devenir-partenaire/"
+msgstr "become-a-partner/"
+
+#: partenaires/urls.py:12
+msgid "devenir-partenaire/inscription/"
+msgstr "become-a-partner/apply/"
+
+#: partenaires/urls.py:13
+msgid "devenir-partenaire/merci/"
+msgstr "become-a-partner/thank-you/"
+
+#: templates/marches/calendar.html:21
+msgid "Dim"
+msgstr "Sun"
+
+#: templates/partials/mini_calendar.html:13
+msgid "Dimanche"
+msgstr "Sunday"
+
+#: partenaires/models.py:19
+msgid "Distributeur"
+msgstr "Distributor"
+
+#: templates/admin/base_site.html:16
+msgid "Django administration"
+msgstr "Django administration"
+
+#: templates/admin/base_site.html:3
+msgid "Django site admin"
+msgstr "Django site admin"
+
+#: partenaires/models.py:196
+msgid "document"
+msgstr "document"
+
+#: actualites/models.py:78
+msgid "document officiel"
+msgstr "official document"
+
+#: templates/core/search.html:18 templates/partenaires/tender_detail.html:15
+msgid "Documents"
+msgstr "Documents"
+
+#: partenaires/models.py:197
+msgid "documents"
+msgstr "documents"
+
+#: templates/actualites/documents.html:3 templates/actualites/documents.html:5 templates/core/sitemap.html:27
+msgid "Documents officiels"
+msgstr "Official documents"
+
+#: actualites/models.py:79
+msgid "documents officiels"
+msgstr "official documents"
+
+#: actualites/urls.py:11
+msgid "documents/"
+msgstr "documents/"
+
+#: partenaires/models.py:184
+msgid "Dossier"
+msgstr "Tender file"
+
+#: templates/core/home.html:16 templates/partials/market_card.html:17 templates/partials/market_card.html:18
+#, python-format
+msgid "Du %(start)s au %(end)s"
+msgstr "From %(start)s to %(end)s"
+
+#: core/models.py:206
+msgid "début d'affichage"
+msgstr "display start"
+
+#: partenaires/models.py:100
+msgid "décision notifiée le"
+msgstr "decision notified on"
+
+#: templates/core/institution/presentation.html:13
+msgid "Dénomination"
+msgstr "Name"
+
+#: partenaires/models.py:83
+msgid "département"
+msgstr "division"
+
+#: core/admin.py:52
+msgid "Désactiver les alertes sélectionnées"
+msgstr "Deactivate selected alerts"
+
+#: templates/core/contact.html:19
+msgid "Détails du signalement"
+msgstr "Report details"
+
+#: core/models.py:159 core/models.py:366 partenaires/models.py:39
+msgid "e-mail"
+msgstr "email"
+
+#: core/models.py:109
+msgid "e-mail de contact"
+msgstr "contact email"
+
+#: marches/models.py:115 marches/utils.py:102
+msgid "En cours"
+msgstr "Ongoing"
+
+#: core/models.py:361
+msgid "En cours de traitement"
+msgstr "In progress"
+
+#: templates/core/institution/missions.html:15
+msgid "En savoir plus"
+msgstr "Learn more"
+
+#: core/models.py:54
+msgid "En validation"
+msgstr "Pending approval"
+
+#: partenaires/models.py:71
+msgid "En étude"
+msgstr "Under review"
+
+#: mirap/settings.py:114
+msgid "English"
+msgstr "English"
+
+#: core/forms.py:58
+msgid "Envoi refusé."
+msgstr "Submission rejected."
+
+#: core/forms.py:71
+msgid "Envoi trop rapide, veuillez patienter quelques secondes."
+msgstr "Submitted too quickly, please wait a few seconds."
+
+#: templates/core/contact.html:33
+msgid "Envoyer"
+msgstr "Send"
+
+#: templates/partenaires/apply.html:32
+msgid "Envoyer ma candidature"
+msgstr "Submit my application"
+
+#: templates/partenaires/conditions.html:5 templates/partenaires/directory.html:5 templates/partenaires/index.html:3
+msgid "Espace partenaires"
+msgstr "Partners area"
+
+#: core/models.py:239
+msgid "Ex. : 120, 15 000, 8+"
+msgstr "E.g.: 120, 15,000, 8+"
+
+#: marches/models.py:138
+msgid "Ex. : Chaque samedi. Remplace l'affichage des dates sur les cartes."
+msgstr "E.g.: Every Saturday. Replaces the dates shown on cards."
+
+#: marches/models.py:125
+msgid "Ex. : Esplanade du stade, carrefour…"
+msgstr "E.g.: Stadium esplanade, crossroads…"
+
+#: templates/marches/map.html:12
+msgid "Ex. : Mvog-Mbi, Douala…"
+msgstr "E.g.: Mvog-Mbi, Douala…"
+
+#: actualites/models.py:166
+msgid "Ex. : Pénurie de sucre à Douala cette semaine"
+msgstr "E.g.: Sugar shortage in Douala this week"
+
+#: templates/produits/price_list.html:11
+msgid "Ex. : riz"
+msgstr "E.g.: rice"
+
+#: produits/models.py:39
+msgid "Ex. : sac de 25 kg, bidon de 5 L"
+msgstr "E.g.: 25 kg bag, 5 L can"
+
+#: core/models.py:240
+msgid "Ex. : tonnes"
+msgstr "E.g.: tonnes"
+
+#: actualites/models.py:168
+msgid "explication"
+msgstr "explanation"
+
+#: actualites/models.py:163
+msgid "Faux"
+msgstr "False"
+
+#: templates/marches/calendar.html:58
+msgid "Fermer"
+msgstr "Close"
+
+#: partenaires/models.py:102
+msgid "fiche annuaire"
+msgstr "directory entry"
+
+#: templates/partenaires/apply.html:3 templates/partenaires/apply.html:5
+msgid "Fiche d'inscription partenaire"
+msgstr "Partner application form"
+
+#: partenaires/models.py:127
+msgid "fichier"
+msgstr "file"
+
+#: partenaires/models.py:191 actualites/models.py:73
+msgid "fichier PDF"
+msgstr "PDF file"
+
+#: templates/core/home.html:76 templates/partenaires/directory.html:15 templates/partials/market_filters.html:32
+msgid "Filtrer"
+msgstr "Filter"
+
+#: core/models.py:207
+msgid "fin d'affichage"
+msgstr "display end"
+
+#: marches/utils.py:104
+msgid "Fin de mois"
+msgstr "End of month"
+
+#: templates/core/home.html:47
+msgid "Fin du mois"
+msgstr "End of the month"
+
+#: core/models.py:309
+msgid "fonction"
+msgstr "position"
+
+#: core/forms.py:24
+msgid "Format non accepté (PDF, JPG, PNG ou WEBP uniquement)."
+msgstr "Format not accepted (PDF, JPG, PNG or WEBP only)."
+
+#: mirap/settings.py:113
+msgid "Français"
+msgstr "Français"
+
+#: core/admin.py:13
+msgid "Gestion du site institutionnel"
+msgstr "Institutional website management"
+
+#: templates/partials/footer.html:13
+msgid "Gouvernance"
+msgstr "Governance"
+
+#: core/models.py:318
+msgid "gouvernance"
+msgstr "governance"
+
+#: templates/core/institution/governance.html:3 templates/core/institution/governance.html:5 templates/core/institution/index.html:13
+msgid "Gouvernance et organisation"
+msgstr "Governance and organisation"
+
+#: marches/models.py:133
+msgid "heure d'ouverture"
+msgstr "opening time"
+
+#: marches/models.py:134
+msgid "heure de fermeture"
+msgstr "closing time"
+
+#: marches/utils.py:106
+msgid "Historique (terminés)"
+msgstr "History (ended)"
+
+#: templates/produits/product_detail.html:25
+msgid "Historique des prix"
+msgstr "Price history"
+
+#: templates/marches/calendar.html:63 templates/marches/detail.html:31
+msgid "Horaires"
+msgstr "Opening hours"
+
+#: core/models.py:160
+msgid "horaires"
+msgstr "opening hours"
+
+#: core/models.py:110
+msgid "horaires d'ouverture"
+msgstr "opening hours"
+
+#: core/models.py:275 actualites/models.py:38
+msgid "HTML simple autorisé."
+msgstr "Simple HTML allowed."
+
+#: core/models.py:293
+msgid "icône"
+msgstr "icon"
+
+#: core/models.py:267
+msgid "identifiant d'URL"
+msgstr "URL identifier"
+
+#: core/models.py:268
+msgid "Identifiants réservés : presentation, gouvernance, mot-administrateur, mentions-legales, confidentialite, conditions-partenariat."
+msgstr "Reserved identifiers: presentation, gouvernance, mot-administrateur, mentions-legales, confidentialite, conditions-partenariat."
+
+#: templates/partenaires/apply.html:11 partenaires/admin.py:49
+msgid "Identification"
+msgstr "Identification"
+
+#: core/admin.py:19
+msgid "Identité"
+msgstr "Identity"
+
+#: templates/produits/terroir.html:34
+msgid "Idées de recettes"
+msgstr "Recipe ideas"
+
+#: core/models.py:294 marches/models.py:60
+msgid "illustration"
+msgstr "illustration"
+
+#: templates/core/home.html:155 templates/partenaires/index.html:15
+msgid "Ils travaillent avec la MIRAP"
+msgstr "They work with MIRAP"
+
+#: core/models.py:276 produits/models.py:38 produits/models.py:144
+msgid "image"
+msgstr "image"
+
+#: core/models.py:168
+msgid "implantation"
+msgstr "office"
+
+#: templates/core/institution/governance.html:24 templates/core/institution/presentation.html:16
+msgid "Implantations"
+msgstr "Offices"
+
+#: core/models.py:169
+msgid "implantations"
+msgstr "offices"
+
+#: partenaires/models.py:18
+msgid "Importateur"
+msgstr "Importer"
+
+#: templates/marches/map.html:45
+msgid "Impossible de vous localiser."
+msgstr "Unable to locate you."
+
+#: core/models.py:192
+msgid "Information"
+msgstr "Information"
+
+#: templates/partials/footer.html:45
+msgid "Informations légales"
+msgstr "Legal information"
+
+#: templates/produits/recipe_detail.html:12
+msgid "Ingrédients"
+msgstr "Ingredients"
+
+#: produits/models.py:145
+msgid "ingrédients"
+msgstr "ingredients"
+
+#: actualites/models.py:24
+msgid "Institution"
+msgstr "Institution"
+
+#: partenaires/models.py:190
+msgid "intitulé"
+msgstr "title"
+
+#: templates/core/contact.html:42 templates/marches/detail.html:62 templates/marches/map.html:36
+msgid "Itinéraire"
+msgstr "Directions"
+
+#: templates/partials/mini_calendar.html:11
+msgctxt "jeudi"
+msgid "J"
+msgstr "T"
+
+#: partenaires/forms.py:38
+msgid "J'accepte le traitement de mes données par la MIRAP pour l'étude de ma candidature."
+msgstr "I agree to MIRAP processing my data to review my application."
+
+#: core/forms.py:78
+msgid "J'accepte que mes données soient utilisées par la MIRAP pour traiter ma demande."
+msgstr "I agree that MIRAP may use my data to process my request."
+
+#: partenaires/forms.py:41
+msgid "J'accepte, si ma candidature est retenue, de figurer dans l'annuaire des partenaires."
+msgstr "If my application is accepted, I agree to appear in the partner directory."
+
+#: partenaires/forms.py:36
+msgid "J'ai lu et j'accepte les conditions de partenariat."
+msgstr "I have read and accept the partnership terms."
+
+#: templates/marches/calendar.html:21
+msgid "Jeu"
+msgstr "Thu"
+
+#: templates/partials/mini_calendar.html:11
+msgid "Jeudi"
+msgstr "Thursday"
+
+#: templates/core/contact.html:5
+msgid "Joignez la MIRAP ou signalez une pénurie, une hausse anormale de prix."
+msgstr "Contact MIRAP or report a shortage or an abnormal price increase."
+
+#: templates/marches/calendar.html:45
+msgid "Jour avec activité prévue (cliquable) — le détail s'affiche au clic"
+msgstr "Day with a scheduled activity (clickable) — click to see details"
+
+#: templates/partials/mini_calendar.html:29
+msgid "Jour avec une activité prévue"
+msgstr "Day with a scheduled activity"
+
+#: partenaires/models.py:131
+msgid "justificatif"
+msgstr "supporting document"
+
+#: partenaires/forms.py:29
+msgid "Justificatifs"
+msgstr "Supporting documents"
+
+#: partenaires/models.py:132
+msgid "justificatifs"
+msgstr "supporting documents"
+
+#: templates/partials/mini_calendar.html:10
+msgctxt "lundi"
+msgid "L"
+msgstr "M"
+
+#: templates/actualites/mediatheque.html:5
+msgid "L'action de la MIRAP en images."
+msgstr "MIRAP's work in pictures."
+
+#: marches/models.py:163
+msgid "La date de fin doit être postérieure à la date de début."
+msgstr "The end date must be after the start date."
+
+#: core/models.py:226
+msgid "La fin d'affichage doit être postérieure au début."
+msgstr "The display end must be after the start."
+
+#: templates/marches/detail.html:50
+msgid "La liste des produits sera publiée prochainement."
+msgstr "The product list will be published soon."
+
+#: templates/core/institution/director_word.html:5 templates/core/institution/governance.html:5 templates/core/institution/index.html:3
+msgid "La MIRAP"
+msgstr "About MIRAP"
+
+#: templates/partials/key_figures.html:5
+msgid "La MIRAP en chiffres"
+msgstr "MIRAP in figures"
+
+#: templates/core/institution/index.html:9
+msgid "La MIRAP ne vend pas en permanence et ne fixe pas les prix : elle régule l'approvisionnement du marché en produits de grande consommation."
+msgstr "MIRAP does not sell permanently and does not set prices: it regulates the supply of essential consumer goods to the market."
+
+#: templates/actualites/factchecks.html:6
+msgid "La MIRAP vérifie les informations qui circulent sur les pénuries et les prix."
+msgstr "MIRAP checks the information circulating about shortages and prices."
+
+#: templates/actualites/factchecks.html:4
+msgid "La MIRAP vérifie les rumeurs sur les pénuries et les prix des produits de grande consommation."
+msgstr "MIRAP checks rumours about shortages and prices of essential consumer goods."
+
+#: templates/404.html:7
+msgid "La page demandée n'existe pas ou a été déplacée."
+msgstr "The requested page does not exist or has been moved."
+
+#: core/urls.py:11
+msgid "la-mirap/"
+msgstr "about/"
+
+#: core/urls.py:14
+msgid "la-mirap/gouvernance/"
+msgstr "about/governance/"
+
+#: core/urls.py:13
+msgid "la-mirap/missions/"
+msgstr "about/missions/"
+
+#: core/urls.py:15
+msgid "la-mirap/mot-de-l-administrateur/"
+msgstr "about/administrator-message/"
+
+#: core/urls.py:12
+msgid "la-mirap/presentation/"
+msgstr "about/overview/"
+
+#: marches/models.py:131
+msgid "Laisser vide pour un point de vente permanent (magasin-témoin)."
+msgstr "Leave empty for a permanent sales point (reference store)."
+
+#: produits/models.py:90
+msgid "Laisser vide si le prix s'applique à toutes les villes."
+msgstr "Leave empty if the price applies to all cities."
+
+#: marches/models.py:126
+msgid "latitude"
+msgstr "latitude"
+
+#: core/models.py:114
+msgid "latitude du siège"
+msgstr "head office latitude"
+
+#: core/forms.py:37
+msgid "Le contenu du fichier ne correspond pas à son extension."
+msgstr "The file content does not match its extension."
+
+#: core/forms.py:26
+#, python-format
+msgid "Le fichier « %(name)s » dépasse 5 Mo."
+msgstr "The file “%(name)s” exceeds 5 MB."
+
+#: core/forms.py:64
+msgid "Le formulaire a expiré, veuillez recharger la page."
+msgstr "The form has expired, please reload the page."
+
+#: partenaires/models.py:43
+msgid "Le partenaire a donné son accord pour apparaître dans l'annuaire."
+msgstr "The partner has agreed to appear in the directory."
+
+#: templates/core/institution/index.html:12
+msgid "Les cinq missions de la MIRAP"
+msgstr "MIRAP's five missions"
+
+#: templates/produits/price_list.html:20
+msgid "Les prix affichés sont ceux pratiqués sur les sites MIRAP. La MIRAP ne fixe pas les prix du marché."
+msgstr "The prices shown are those charged at MIRAP sites. MIRAP does not set market prices."
+
+#: templates/core/home.html:22
+msgid "Les produits essentiels au juste prix"
+msgstr "Essential goods at fair prices"
+
+#: core/models.py:238
+msgid "libellé"
+msgstr "label"
+
+#: core/models.py:199
+msgid "lien"
+msgstr "link"
+
+#: core/models.py:295
+msgid "lien vers la page correspondante"
+msgstr "link to the related page"
+
+#: core/models.py:200
+msgid "Lien vers le communiqué (URL complète ou chemin, ex. /fr/actualites/…)."
+msgstr "Link to the press release (full URL or path, e.g. /en/news/…)."
+
+#: actualites/models.py:141
+msgid "lien YouTube"
+msgstr "YouTube link"
+
+#: templates/marches/calendar.html:63 marches/admin.py:65
+msgid "Lieu"
+msgstr "Location"
+
+#: core/models.py:372
+msgid "lieu"
+msgstr "location"
+
+#: templates/partials/alert_banner.html:11 templates/partials/factcheck.html:9
+msgid "Lire le communiqué"
+msgstr "Read the press release"
+
+#: templates/marches/map.html:22
+msgid "Liste"
+msgstr "List"
+
+#: templates/core/sitemap.html:21 templates/partenaires/directory.html:3 templates/partenaires/directory.html:5
+msgid "Liste des partenaires"
+msgstr "Partner directory"
+
+#: partenaires/models.py:84
+msgid "localité"
+msgstr "locality"
+
+#: templates/core/home.html:161
+msgid "Logo"
+msgstr "Logo"
+
+#: partenaires/models.py:36
+msgid "logo"
+msgstr "logo"
+
+#: partenaires/models.py:45
+msgid "logo sur l'accueil"
+msgstr "logo on home page"
+
+#: marches/models.py:127
+msgid "longitude"
+msgstr "longitude"
+
+#: core/models.py:115
+msgid "longitude du siège"
+msgstr "head office longitude"
+
+#: templates/marches/calendar.html:20
+msgid "Lun"
+msgstr "Mon"
+
+#: templates/partials/mini_calendar.html:10
+msgid "Lundi"
+msgstr "Monday"
+
+#: marches/models.py:241 actualites/models.py:126
+msgid "légende"
+msgstr "caption"
+
+#: templates/partials/mini_calendar.html:10
+msgctxt "mardi"
+msgid "M"
+msgstr "T"
+
+#: templates/partials/mini_calendar.html:11
+msgctxt "mercredi"
+msgid "M"
+msgstr "W"
+
+#: templates/marches/calendar.html:20
+msgid "Mar"
+msgstr "Tue"
+
+#: mirap/urls.py:21
+msgid "marches/"
+msgstr "markets/"
+
+#: marches/models.py:154
+msgid "marché / activité"
+msgstr "market / activity"
+
+#: marches/models.py:52
+msgid "Marché forain"
+msgstr "Neighbourhood fair"
+
+#: actualites/models.py:102
+msgid "marché lié"
+msgstr "related market"
+
+#: marches/models.py:49
+msgid "Marché périodique"
+msgstr "Periodic market"
+
+#: marches/models.py:51
+msgid "Marché spécial"
+msgstr "Special market"
+
+#: templates/core/search.html:16 actualites/models.py:21
+msgid "Marchés"
+msgstr "Markets"
+
+#: marches/models.py:155
+msgid "marchés / activités"
+msgstr "markets / activities"
+
+#: templates/core/home.html:47
+msgid "Marchés de fin de mois"
+msgstr "End-of-month markets"
+
+#: templates/core/home.html:96
+msgid "Marchés du mois"
+msgstr "This month's markets"
+
+#: templates/marches/map.html:7
+msgid "Marchés en cours ou à venir et magasins-témoins."
+msgstr "Current or upcoming markets and reference stores."
+
+#: core/models.py:329
+msgid "Marchés et horaires"
+msgstr "Markets and opening hours"
+
+#: marches/apps.py:8
+msgid "Marchés MIRAP"
+msgstr "MIRAP markets"
+
+#: templates/marches/index.html:4
+msgid "Marchés MIRAP à Yaoundé, Douala et dans tout le Cameroun : marchés périodiques, témoins de vente, marchés spéciaux et forains."
+msgstr "MIRAP markets in Yaoundé, Douala and across Cameroon: periodic markets, reference stores, special markets and neighbourhood fairs."
+
+#: templates/core/home.html:3
+msgid "Marchés MIRAP, produits et prix"
+msgstr "MIRAP markets, products and prices"
+
+#: templates/marches/calendar.html:5
+msgid "Marchés, ouvertures de magasins-témoins et événements de la MIRAP."
+msgstr "MIRAP markets, reference store openings and events."
+
+#: templates/partials/mini_calendar.html:10
+msgid "Mardi"
+msgstr "Tuesday"
+
+#: actualites/urls.py:13
+msgid "mediatheque/"
+msgstr "media-library/"
+
+#: actualites/urls.py:14
+msgid "mediatheque/<slug:slug>/"
+msgstr "media-library/<slug:slug>/"
+
+#: core/models.py:317
+msgid "membre de la gouvernance"
+msgstr "governance member"
+
+#: templates/core/sitemap.html:30 templates/partials/footer.html:46
+msgid "Mentions légales"
+msgstr "Legal notice"
+
+#: templates/partials/header.html:92
+msgid "Menu"
+msgstr "Menu"
+
+#: templates/partials/header.html:35
+msgid "Menu principal"
+msgstr "Main menu"
+
+#: templates/marches/calendar.html:20
+msgid "Mer"
+msgstr "Wed"
+
+#: templates/core/contact_done.html:6
+msgid "Merci, votre message a bien été envoyé."
+msgstr "Thank you, your message has been sent."
+
+#: templates/partials/mini_calendar.html:11
+msgid "Mercredi"
+msgstr "Wednesday"
+
+#: core/models.py:196 core/models.py:368
+msgid "message"
+msgstr "message"
+
+#: core/models.py:381
+msgid "message de contact"
+msgstr "contact message"
+
+#: templates/core/contact_done.html:3
+msgid "Message envoyé"
+msgstr "Message sent"
+
+#: core/models.py:382
+msgid "messages de contact"
+msgstr "contact messages"
+
+#: marches/models.py:147
+msgid "mettre en avant"
+msgstr "feature"
+
+#: core/admin.py:12
+msgid "MIRAP Admin"
+msgstr "MIRAP Admin"
+
+#: templates/partials/header.html:29
+msgid "MIRAP — Accueil"
+msgstr "MIRAP — Home"
+
+#: templates/partials/price_card.html:18
+msgid "Mis à jour le"
+msgstr "Updated on"
+
+#: templates/produits/product_detail.html:15
+msgid "Mise à jour"
+msgstr "Updated"
+
+#: core/models.py:300
+msgid "mission"
+msgstr "mission"
+
+#: templates/partials/header.html:8 templates/partials/logo.html:2
+msgid "Mission de Régulation des Approvisionnements des Produits de Grande Consommation"
+msgstr "Mission for the Regulation of Supplies of Essential Consumer Goods"
+
+#: templates/core/institution/index.html:12 templates/core/institution/missions.html:3 templates/core/sitemap.html:11
+msgid "Missions"
+msgstr "Missions"
+
+#: core/models.py:301
+msgid "missions"
+msgstr "missions"
+
+#: core/models.py:34
+msgid "modifié le"
+msgstr "modified on"
+
+#: marches/utils.py:105
+msgid "Mois prochain"
+msgstr "Next month"
+
+#: templates/marches/calendar.html:11
+msgid "Mois précédent"
+msgstr "Previous month"
+
+#: templates/marches/calendar.html:13
+msgid "Mois suivant"
+msgstr "Next month"
+
+#: templates/core/institution/director_word.html:3 templates/core/institution/director_word.html:5 templates/core/institution/index.html:14
+msgid "Mot de l'Administrateur"
+msgstr "Message from the Administrator"
+
+#: templates/actualites/album_detail.html:5 templates/actualites/mediatheque.html:3 templates/actualites/mediatheque.html:5
+msgid "Médiathèque"
+msgstr "Media library"
+
+#: templates/actualites/list.html:11
+msgid "Nature"
+msgstr "Type"
+
+#: partenaires/models.py:189 actualites/models.py:30
+msgid "nature"
+msgstr "type"
+
+#: core/models.py:197
+msgid "niveau"
+msgstr "level"
+
+#: core/models.py:155 core/models.py:308 core/models.py:365
+msgid "nom"
+msgstr "name"
+
+#: core/models.py:293
+msgid "Nom d'icône (optionnel)."
+msgstr "Icon name (optional)."
+
+#: partenaires/models.py:78
+msgid "nom du responsable"
+msgstr "contact person"
+
+#: core/models.py:102
+msgid "nom du site"
+msgstr "site name"
+
+#: partenaires/models.py:26 partenaires/models.py:77
+msgid "nom ou raison sociale"
+msgstr "name or company name"
+
+#: templates/core/contact.html:36
+msgid "Nos coordonnées"
+msgstr "Our contact details"
+
+#: templates/core/sitemap.html:14 templates/marches/detail.html:12 templates/marches/index.html:3
+msgid "Nos marchés"
+msgstr "Our markets"
+
+#: templates/core/institution/index.html:21 templates/core/institution/missions.html:5
+msgid "Nos missions"
+msgstr "Our missions"
+
+#: templates/core/home.html:156
+msgid "Nos partenaires producteurs et opérateurs"
+msgstr "Our partner producers and operators"
+
+#: templates/emails/contact_ack.txt:6
+msgid "Nos services vous répondront dans les meilleurs délais."
+msgstr "Our team will reply as soon as possible."
+
+#: core/models.py:377
+msgid "notes internes"
+msgstr "internal notes"
+
+#: templates/emails/application_ack.txt:3
+#, python-format
+msgid "Nous accusons réception de la candidature de partenariat de « %(org)s » (référence %(ref)s)."
+msgstr "We acknowledge receipt of the partnership application from “%(org)s” (reference %(ref)s)."
+
+#: templates/emails/contact_ack.txt:3
+msgid "Nous accusons réception de votre message adressé à la MIRAP."
+msgstr "We acknowledge receipt of your message to MIRAP."
+
+#: templates/emails/application_decision.txt:3
+#, python-format
+msgid "Nous avons le plaisir de vous informer que votre candidature de partenariat (%(ref)s) a été acceptée. Nos services vous contacteront pour la suite."
+msgstr "We are pleased to inform you that your partnership application (%(ref)s) has been accepted. Our team will contact you about the next steps."
+
+#: templates/partials/footer.html:31
+msgid "Nous contacter"
+msgstr "Contact us"
+
+#: core/models.py:360
+msgid "Nouveau"
+msgstr "New"
+
+#: partenaires/views.py:71
+msgid "Nouvelle candidature de partenariat : %s"
+msgstr "New partnership application: %s"
+
+#: templates/partenaires/tender_list.html:11 templates/partenaires/tender_list.html:13 templates/emails/contact_ack.txt:4
+msgid "Objet"
+msgstr "Subject"
+
+#: core/models.py:364 partenaires/models.py:147
+msgid "objet"
+msgstr "subject"
+
+#: templates/partenaires/apply.html:21 partenaires/admin.py:51
+msgid "Offre"
+msgstr "Offer"
+
+#: core/models.py:164 core/models.py:241 core/models.py:296
+msgid "ordre"
+msgstr "order"
+
+#: produits/models.py:42
+msgid "ordre d'affichage"
+msgstr "display order"
+
+#: partenaires/models.py:143
+msgid "Ouvert"
+msgstr "Open"
+
+#: templates/partials/market_card.html:15
+msgid "Ouvert tous les jours"
+msgstr "Open every day"
+
+#: templates/marches/detail.html:30
+msgid "Ouvert tous les jours depuis le"
+msgstr "Open every day since"
+
+#: templates/marches/index.html:15 templates/marches/type_list.html:10
+msgid "Ouverture"
+msgstr "Opening"
+
+#: marches/models.py:58
+msgid "ouverture"
+msgstr "opening"
+
+#: templates/produits/product_detail.html:31
+msgid "Où l'acheter ?"
+msgstr "Where to buy it?"
+
+#: core/models.py:281
+msgid "page"
+msgstr "page"
+
+#: templates/partials/pagination.html:5
+#, python-format
+msgid "Page %(n)s sur %(total)s"
+msgstr "Page %(n)s of %(total)s"
+
+#: templates/404.html:3 templates/404.html:6
+msgid "Page introuvable"
+msgstr "Page not found"
+
+#: core/models.py:262
+msgid "Page réglementaire"
+msgstr "Legal page"
+
+#: core/models.py:282
+msgid "pages"
+msgstr "pages"
+
+#: templates/partials/pagination.html:3
+msgid "Pagination"
+msgstr "Pagination"
+
+#: core/models.py:124 core/models.py:125
+msgid "paramètres du site"
+msgstr "site settings"
+
+#: core/models.py:128
+msgid "Paramètres du site"
+msgstr "Site settings"
+
+#: templates/partials/share.html:4
+msgid "Partager"
+msgstr "Share"
+
+#: templates/marches/calendar.html:63
+msgid "Partager (WhatsApp)"
+msgstr "Share (WhatsApp)"
+
+#: partenaires/models.py:50
+msgid "partenaire"
+msgstr "partner"
+
+#: partenaires/models.py:20
+msgid "Partenaire institutionnel"
+msgstr "Institutional partner"
+
+#: produits/models.py:121
+msgid "partenaire lié"
+msgstr "related partner"
+
+#: templates/core/sitemap.html:19 templates/partials/header.html:66 partenaires/apps.py:8
+msgid "Partenaires"
+msgstr "Partners"
+
+#: partenaires/models.py:51
+msgid "partenaires"
+msgstr "partners"
+
+#: mirap/urls.py:23
+msgid "partenaires/"
+msgstr "partners/"
+
+#: core/models.py:331 core/models.py:354
+msgid "Partenariat"
+msgstr "Partnership"
+
+#: actualites/models.py:23
+msgid "Partenariats"
+msgstr "Partnerships"
+
+#: partenaires/admin.py:74
+msgid "Passer « En étude »"
+msgstr "Mark as “Under review”"
+
+#: templates/partials/price_card.html:8
+msgid "Photo"
+msgstr "Photo"
+
+#: core/models.py:374 marches/models.py:240 marches/models.py:246
+msgid "photo"
+msgstr "photo"
+
+#: templates/partials/article_card.html:4
+msgid "Photo de l'actualité"
+msgstr "News photo"
+
+#: core/models.py:311
+msgid "photo officielle"
+msgstr "official photo"
+
+#: actualites/models.py:127
+msgid "photo officielle HD (espace presse)"
+msgstr "official HD photo (press area)"
+
+#: marches/models.py:145
+msgid "photo principale"
+msgstr "main photo"
+
+#: templates/marches/detail.html:54
+msgid "Photos"
+msgstr "Photos"
+
+#: marches/models.py:247 actualites/models.py:133
+msgid "photos"
+msgstr "photos"
+
+#: partenaires/forms.py:31
+msgid "Pièce d'identité ou statut de la coopérative / GIC ; RCCM et NIU pour les entreprises. PDF ou image, 5 Mo maximum par fichier."
+msgstr "ID card or cooperative / CIG articles; trade register (RCCM) and tax number (NIU) for companies. PDF or image, 5 MB maximum per file."
+
+#: actualites/models.py:39
+msgid "pièce jointe (PDF)"
+msgstr "attachment (PDF)"
+
+#: templates/partenaires/apply.html:25
+msgid "Pièces jointes"
+msgstr "Attachments"
+
+#: templates/marches/detail.html:69
+msgid "Plan d'accès"
+msgstr "How to get there"
+
+#: marches/models.py:144
+msgid "plan d'accès / indications"
+msgstr "access map / directions"
+
+#: templates/core/sitemap.html:3 templates/core/sitemap.html:5 templates/partials/footer.html:49
+msgid "Plan du site"
+msgstr "Sitemap"
+
+#: core/urls.py:23
+msgid "plan-du-site/"
+msgstr "sitemap/"
+
+#: actualites/models.py:65
+msgid "Plaquette de présentation"
+msgstr "Presentation brochure"
+
+#: templates/produits/terroir.html:17
+msgid "Points de vente"
+msgstr "Sales points"
+
+#: produits/models.py:47
+msgid "points de vente"
+msgstr "sales points"
+
+#: produits/models.py:118
+msgid "portrait"
+msgstr "profile"
+
+#: produits/models.py:127
+msgid "portrait de producteur"
+msgstr "producer profile"
+
+#: templates/produits/terroir.html:25
+msgid "Portraits de producteurs"
+msgstr "Producer profiles"
+
+#: produits/models.py:128
+msgid "portraits de producteurs"
+msgstr "producer profiles"
+
+#: core/models.py:355
+msgid "Presse"
+msgstr "Press"
+
+#: marches/models.py:147
+msgid "Prioritaire dans le bloc « Prochain Marché MIRAP »."
+msgstr "Takes priority in the “Next MIRAP market” block."
+
+#: templates/partials/header.html:56
+msgid "Prix"
+msgstr "Prices"
+
+#: produits/models.py:97 produits/models.py:98
+msgid "prix"
+msgstr "price"
+
+#: templates/produits/product_detail.html:3
+#, python-format
+msgid "Prix %(name)s"
+msgstr "%(name)s price"
+
+#: templates/produits/product_detail.html:13
+msgid "Prix actuels"
+msgstr "Current prices"
+
+#: templates/core/home.html:36
+msgid "Prix du jour"
+msgstr "Today's prices"
+
+#: templates/partials/price_card.html:15
+msgid "Prix du marché"
+msgstr "Market price"
+
+#: produits/models.py:82
+msgid "prix du marché (FCFA)"
+msgstr "market price (FCFA)"
+
+#: templates/produits/price_list.html:4
+msgid "Prix du riz, de l'huile, du sucre, de la farine et des produits de grande consommation dans les marchés MIRAP au Cameroun."
+msgstr "Prices of rice, oil, sugar, flour and essential consumer goods in MIRAP markets in Cameroon."
+
+#: templates/marches/detail.html:40 templates/partials/price_card.html:13 templates/produits/product_detail.html:15
+msgid "Prix MIRAP"
+msgstr "MIRAP price"
+
+#: produits/models.py:80
+msgid "prix MIRAP (FCFA)"
+msgstr "MIRAP price (FCFA)"
+
+#: templates/produits/product_detail.html:4
+#, python-format
+msgid "Prix MIRAP du produit %(name)s et historique des prix."
+msgstr "MIRAP price of %(name)s and price history."
+
+#: templates/core/home.html:87
+#, python-format
+msgid "Prix mis à jour le %(d)s à %(h)s par le Service des Marchés"
+msgstr "Prices updated on %(d)s at %(h)s by the Markets Department"
+
+#: produits/models.py:83
+msgid "Prix moyen constaté hors MIRAP, pour afficher l'économie réalisée."
+msgstr "Average price observed outside MIRAP, used to show the savings."
+
+#: templates/produits/price_list.html:6
+msgid "Prix pratiqués dans les marchés MIRAP et les magasins-témoins."
+msgstr "Prices charged at MIRAP markets and reference stores."
+
+#: templates/marches/detail.html:48
+msgid "Prix pratiqués sur les sites MIRAP."
+msgstr "Prices charged at MIRAP sites."
+
+#: mirap/urls.py:22
+msgid "prix/"
+msgstr "prices/"
+
+#: templates/core/home.html:12
+msgid "Prochain Marché MIRAP"
+msgstr "Next MIRAP market"
+
+#: partenaires/models.py:15
+msgid "Producteur"
+msgstr "Producer"
+
+#: templates/partenaires/index.html:5
+msgid "Producteurs, coopératives, GIC et opérateurs économiques : travaillons ensemble pour approvisionner les marchés."
+msgstr "Producers, cooperatives, CIGs and businesses: let's work together to supply the markets."
+
+#: templates/marches/detail.html:40 templates/partenaires/directory.html:13 templates/produits/price_list.html:11
+msgid "Produit"
+msgstr "Product"
+
+#: produits/models.py:51 produits/models.py:79
+msgid "produit"
+msgstr "product"
+
+#: core/models.py:370
+msgid "produit concerné"
+msgstr "product concerned"
+
+#: produits/models.py:44
+msgid "produit du terroir"
+msgstr "local product"
+
+#: produits/admin.py:39
+msgid "Produit du terroir (P07)"
+msgstr "Local product (P07)"
+
+#: templates/core/search.html:10 templates/partials/header.html:99
+msgid "Produit, marché, actualité, document…"
+msgstr "Product, market, news, document…"
+
+#: templates/core/search.html:15 templates/marches/calendar.html:63
+msgid "Produits"
+msgstr "Products"
+
+#: produits/models.py:52 produits/models.py:119
+msgid "produits"
+msgstr "products"
+
+#: templates/partenaires/conditions.html:12
+msgid "Produits conformes aux normes de qualité et d'hygiène."
+msgstr "Products that meet quality and hygiene standards."
+
+#: templates/core/home.html:61
+msgid "Produits de grande consommation et prix"
+msgstr "Essential consumer goods and prices"
+
+#: marches/models.py:141
+msgid "produits disponibles"
+msgstr "available products"
+
+#: templates/marches/detail.html:37
+msgid "Produits disponibles et prix"
+msgstr "Available products and prices"
+
+#: templates/core/sitemap.html:20 templates/partenaires/index.html:10 templates/partials/header.html:68
+msgid "Produits du terroir"
+msgstr "Local products"
+
+#: produits/models.py:147
+msgid "produits du terroir"
+msgstr "local products"
+
+#: templates/produits/recipe_detail.html:13
+msgid "Produits du terroir utilisés"
+msgstr "Local products used"
+
+#: templates/core/sitemap.html:16 templates/partials/footer.html:23 templates/partials/header.html:58
+msgid "Produits et prix"
+msgstr "Products and prices"
+
+#: partenaires/models.py:31
+msgid "produits fournis"
+msgstr "products supplied"
+
+#: templates/partenaires/index.html:10
+msgid "Produits locaux et portraits de producteurs"
+msgstr "Local products and producer profiles"
+
+#: partenaires/models.py:34
+msgid "Produits non référencés dans le catalogue."
+msgstr "Products not listed in the catalogue."
+
+#: partenaires/models.py:86
+msgid "produits proposés"
+msgstr "products offered"
+
+#: marches/models.py:135
+msgid "précision sur les horaires"
+msgstr "opening hours details"
+
+#: templates/partials/pagination.html:4
+msgid "Précédent"
+msgstr "Previous"
+
+#: templates/produits/recipe_detail.html:10
+msgid "Préparation"
+msgstr "Method"
+
+#: produits/models.py:146
+msgid "préparation"
+msgstr "method"
+
+#: templates/core/institution/index.html:11 templates/core/institution/presentation.html:3 templates/core/institution/presentation.html:6
+msgid "Présentation"
+msgstr "Overview"
+
+#: partenaires/models.py:37
+msgid "présentation"
+msgstr "overview"
+
+#: templates/partials/footer.html:12
+msgid "Présentation et missions"
+msgstr "Overview and missions"
+
+#: templates/partenaires/tender_detail.html:10 templates/partenaires/tender_list.html:11 templates/partenaires/tender_list.html:14
+msgid "Publication"
+msgstr "Published"
+
+#: partenaires/admin.py:86
+msgid "Publier dans l'annuaire (candidatures acceptées)"
+msgstr "Publish in the directory (accepted applications)"
+
+#: core/models.py:55
+msgid "Publié"
+msgstr "Published"
+
+#: core/models.py:71
+msgid "publié le"
+msgstr "published on"
+
+#: templates/partials/market_filters.html:19
+msgid "Période"
+msgstr "Period"
+
+#: templates/partials/market_card.html:9
+msgid "QR code"
+msgstr "QR code"
+
+#: templates/partials/market_card.html:9
+msgid "QR code de la fiche (affiches)"
+msgstr "QR code of this page (for posters)"
+
+#: templates/marches/detail.html:26
+msgid "Quartier"
+msgstr "Neighbourhood"
+
+#: marches/models.py:124
+msgid "quartier"
+msgstr "neighbourhood"
+
+#: templates/marches/index.html:6
+msgid "Quatre types de marchés pour acheter les produits de grande consommation au meilleur prix."
+msgstr "Four types of markets to buy essential consumer goods at the best price."
+
+#: core/models.py:335
+msgid "question"
+msgstr "question"
+
+#: core/models.py:341
+msgid "question fréquente"
+msgstr "frequently asked question"
+
+#: templates/core/faq.html:3 templates/core/faq.html:5 templates/core/sitemap.html:28
+msgid "Questions fréquentes"
+msgstr "Frequently asked questions"
+
+#: core/models.py:342
+msgid "questions fréquentes"
+msgstr "frequently asked questions"
+
+#: core/urls.py:17
+msgid "questions-frequentes/"
+msgstr "faq/"
+
+#: actualites/models.py:67
+msgid "Rapport d'activité"
+msgstr "Activity report"
+
+#: produits/models.py:151
+msgid "recette"
+msgstr "recipe"
+
+#: produits/models.py:152
+msgid "recettes"
+msgstr "recipes"
+
+#: produits/urls.py:11
+msgid "recettes/<slug:slug>/"
+msgstr "recipes/<slug:slug>/"
+
+#: templates/core/search.html:3 templates/core/search.html:5
+msgid "Recherche"
+msgstr "Search"
+
+#: core/urls.py:21
+msgid "recherche/"
+msgstr "search/"
+
+#: templates/core/search.html:9 templates/core/search.html:11 templates/marches/map.html:16
+msgid "Rechercher"
+msgstr "Search"
+
+#: templates/partials/header.html:98
+msgid "Rechercher sur le site"
+msgstr "Search the website"
+
+#: core/admin_mixins.py:145
+msgid "Refuser (ajoutez le commentaire dans la fiche)"
+msgstr "Reject (add the comment in the record)"
+
+#: partenaires/admin.py:82
+msgid "Refuser et informer le candidat"
+msgstr "Reject and notify the applicant"
+
+#: core/models.py:56
+msgid "Refusé"
+msgstr "Rejected"
+
+#: partenaires/models.py:73
+msgid "Refusée"
+msgstr "Rejected"
+
+#: produits/models.py:93
+msgid "remarque"
+msgstr "note"
+
+#: templates/partenaires/conditions.html:17
+msgid "Remplir la fiche d'inscription"
+msgstr "Fill in the application form"
+
+#: templates/partenaires/conditions.html:14
+msgid "Respect des prix et conditions négociés et du calendrier des marchés."
+msgstr "Compliance with negotiated prices and terms and with the market calendar."
+
+#: templates/404.html:8 templates/core/contact_done.html:8
+msgid "Retour à l'accueil"
+msgstr "Back to home page"
+
+#: templates/partenaires/apply_done.html:9
+msgid "Retour à l'espace partenaires"
+msgstr "Back to the partners area"
+
+#: templates/core/home.html:23
+msgid "Retrouvez les marchés MIRAP, les produits disponibles et les prix pratiqués."
+msgstr "Find MIRAP markets, available products and prices."
+
+#: partenaires/models.py:70
+msgid "Reçue"
+msgstr "Received"
+
+#: core/models.py:265
+msgid "rubrique"
+msgstr "section"
+
+#: actualites/models.py:166
+msgid "rumeur / affirmation"
+msgstr "rumour / claim"
+
+#: marches/models.py:137
+msgid "récurrence"
+msgstr "recurrence"
+
+#: templates/partenaires/apply_done.html:7 templates/partenaires/tender_detail.html:9 templates/partenaires/tender_list.html:11
+msgid "Référence"
+msgstr "Reference"
+
+#: partenaires/models.py:149
+msgid "référence"
+msgstr "reference"
+
+#: templates/partenaires/directory.html:11
+msgid "Région"
+msgstr "Region"
+
+#: marches/models.py:26 produits/models.py:116 partenaires/models.py:29
+msgid "région"
+msgstr "region"
+
+#: templates/produits/terroir.html:15
+msgid "Région d'origine"
+msgstr "Region of origin"
+
+#: produits/models.py:45
+msgid "région d'origine"
+msgstr "region of origin"
+
+#: core/models.py:336
+msgid "réponse"
+msgstr "answer"
+
+#: core/admin.py:21
+msgid "Réseaux sociaux"
+msgstr "Social media"
+
+#: partenaires/models.py:186
+msgid "Résultats"
+msgstr "Results"
+
+#: actualites/models.py:37
+msgid "résumé"
+msgstr "summary"
+
+#: core/models.py:332
+msgid "Rôle de la MIRAP"
+msgstr "MIRAP's role"
+
+#: templates/partials/mini_calendar.html:12
+msgctxt "samedi"
+msgid "S"
+msgstr "S"
+
+#: templates/produits/terroir.html:16
+msgid "Saisonnalité"
+msgstr "Seasonality"
+
+#: produits/models.py:46 partenaires/models.py:88
+msgid "saisonnalité"
+msgstr "seasonality"
+
+#: templates/marches/calendar.html:21
+msgid "Sam"
+msgstr "Sat"
+
+#: templates/partials/mini_calendar.html:12
+msgid "Samedi"
+msgstr "Saturday"
+
+#: templates/core/home.html:37
+msgid "Scannez pour les prix du jour"
+msgstr "Scan for today's prices"
+
+#: core/models.py:119
+msgid "Script Matomo ou Google Analytics inséré sur toutes les pages."
+msgstr "Matomo or Google Analytics script inserted on every page."
+
+#: templates/partials/footer.html:20
+msgid "Services"
+msgstr "Services"
+
+#: core/admin_mixins.py:137
+msgid "Seul un validateur peut publier."
+msgstr "Only an approver can publish."
+
+#: core/admin_mixins.py:148
+msgid "Seul un validateur peut refuser."
+msgstr "Only an approver can reject."
+
+#: core/models.py:356
+msgid "Signalement (pénurie, hausse anormale de prix)"
+msgstr "Report (shortage, abnormal price increase)"
+
+#: core/models.py:104
+msgid "signature"
+msgstr "tagline"
+
+#: templates/marches/detail.html:27
+msgid "Site"
+msgstr "Site"
+
+#: marches/models.py:125
+msgid "site"
+msgstr "site"
+
+#: core/apps.py:8
+msgid "Site et institution"
+msgstr "Website and institution"
+
+#: partenaires/models.py:40
+msgid "site web"
+msgstr "website"
+
+#: core/models.py:163
+msgid "siège"
+msgstr "head office"
+
+#: core/admin_mixins.py:126
+msgid "Soumettre à validation"
+msgstr "Submit for approval"
+
+#: core/models.py:66
+msgid "soumis le"
+msgstr "submitted on"
+
+#: core/admin.py:22
+msgid "Statistiques (F05)"
+msgstr "Analytics (F05)"
+
+#: templates/core/institution/presentation.html:14 templates/marches/calendar.html:63 templates/marches/detail.html:32
+msgid "Statut"
+msgstr "Status"
+
+#: core/models.py:59 partenaires/models.py:94
+msgid "statut"
+msgstr "status"
+
+#: marches/admin.py:37
+msgid "statut automatique"
+msgstr "automatic status"
+
+#: templates/core/institution/index.html:11
+msgid "Statut, création, raison d'être, historique"
+msgstr "Status, founding, purpose, history"
+
+#: templates/partials/footer.html:7
+msgid "Structure d'alerte, d'achat, d'importation et de stockage des produits de grande consommation, au service de l'approvisionnement des ménages."
+msgstr "A body for monitoring, purchasing, importing and storing essential consumer goods, serving household supply."
+
+#: templates/partials/pagination.html:6
+msgid "Suivant"
+msgstr "Next"
+
+#: marches/models.py:116
+msgid "Terminé"
+msgstr "Ended"
+
+#: produits/urls.py:10
+msgid "terroir/"
+msgstr "local-products/"
+
+#: actualites/models.py:38
+msgid "texte"
+msgstr "text"
+
+#: actualites/models.py:36
+msgid "texte alternatif de l'image"
+msgstr "image alt text"
+
+#: actualites/models.py:64
+msgid "Texte de création"
+msgstr "Founding text"
+
+#: core/models.py:334
+msgid "thème"
+msgstr "theme"
+
+#: core/models.py:273 core/models.py:291 marches/models.py:118
+msgid "titre"
+msgstr "title"
+
+#: templates/partenaires/directory.html:13 templates/partenaires/tender_list.html:8 templates/produits/price_list.html:14
+msgid "Tous"
+msgstr "All"
+
+#: templates/partials/footer.html:44
+msgid "Tous droits réservés"
+msgstr "All rights reserved"
+
+#: templates/marches/map.html:35
+msgid "Tous les jours"
+msgstr "Every day"
+
+#: templates/core/home.html:66
+msgid "Tous les marchés"
+msgstr "All markets"
+
+#: templates/marches/map.html:14 templates/partials/market_filters.html:7
+msgid "Tous les types"
+msgstr "All types"
+
+#: templates/actualites/documents.html:9 templates/actualites/documents.html:11 templates/actualites/list.html:9
+msgid "Toutes"
+msgstr "All"
+
+#: templates/core/home.html:141
+msgid "Toutes les actualités"
+msgstr "All news"
+
+#: templates/core/home.html:72 templates/partials/market_filters.html:14
+msgid "Toutes les villes"
+msgstr "All cities"
+
+#: templates/partials/factcheck.html:10
+msgid "Toutes les vérifications"
+msgstr "All fact-checks"
+
+#: templates/produits/product_detail.html:18
+msgid "Toutes villes"
+msgstr "All cities"
+
+#: core/models.py:376
+msgid "traitement"
+msgstr "processing"
+
+#: partenaires/admin.py:53
+msgid "Traitement"
+msgstr "Processing"
+
+#: core/models.py:362
+msgid "Traité"
+msgstr "Processed"
+
+#: partenaires/models.py:97
+msgid "traité par"
+msgstr "handled by"
+
+#: partenaires/models.py:17
+msgid "Transformateur"
+msgstr "Processor"
+
+#: templates/partials/market_filters.html:24
+msgid "Tri"
+msgstr "Sort"
+
+#: actualites/models.py:164
+msgid "Trompeur"
+msgstr "Misleading"
+
+#: templates/marches/index.html:31
+msgid "Trouver un marché"
+msgstr "Find a market"
+
+#: templates/core/home.html:27
+msgid "Trouver un point de vente"
+msgstr "Find a sales point"
+
+#: templates/marches/map.html:4
+msgid "Trouvez le marché MIRAP ou le magasin-témoin le plus proche de chez vous."
+msgstr "Find the MIRAP market or reference store nearest to you."
+
+#: templates/marches/calendar.html:63 templates/marches/detail.html:24
+msgid "Type"
+msgstr "Type"
+
+#: templates/core/home.html:64 templates/marches/map.html:13 templates/partials/market_filters.html:5
+msgid "Type de marché"
+msgstr "Market type"
+
+#: marches/models.py:65 marches/models.py:121 produits/models.py:86
+msgid "type de marché"
+msgstr "market type"
+
+#: partenaires/models.py:76
+msgid "type de partenaire"
+msgstr "partner type"
+
+#: marches/urls.py:13
+msgid "type/<slug:slug>/"
+msgstr "type/<slug:slug>/"
+
+#: marches/models.py:66
+msgid "types de marchés"
+msgstr "market types"
+
+#: templates/actualites/detail.html:19
+msgid "Télécharger le document (PDF)"
+msgstr "Download the document (PDF)"
+
+#: core/models.py:108 core/models.py:158 core/models.py:367
+msgid "téléphone"
+msgstr "phone"
+
+#: partenaires/models.py:80
+msgid "téléphone (WhatsApp)"
+msgstr "phone (WhatsApp)"
+
+#: marches/models.py:50
+msgid "Témoin de vente"
+msgstr "Reference store"
+
+#: templates/core/contact_done.html:7
+msgid "Un accusé de réception vous a été adressé par e-mail. Nos services vous répondront dans les meilleurs délais."
+msgstr "An acknowledgement has been sent to you by email. Our team will reply as soon as possible."
+
+#: templates/partenaires/apply_done.html:8
+msgid "Un accusé de réception vous a été envoyé par e-mail. Vous serez informé(e) de la décision de la MIRAP."
+msgstr "An acknowledgement has been sent to you by email. You will be informed of MIRAP's decision."
+
+#: produits/models.py:145
+msgid "Un ingrédient par ligne."
+msgstr "One ingredient per line."
+
+#: core/models.py:240
+msgid "unité"
+msgstr "unit"
+
+#: core/models.py:194
+msgid "Urgent"
+msgstr "Urgent"
+
+#: actualites/models.py:41
+msgid "urgent"
+msgstr "urgent"
+
+#: templates/partials/mini_calendar.html:12
+msgctxt "vendredi"
+msgid "V"
+msgstr "F"
+
+#: core/models.py:239
+msgid "valeur"
+msgstr "value"
+
+#: marches/admin.py:68
+msgid "Validation"
+msgstr "Approval"
+
+#: core/admin_mixins.py:134
+msgid "Valider et publier"
+msgstr "Approve and publish"
+
+#: core/models.py:68
+msgid "validé par"
+msgstr "approved by"
+
+#: templates/marches/calendar.html:21
+msgid "Ven"
+msgstr "Fri"
+
+#: templates/partials/mini_calendar.html:12
+msgid "Vendredi"
+msgstr "Friday"
+
+#: actualites/models.py:167
+msgid "verdict"
+msgstr "verdict"
+
+#: templates/partials/header.html:11
+msgid "Version complète"
+msgstr "Full version"
+
+#: templates/partials/header.html:11
+msgid "Version légère"
+msgstr "Lite version"
+
+#: core/urls.py:24
+msgid "version-legere/"
+msgstr "lite-version/"
+
+#: actualites/models.py:146
+msgid "vidéo"
+msgstr "video"
+
+#: templates/actualites/mediatheque.html:13
+msgid "Vidéos"
+msgstr "Videos"
+
+#: actualites/models.py:147
+msgid "vidéos"
+msgstr "videos"
+
+#: templates/core/home.html:70 templates/marches/detail.html:25 templates/partials/market_filters.html:12
+msgid "Ville"
+msgstr "City"
+
+#: core/models.py:156 core/models.py:371 marches/models.py:24
+msgid "ville"
+msgstr "city"
+
+#: templates/marches/map.html:12
+msgid "Ville ou quartier"
+msgstr "City or neighbourhood"
+
+#: marches/models.py:33
+msgid "villes"
+msgstr "cities"
+
+#: core/models.py:242
+msgid "visible"
+msgstr "visible"
+
+#: templates/marches/calendar.html:63 templates/marches/map.html:45
+msgid "Voir la fiche"
+msgstr "View details"
+
+#: templates/core/home.html:28 templates/partials/market_card.html:21
+msgid "Voir la fiche du marché"
+msgstr "View market details"
+
+#: templates/core/home.html:26
+msgid "Voir le calendrier"
+msgstr "View the calendar"
+
+#: templates/marches/calendar.html:63 templates/marches/detail.html:61
+msgid "Voir sur la carte"
+msgstr "View on map"
+
+#: templates/marches/index.html:23
+msgid "Voir tous"
+msgstr "View all"
+
+#: templates/core/home.html:88
+msgid "Voir tous les produits et prix"
+msgstr "View all products and prices"
+
+#: partenaires/models.py:87
+msgid "volumes ou capacité mensuelle"
+msgstr "monthly volumes or capacity"
+
+#: templates/partenaires/apply_done.html:6
+msgid "Votre candidature a bien été reçue."
+msgstr "Your application has been received."
+
+#: partenaires/admin.py:65
+msgid "Votre candidature de partenariat MIRAP"
+msgstr "Your MIRAP partnership application"
+
+#: templates/emails/application_ack.txt:5
+msgid "Votre dossier va être étudié par nos services. Vous serez informé(e) de la décision par e-mail."
+msgstr "Your application will be reviewed by our team. You will be informed of the decision by email."
+
+#: templates/core/faq.html:17
+msgid "Vous ne trouvez pas la réponse ?"
+msgstr "Can't find the answer?"
+
+#: templates/partials/price_card.html:16
+msgid "Vous économisez"
+msgstr "You save"
+
+#: templates/marches/map.html:45
+msgid "Vous êtes ici"
+msgstr "You are here"
+
+#: actualites/models.py:162
+msgid "Vrai"
+msgstr "True"
+
+#: templates/actualites/factchecks.html:3 templates/actualites/factchecks.html:6 templates/partials/factcheck.html:4
+msgid "Vrai ou Faux"
+msgstr "True or False"
+
+#: actualites/models.py:177 actualites/models.py:178
+msgid "vrai ou faux"
+msgstr "true or false"
+
+#: actualites/urls.py:12
+msgid "vrai-ou-faux/"
+msgstr "fact-check/"
+
+#: actualites/models.py:169
+msgid "vérifié le"
+msgstr "checked on"
+
+#: templates/partials/factcheck.html:8
+#, python-format
+msgid "Vérifié par la MIRAP le %(d)s à %(h)s"
+msgstr "Checked by MIRAP on %(d)s at %(h)s"
+
+#: templates/actualites/detail.html:24
+msgid "À lire aussi"
+msgstr "Read also"
+
+#: marches/models.py:114
+msgid "À venir"
+msgstr "Upcoming"
+
+#: marches/utils.py:101
+msgid "À venir et en cours"
+msgstr "Upcoming and ongoing"
+
+#: templates/core/institution/presentation.html:14
+msgid "Établissement public de type particulier, doté de la personnalité juridique et de l'autonomie financière"
+msgstr "Special public body with legal personality and financial autonomy"
+
+#: marches/admin.py:71
+msgid "État"
+msgstr "State"

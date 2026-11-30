@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Plan du site" %}{% endblock %}
+{% block content %}
+{% trans "Plan du site" as t %}
+{% include "partials/page_header.html" with title=t %}
+<section class="section"><div class="container sitemap grid grid--3">
+  <ul><li><a href="{% url 'core:home' %}">{% trans "Accueil" %}</a></li>
+    <li><a href="{% url 'core:institution' %}">{% trans "La MIRAP" %}</a><ul>
+      <li><a href="{% url 'core:presentation' %}">{% trans "Présentation" %}</a></li>
+      <li><a href="{% url 'core:missions' %}">{% trans "Missions" %}</a></li>
+      <li><a href="{% url 'core:governance' %}">{% trans "Gouvernance et organisation" %}</a></li>
+      <li><a href="{% url 'core:director_word' %}">{% trans "Mot de l'Administrateur" %}</a></li></ul></li>
+    <li><a href="{% url 'marches:index' %}">{% trans "Nos marchés" %}</a><ul>
+      {% for t in market_types %}<li><a href="{{ t.get_absolute_url }}">{{ t.name }}</a></li>{% endfor %}</ul></li></ul>
+  <ul><li><a href="{% url 'produits:list' %}">{% trans "Produits et prix" %}</a></li>
+    <li><a href="{% url 'marches:map' %}">{% trans "Carte des points de vente" %}</a></li>
+    <li><a href="{% url 'marches:calendar' %}">{% trans "Calendrier" %}</a></li>
+    <li><a href="{% url 'partenaires:index' %}">{% trans "Partenaires" %}</a><ul>
+      <li><a href="{% url 'produits:terroir' %}">{% trans "Produits du terroir" %}</a></li>
+      <li><a href="{% url 'partenaires:directory' %}">{% trans "Liste des partenaires" %}</a></li>
+      <li><a href="{% url 'partenaires:conditions' %}">{% trans "Devenir partenaire" %}</a></li>
+      <li><a href="{% url 'partenaires:tenders' %}">{% trans "Appels d'offres et avis" %}</a></li></ul></li></ul>
+  <ul><li><a href="{% url 'actualites:list' %}">{% trans "Actualités" %}</a><ul>
+      <li><a href="{% url 'actualites:communiques' %}">{% trans "Communiqués" %}</a></li>
+      <li><a href="{% url 'actualites:mediatheque' %}">{% trans "Médiathèque" %}</a></li>
+      <li><a href="{% url 'actualites:documents' %}">{% trans "Documents officiels" %}</a></li></ul></li>
+    <li><a href="{% url 'core:faq' %}">{% trans "Questions fréquentes" %}</a></li>
+    <li><a href="{% url 'core:contact' %}">{% trans "Contact et signalement" %}</a></li>
+    <li><a href="{% url 'core:legal' 'mentions-legales' %}">{% trans "Mentions légales" %}</a></li>
+    <li><a href="{% url 'core:legal' 'confidentialite' %}">{% trans "Confidentialité et cookies" %}</a></li></ul>
+</div></section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mot de l'Administrateur" %}{% endblock %}
+{% block content %}
+{% trans "Mot de l'Administrateur" as t %}{% trans "La MIRAP" as p %}{% url 'core:institution' as pu %}
+{% include "partials/page_header.html" with title=t parent_label=p parent_url=pu %}
+<section class="section">
+  <div class="container word">
+    <figure class="word__photo">
+      {% if page.image %}<img src="{{ page.image.url }}" alt="M. Cyprien BAMZOK NTOL" width="320" height="400">
+      {% elif director.photo %}<img src="{{ director.photo.url }}" alt="{{ director.name }}" width="320" height="400">{% endif %}
+      <figcaption><strong>M. Cyprien BAMZOK NTOL</strong><br>{% trans "Administrateur" %}</figcaption>
+    </figure>
+    <div class="prose">{% if page %}{{ page.body|safe }}{% else %}<p class="empty">{% trans "Contenu en cours de rédaction." %}</p>{% endif %}</div>
+  </div>
+</section>
+{% endblock %}

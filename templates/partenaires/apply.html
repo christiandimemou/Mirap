@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Fiche d'inscription partenaire" %}{% endblock %}
+{% block content %}
+{% trans "Fiche d'inscription partenaire" as t %}{% trans "Devenir partenaire" as p %}{% url 'partenaires:conditions' as pu %}
+{% include "partials/page_header.html" with title=t parent_label=p parent_url=pu %}
+<section class="section"><div class="container narrow">
+  <form class="form" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <fieldset><legend>{% trans "Identification" %}</legend>
+      {% include "partials/form_field.html" with field=form.partner_type %}
+      {% include "partials/form_field.html" with field=form.organization %}
+      {% include "partials/form_field.html" with field=form.contact_name %}
+    </fieldset>
+    <fieldset><legend>{% trans "Coordonnées" %}</legend>
+      <div class="form-row">{% include "partials/form_field.html" with field=form.phone %}{% include "partials/form_field.html" with field=form.email %}</div>
+      <div class="form-row">{% include "partials/form_field.html" with field=form.region %}{% include "partials/form_field.html" with field=form.department %}</div>
+      {% include "partials/form_field.html" with field=form.locality %}
+    </fieldset>
+    <fieldset><legend>{% trans "Offre" %}</legend>
+      {% include "partials/form_field.html" with field=form.products_offered %}
+      <div class="form-row">{% include "partials/form_field.html" with field=form.monthly_capacity %}{% include "partials/form_field.html" with field=form.seasonality %}</div>
+    </fieldset>
+    <fieldset><legend>{% trans "Pièces jointes" %}</legend>{% include "partials/form_field.html" with field=form.attachments %}</fieldset>
+    <fieldset><legend>{% trans "Consentement" %}</legend>
+      {% include "partials/form_field.html" with field=form.accepts_terms %}
+      {% include "partials/form_field.html" with field=form.accepts_data_processing %}
+      {% include "partials/form_field.html" with field=form.accepts_publication %}
+    </fieldset>
+    <div class="hp" aria-hidden="true">{{ form.website }}</div>{{ form.form_token }}
+    <button class="btn btn--primary" type="submit">{% trans "Envoyer ma candidature" %}</button>
+  </form>
+</div></section>
+{% endblock %}

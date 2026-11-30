@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Missions" %}{% endblock %}
+{% block content %}
+{% trans "Nos missions" as t %}{% trans "La MIRAP" as p %}{% url 'core:institution' as pu %}
+{% include "partials/page_header.html" with title=t parent_label=p parent_url=pu %}
+<section class="section">
+  <div class="container grid grid--2">
+    {% for m in missions %}
+      <article class="card mission-card">
+        {% if m.image %}<img src="{{ m.image.url }}" alt="" loading="lazy">{% endif %}
+        <p class="mission-card__num">{{ forloop.counter|stringformat:"02d" }}</p>
+        <h2>{{ m.title }}</h2>
+        <p>{{ m.description|linebreaksbr }}</p>
+        {% if m.link %}<a class="link-arrow" href="{{ m.link }}">{% trans "En savoir plus" %} →</a>{% endif %}
+      </article>
+    {% empty %}
+      <p class="empty">{% trans "Contenu en cours de rédaction." %}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

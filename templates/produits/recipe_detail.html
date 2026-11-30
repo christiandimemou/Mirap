@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ recipe.title }}{% endblock %}
+{% block content %}
+{% trans "Produits du terroir" as p %}{% url 'produits:terroir' as pu %}
+{% include "partials/page_header.html" with title=recipe.title parent_label=p parent_url=pu %}
+<section class="section"><div class="container split">
+  <div class="prose">
+    {% if recipe.image %}<img class="detail-cover" src="{{ recipe.image.url }}" alt="{{ recipe.title }}">{% endif %}
+    <h2>{% trans "Préparation" %}</h2>{{ recipe.steps|linebreaks }}
+  </div>
+  <aside class="card"><h2>{% trans "Ingrédients" %}</h2><ul>{% for i in recipe.ingredient_list %}<li>{{ i }}</li>{% endfor %}</ul>
+    {% if recipe.products.all %}<h3>{% trans "Produits du terroir utilisés" %}</h3><ul>{% for p in recipe.products.all %}<li><a href="{{ p.get_absolute_url }}">{{ p.name }}</a></li>{% endfor %}</ul>{% endif %}
+  </aside>
+</div></section>
+{% endblock %}

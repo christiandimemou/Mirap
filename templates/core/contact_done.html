@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Message envoyé" %}{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow confirm">
+  <h1>{% trans "Merci, votre message a bien été envoyé." %}</h1>
+  <p>{% trans "Un accusé de réception vous a été adressé par e-mail. Nos services vous répondront dans les meilleurs délais." %}</p>
+  <a class="btn btn--primary" href="{% url 'core:home' %}">{% trans "Retour à l'accueil" %}</a>
+</div></section>
+{% endblock %}

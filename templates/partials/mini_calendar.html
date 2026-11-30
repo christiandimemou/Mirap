@@ -1,0 +1,30 @@
+{% load i18n %}
+{# Mini-calendrier du mois : jours d'activité en vert (clic → calendrier complet) #}
+<div class="mini-cal">
+  <div class="mini-cal__head">
+    <p class="mini-cal__title">{{ month_date|date:"F Y"|capfirst }}</p>
+    <a class="link-arrow" href="{% url 'marches:calendar' %}">{% trans "Calendrier complet" %}</a>
+  </div>
+  <table>
+    <thead><tr>
+      <th scope="col" abbr="{% trans 'Lundi' %}">{% trans "L" context "lundi" %}</th><th scope="col" abbr="{% trans 'Mardi' %}">{% trans "M" context "mardi" %}</th>
+      <th scope="col" abbr="{% trans 'Mercredi' %}">{% trans "M" context "mercredi" %}</th><th scope="col" abbr="{% trans 'Jeudi' %}">{% trans "J" context "jeudi" %}</th>
+      <th scope="col" abbr="{% trans 'Vendredi' %}">{% trans "V" context "vendredi" %}</th><th scope="col" abbr="{% trans 'Samedi' %}">{% trans "S" context "samedi" %}</th>
+      <th scope="col" abbr="{% trans 'Dimanche' %}">{% trans "D" context "dimanche" %}</th>
+    </tr></thead>
+    <tbody>
+      {% for week in grid %}
+      <tr>
+        {% for day in week %}
+          <td class="{% if day.events and day.in_month %}has-event{% endif %}{% if day.is_today %} is-today{% endif %}">
+            {% if day.in_month %}
+              {% if day.events %}<a href="{% url 'marches:calendar' %}?annee={{ day.date.year }}&mois={{ day.date.month }}#jour-{{ day.date|date:'Y-m-d' }}" title="{{ day.events|length }} {% trans 'activité(s)' %}">{{ day.date.day }}</a>{% else %}{{ day.date.day }}{% endif %}
+            {% endif %}
+          </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="mini-cal__legend"><span class="legend__swatch" aria-hidden="true"></span>{% trans "Jour avec une activité prévue" %}</p>
+</div>

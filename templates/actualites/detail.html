@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block meta_description %}{{ article.summary|default:article.body|striptags|truncatechars:160 }}{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+{% block og_image %}{% if article.image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}">{% endif %}{% endblock %}
+{% block content %}
+<article>
+  <header class="page-header"><div class="container narrow">
+    <p class="page-header__crumb"><a href="{% url 'actualites:list' %}">{% trans "Actualités" %}</a> / {{ article.get_category_display }}</p>
+    {% if article.kind == 'communique' %}<span class="badge badge--release">{% trans "Communiqué officiel" %}</span>{% endif %}
+    <h1>{{ article.title }}</h1>
+    <p class="muted"><time datetime="{{ article.date|date:'Y-m-d' }}">{{ article.date|date:"l j F Y" }}</time></p>
+  </div></header>
+  <div class="section"><div class="container narrow prose">
+    {% if article.image %}<img class="detail-cover" src="{{ article.image.url }}" alt="{{ article.image_alt }}" width="800" height="450">{% endif %}
+    {% if article.summary %}<p class="lead">{{ article.summary }}</p>{% endif %}
+    {{ article.body|safe }}
+    {% if article.attachment %}<p><a class="btn btn--light" href="{{ article.attachment.url }}" download>📄 {% trans "Télécharger le document (PDF)" %}</a></p>{% endif %}
+    {% include "partials/share.html" with share_text=article.title %}
+  </div></div>
+</article>
+{% if related %}<section class="section section--tint"><div class="container">
+  <h2 class="section-title">{% trans "À lire aussi" %}</h2>
+  <div class="grid grid--3">{% for article in related %}{% include "partials/article_card.html" %}{% endfor %}</div>
+</div></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Gouvernance et organisation" %}{% endblock %}
+{% block content %}
+{% trans "Gouvernance et organisation" as t %}{% trans "La MIRAP" as p %}{% url 'core:institution' as pu %}
+{% include "partials/page_header.html" with title=t intro=page.intro parent_label=p parent_url=pu %}
+<section class="section">
+  <div class="container">
+    <div class="grid grid--3">
+      {% for m in members %}
+        <article class="card person">
+          {% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ m.name }}" loading="lazy" width="160" height="160">{% endif %}
+          <h2 class="person__name">{{ m.name }}</h2>
+          <p class="person__role">{{ m.position }}{% if m.since %} ({% trans "depuis" %} {{ m.since }}){% endif %}</p>
+        </article>
+      {% endfor %}
+    </div>
+    {% if page %}<div class="prose">{{ page.body|safe }}</div>{% endif %}
+  </div>
+</section>
+{% if offices %}
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section-title">{% trans "Implantations" %}</h2>
+    <div class="grid grid--2">
+      {% for o in offices %}
+        <article class="card"><h3>{{ o.name }}</h3><p>{{ o.address|linebreaksbr }}</p>{% if o.phone %}<p>{{ o.phone }}</p>{% endif %}{% if o.opening_hours %}<p>{{ o.opening_hours }}</p>{% endif %}</article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n mirap_tags %}
+{% block title %}{% trans "Produits et prix" %}{% endblock %}
+{% block meta_description %}{% trans "Prix du riz, de l'huile, du sucre, de la farine et des produits de grande consommation dans les marchés MIRAP au Cameroun." %}{% endblock %}
+{% block content %}
+{% trans "Produits et prix" as t %}{% trans "Prix pratiqués dans les marchés MIRAP et les magasins-témoins." as i %}
+{% include "partials/page_header.html" with title=t intro=i %}
+<section class="section">
+  <div class="container">
+    <form class="filters" method="get" role="search">
+      <label>{% trans "Produit" %}<input type="search" name="q" value="{{ filters.q }}" placeholder="{% trans 'Ex. : riz' %}"></label>
+      <label>{% trans "Catégorie" %}<select name="categorie" data-autosubmit><option value="">{% trans "Toutes" %}</option>
+        {% for c in categories %}<option value="{{ c.slug }}"{% if filters.categorie == c.slug %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+      <label>{% trans "Type de marché" %}<select name="type" data-autosubmit><option value="">{% trans "Tous" %}</option>
+        {% for t in types %}<option value="{{ t.slug }}"{% if filters.type == t.slug %} selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></label>
+      <label>{% trans "Ville" %}<select name="ville" data-autosubmit><option value="">{% trans "Toutes" %}</option>
+        {% for c in cities %}<option value="{{ c.slug }}"{% if filters.ville == c.slug %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+      <button class="btn btn--primary" type="submit">{% trans "Rechercher" %}</button>
+    </form>
+    <p class="notice">{% trans "Les prix affichés sont ceux pratiqués sur les sites MIRAP. La MIRAP ne fixe pas les prix du marché." %}</p>
+    <div class="grid grid--4">
+      {% for price in prices %}{% include "partials/price_card.html" %}{% empty %}<p class="empty">{% trans "Aucun prix publié pour ces critères." %}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

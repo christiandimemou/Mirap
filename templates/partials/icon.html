@@ -1,0 +1,13 @@
+{# Pictogrammes linéaires, trait 2 px, angles arrondis (charte §05). Usage : include "partials/icon.html" with name="search" #}
+<svg class="icon{% if cls %} {{ cls }}{% endif %}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+{% if name == "search" %}<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+{% elif name == "menu" %}<path d="M4 6h16M4 12h16M4 18h16"/>
+{% elif name == "bolt" %}<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>
+{% elif name == "alert" %}<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>
+{% elif name == "qr" %}<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/>
+{% elif name == "calendar" %}<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+{% elif name == "pin" %}<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+{% elif name == "basket" %}<path d="m5 11 4-7M19 11l-4-7M2 11h20l-2 9H4z"/><path d="M9 15v2M15 15v2"/>
+{% elif name == "tag" %}<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>
+{% endif %}
+</svg>

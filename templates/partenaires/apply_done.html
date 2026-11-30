@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Candidature envoyée" %}{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow confirm">
+  <h1>{% trans "Votre candidature a bien été reçue." %}</h1>
+  {% if reference %}<p>{% trans "Référence" %} : <strong>{{ reference }}</strong></p>{% endif %}
+  <p>{% trans "Un accusé de réception vous a été envoyé par e-mail. Vous serez informé(e) de la décision de la MIRAP." %}</p>
+  <a class="btn btn--primary" href="{% url 'partenaires:index' %}">{% trans "Retour à l'espace partenaires" %}</a>
+</div></section>
+{% endblock %}

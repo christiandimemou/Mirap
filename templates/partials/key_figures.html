@@ -1,0 +1,13 @@
+{% load i18n %}
+{% if key_figures %}
+<section class="section section--creme" aria-labelledby="chiffres-cles">
+  <div class="container">
+    <div class="section-head"><h2 id="chiffres-cles" class="section-title">{% trans "La MIRAP en chiffres" %}</h2></div>
+    <ul class="key-figures">
+      {% for f in key_figures %}
+        <li class="key-figure"><strong>{{ f.value }}</strong><span>{% if f.unit %}{{ f.unit }} {% endif %}{{ f.label }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}

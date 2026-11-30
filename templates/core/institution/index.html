@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "La MIRAP" %}{% endblock %}
+{% block content %}
+{% trans "La MIRAP" as t %}
+{% include "partials/page_header.html" with title=t intro=page.intro %}
+<section class="section">
+  <div class="container">
+    <div class="notice">{% trans "La MIRAP ne vend pas en permanence et ne fixe pas les prix : elle régule l'approvisionnement du marché en produits de grande consommation." %}</div>
+    <div class="grid grid--4 tiles">
+      <a class="tile" href="{% url 'core:presentation' %}"><strong>{% trans "Présentation" %}</strong><span>{% trans "Statut, création, raison d'être, historique" %}</span></a>
+      <a class="tile" href="{% url 'core:missions' %}"><strong>{% trans "Missions" %}</strong><span>{% trans "Les cinq missions de la MIRAP" %}</span></a>
+      <a class="tile" href="{% url 'core:governance' %}"><strong>{% trans "Gouvernance et organisation" %}</strong><span>{% trans "Administrateur, Comité de gestion, tutelles, implantations" %}</span></a>
+      <a class="tile" href="{% url 'core:director_word' %}"><strong>{% trans "Mot de l'Administrateur" %}</strong><span>M. Cyprien BAMZOK NTOL</span></a>
+    </div>
+  </div>
+</section>
+{% if missions %}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">{% trans "Nos missions" %}</h2>
+    <ol class="missions">{% for m in missions %}<li><strong>{{ m.title }}</strong> — {{ m.description|truncatewords:25 }}</li>{% endfor %}</ol>
+  </div>
+</section>
+{% endif %}
+{% include "partials/key_figures.html" %}
+{% endblock %}

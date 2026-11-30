@@ -1,0 +1,19 @@
+{% autoescape off %}Nouveau message reçu via le site web.
+
+Objet     : {{ msg.get_subject_display }}
+Nom       : {{ msg.name }}
+E-mail    : {{ msg.email }}
+Téléphone : {{ msg.phone|default:"—" }}
+{% if msg.subject == "signalement" %}
+SIGNALEMENT
+Produit : {{ msg.report_product }}
+Ville   : {{ msg.report_city }}
+Lieu    : {{ msg.report_place|default:"—" }}
+Date    : {{ msg.report_date|default:"—" }}
+Photo   : {% if msg.report_photo %}oui{% else %}non{% endif %}
+{% endif %}
+Message :
+{{ msg.message }}
+
+Traiter dans l'administration : {{ admin_url }}
+{% endautoescape %}

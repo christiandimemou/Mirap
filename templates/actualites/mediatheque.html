@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Médiathèque" %}{% endblock %}
+{% block content %}
+{% trans "Médiathèque" as t %}{% trans "L'action de la MIRAP en images." as i %}
+{% include "partials/page_header.html" with title=t intro=i %}
+<section class="section"><div class="container">
+  <h2 class="section-title">{% trans "Albums photo" %}</h2>
+  <div class="grid grid--3">{% for a in albums %}
+    <a class="card album-card" href="{{ a.get_absolute_url }}">{% if a.cover %}<img src="{{ a.cover.url }}" alt="" loading="lazy">{% endif %}<strong>{{ a.title }}</strong><small class="muted">{{ a.date|date:"j F Y" }}</small></a>
+  {% empty %}<p class="empty">{% trans "Aucun album publié." %}</p>{% endfor %}</div>
+  {% if videos %}
+  <h2 class="section-title">{% trans "Vidéos" %}</h2>
+  <div class="grid grid--2">{% for v in videos %}
+    <figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.youtube_id }}" title="{{ v.title }}" loading="lazy" allowfullscreen></iframe><figcaption>{{ v.title }}</figcaption></figure>
+  {% endfor %}</div>
+  {% endif %}
+</div></section>
+{% endblock %}

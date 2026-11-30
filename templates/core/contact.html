@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Contact et signalement" %}{% endblock %}
+{% block content %}
+{% trans "Contact et signalement" as t %}{% trans "Joignez la MIRAP ou signalez une pénurie, une hausse anormale de prix." as i %}
+{% include "partials/page_header.html" with title=t intro=i %}
+<section class="section">
+  <div class="container split split--form">
+    <form class="form" method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% include "partials/form_field.html" with field=form.subject %}
+      <div class="form-row">
+        {% include "partials/form_field.html" with field=form.name %}
+        {% include "partials/form_field.html" with field=form.email %}
+      </div>
+      {% include "partials/form_field.html" with field=form.phone %}
+      <fieldset class="report-fields" data-show-when="subject=signalement">
+        <legend>{% trans "Détails du signalement" %}</legend>
+        <div class="form-row">
+          {% include "partials/form_field.html" with field=form.report_product %}
+          {% include "partials/form_field.html" with field=form.report_city %}
+        </div>
+        <div class="form-row">
+          {% include "partials/form_field.html" with field=form.report_place %}
+          {% include "partials/form_field.html" with field=form.report_date %}
+        </div>
+        {% include "partials/form_field.html" with field=form.report_photo %}
+      </fieldset>
+      {% include "partials/form_field.html" with field=form.message %}
+      {% include "partials/form_field.html" with field=form.consent %}
+      <div class="hp" aria-hidden="true">{{ form.website }}</div>{{ form.form_token }}
+      <button class="btn btn--primary" type="submit">{% trans "Envoyer" %}</button>
+    </form>
+    <aside class="contact-info">
+      <h2>{% trans "Nos coordonnées" %}</h2>
+      {% for o in offices %}
+        <div class="card"><h3>{{ o.name }}</h3><p>{{ o.address|linebreaksbr }}</p>
+          {% if o.phone %}<p><a href="tel:{{ o.phone|cut:' ' }}">{{ o.phone }}</a></p>{% endif %}
+          {% if o.email %}<p><a href="mailto:{{ o.email }}">{{ o.email }}</a></p>{% endif %}
+          {% if o.opening_hours %}<p>{{ o.opening_hours }}</p>{% endif %}
+          {% if o.latitude %}<a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&destination={{ o.latitude|stringformat:'s' }},{{ o.longitude|stringformat:'s' }}" target="_blank" rel="noopener">{% trans "Itinéraire" %} →</a>{% endif %}
+        </div>
+      {% empty %}
+        {% if site.address %}<p>{{ site.address|linebreaksbr }}</p>{% endif %}
+        {% if site.phone %}<p>{{ site.phone }}</p>{% endif %}
+      {% endfor %}
+      {% if site.whatsapp_channel_url %}<a class="btn btn--whatsapp" href="{{ site.whatsapp_channel_url }}" target="_blank" rel="noopener">{% trans "Chaîne WhatsApp" %}</a>{% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

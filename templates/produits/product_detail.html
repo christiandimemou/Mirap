@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n static mirap_tags %}
+{% block title %}{% blocktrans with name=product.name %}Prix {{ name }}{% endblocktrans %} — {{ product.packaging }}{% endblock %}
+{% block meta_description %}{% blocktrans with name=product.name %}Prix MIRAP du produit {{ name }} et historique des prix.{% endblocktrans %}{% endblock %}
+{% block content %}
+{% trans "Produits et prix" as p %}{% url 'produits:list' as pu %}
+{% include "partials/page_header.html" with title=product.name intro=product.packaging parent_label=p parent_url=pu %}
+<section class="section">
+  <div class="container split">
+    <div>
+      {% if product.image %}<img class="detail-cover" src="{{ product.image.url }}" alt="{{ product.name }}" width="600" height="400">{% endif %}
+      {% if product.description %}<div class="prose">{{ product.description|linebreaks }}</div>{% endif %}
+      <h2>{% trans "Prix actuels" %}</h2>
+      <table class="table">
+        <thead><tr><th>{% trans "Type de marché" %}</th><th>{% trans "Ville" %}</th><th>{% trans "Prix MIRAP" %}</th><th>{% trans "Mise à jour" %}</th></tr></thead>
+        <tbody>
+          {% for p in current_prices %}
+            <tr><td>{% type_badge p.market_type %}</td><td>{{ p.city.name|default:_("Toutes villes") }}</td><td><strong>{{ p.amount|fcfa }}</strong></td><td>{{ p.effective_date|date:"d/m/Y" }}</td></tr>
+          {% empty %}
+            <tr><td colspan="4" class="empty">{% trans "Aucun prix publié." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if history_series %}
+        <h2>{% trans "Historique des prix" %}</h2>
+        <div class="chart-box"><canvas id="price-chart" aria-label="{% trans 'Courbe d’évolution des prix' %}" role="img"></canvas></div>
+        {{ history_series|json_script:"price-history" }}
+      {% endif %}
+    </div>
+    <aside class="detail-aside">
+      <div class="card"><h3>{% trans "Où l'acheter ?" %}</h3>
+        <ul>{% for m in markets %}<li><a href="{{ m.get_absolute_url }}">{{ m.title }}</a> — {{ m.city.name }}, {{ m.start_date|date:"j M" }}</li>{% empty %}<li class="muted">{% trans "Aucun marché annoncé." %}</li>{% endfor %}</ul>
+        <a class="link-arrow" href="{% url 'marches:map' %}">{% trans "Carte des points de vente" %} →</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+{% if history_series %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+<script src="{% static 'js/price-chart.js' %}" defer></script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n mirap_tags %}
+{% block title %}{% trans "Nos marchés" %}{% endblock %}
+{% block meta_description %}{% trans "Marchés MIRAP à Yaoundé, Douala et dans tout le Cameroun : marchés périodiques, témoins de vente, marchés spéciaux et forains." %}{% endblock %}
+{% block content %}
+{% trans "Nos marchés" as t %}{% trans "Quatre types de marchés pour acheter les produits de grande consommation au meilleur prix." as i %}
+{% include "partials/page_header.html" with title=t intro=i %}
+
+<section class="section">
+  <div class="container grid grid--2">
+    {% for item in types_overview %}
+      <article class="card type-card" style="--badge:{{ item.type.color }}">
+        <h2><a href="{{ item.type.get_absolute_url }}">{{ item.type.name }}</a></h2>
+        <p>{{ item.type.description }}</p>
+        {% if item.type.opening_info %}<p class="muted">{% trans "Ouverture" %} : {{ item.type.opening_info }}</p>{% endif %}
+        <ul class="type-card__next">
+          {% for m in item.markets %}
+            <li><a href="{{ m.get_absolute_url }}">{{ m.title }}</a> — {{ m.city.name }}, {{ m.start_date|date:"j M" }}</li>
+          {% empty %}
+            <li class="muted">{% trans "Aucun marché annoncé." %}</li>
+          {% endfor %}
+        </ul>
+        <a class="link-arrow" href="{{ item.type.get_absolute_url }}">{% trans "Voir tous" %} →</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="liste">
+  <div class="container">
+    <h2 class="section-title">{% trans "Trouver un marché" %}</h2>
+    {% include "partials/market_filters.html" %}
+    <div class="grid grid--3">
+      {% for market in page_obj %}{% include "partials/market_card.html" %}{% empty %}<p class="empty">{% trans "Aucun marché ne correspond à ces critères." %}</p>{% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+{% endblock %}

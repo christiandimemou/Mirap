@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ tender.reference }} — {{ tender.title }}{% endblock %}
+{% block content %}
+{% trans "Appels d'offres et avis" as p %}{% url 'partenaires:tenders' as pu %}
+{% include "partials/page_header.html" with title=tender.title parent_label=p parent_url=pu %}
+<section class="section"><div class="container narrow">
+  <dl class="facts">
+    <div><dt>{% trans "Référence" %}</dt><dd>{{ tender.reference }}</dd></div>
+    <div><dt>{% trans "Publication" %}</dt><dd>{{ tender.publication_date|date:"j F Y" }}</dd></div>
+    <div><dt>{% trans "Date limite" %}</dt><dd>{{ tender.deadline|date:"j F Y à H:i" }}</dd></div>
+    <div><dt>{% trans "Statut" %}</dt><dd><span class="badge badge--state badge--{{ tender.state }}">{{ tender.state_label }}</span></dd></div>
+  </dl>
+  {% if tender.description %}<div class="prose">{{ tender.description|linebreaks }}</div>{% endif %}
+  <h2>{% trans "Documents" %}</h2>
+  <ul class="doc-list">{% for d in tender.documents.all %}<li><a href="{{ d.file.url }}" download>📄 {{ d.title }}</a> <span class="muted">({{ d.get_kind_display }})</span></li>{% empty %}<li class="muted">{% trans "Aucun document." %}</li>{% endfor %}</ul>
+</div></section>
+{% endblock %}

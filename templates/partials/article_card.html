@@ -1,0 +1,10 @@
+{% load i18n %}
+<article class="card article-card">
+  <a href="{{ article.get_absolute_url }}" class="article-card__img" tabindex="-1" aria-hidden="true">
+    {% if article.image %}<img src="{{ article.image.url }}" alt="" loading="lazy" width="400" height="250">{% else %}<span class="img-placeholder">{% trans "Photo de l'actualité" %}</span>{% endif %}
+  </a>
+  <div class="article-card__body">
+    <p class="article-card__meta">{% if article.kind == 'communique' %}{% trans "Communiqué" %}{% else %}{{ article.get_category_display }}{% endif %} · <time datetime="{{ article.date|date:'Y-m-d' }}">{{ article.date|date:"d/m/Y" }}</time></p>
+    <h3 class="article-card__title"><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3>
+  </div>
+</article>

@@ -1,0 +1,14 @@
+{% autoescape off %}Nouvelle candidature de partenariat ({{ application.reference }})
+
+Type        : {{ application.get_partner_type_display }}
+Structure   : {{ application.organization }}
+Responsable : {{ application.contact_name }}
+Téléphone   : {{ application.phone }}
+E-mail      : {{ application.email }}
+Localisation: {{ application.locality }}, {{ application.department }}, {{ application.region }}
+Produits    : {{ application.products_offered }}
+Capacité    : {{ application.monthly_capacity }}
+Justificatifs : {{ application.attachments.count }}
+
+Traiter la candidature : {{ admin_url }}
+{% endautoescape %}

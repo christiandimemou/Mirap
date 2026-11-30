@@ -1,0 +1,11 @@
+{% load i18n %}
+{# Bloc « Vrai ou Faux » : couper court aux rumeurs (CDC 1.2) #}
+<article class="factcheck factcheck--{{ fc.verdict }}">
+  <p class="eyebrow eyebrow--red">{% trans "Vrai ou Faux" %}</p>
+  <p class="factcheck__claim">{{ fc.claim }}</p>
+  <span class="badge badge--{{ fc.verdict }}">{{ fc.get_verdict_display|upper }}</span>
+  <p class="factcheck__text">{{ fc.explanation }}</p>
+  <p class="factcheck__date">{% blocktrans with d=fc.verified_at|date:"d/m/Y" h=fc.verified_at|date:"H\hi" %}Vérifié par la MIRAP le {{ d }} à {{ h }}{% endblocktrans %}</p>
+  {% if fc.article %}<p><a class="link-arrow" href="{{ fc.article.get_absolute_url }}">{% trans "Lire le communiqué" %} →</a></p>{% endif %}
+  {% if show_all_link %}<a class="link-arrow" href="{% url 'actualites:factchecks' %}">{% trans "Toutes les vérifications" %} →</a>{% endif %}
+</article>

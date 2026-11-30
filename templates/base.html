@@ -1,0 +1,56 @@
+{% load i18n static mirap_tags %}<!DOCTYPE html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.site_name }}{% endblock %} | MIRAP</title>
+  <meta name="description" content="{% block meta_description %}{{ site.meta_description|default:site.tagline }}{% endblock %}">
+  <meta name="theme-color" content="#1F5C36">
+
+  {# Partage réseaux sociaux (F04) #}
+  <meta property="og:site_name" content="MIRAP">
+  <meta property="og:title" content="{% block og_title %}{{ site.site_name }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ site.tagline }}{% endblock %}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  {% block og_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo-mirap-full.png' %}">{% endblock %}
+
+  {# Versions linguistiques (référencement) #}
+  {% get_available_languages as LANGUAGES %}
+  {% for code, name in LANGUAGES %}
+    <link rel="alternate" hreflang="{{ code }}" href="{{ request.scheme }}://{{ request.get_host }}{% lang_url code %}">
+  {% endfor %}
+
+  <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  {% if not lite_mode %}
+  {# Polices de la charte (§04) : Poppins + Lora — non chargées en version légère #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600;700&display=swap">
+  {% endif %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_head %}{% endblock %}
+  {% if site.analytics_code %}{{ site.analytics_code|safe }}{% endif %}
+</head>
+<body class="{% block body_class %}{% endblock %}{% if lite_mode %} is-lite{% endif %}">
+  <a class="skip-link" href="#contenu">{% trans "Aller au contenu" %}</a>
+
+  {% include "partials/header.html" %}
+  {% include "partials/alert_banner.html" %}
+
+  <main id="contenu" tabindex="-1">
+    {% if messages %}
+      <div class="container">
+        {% for message in messages %}<p class="flash flash--{{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <script src="{% static 'js/script.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

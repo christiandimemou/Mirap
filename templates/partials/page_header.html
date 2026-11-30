@@ -1,0 +1,8 @@
+{# En-tête de page intérieure : vert profond + arc (charte §05), fil d'Ariane, titre, accroche Lora #}
+<header class="page-header">
+  <div class="container">
+    {% if parent_label %}<p class="page-header__crumb"><a href="{{ parent_url }}">{{ parent_label }}</a></p>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if intro %}<p class="page-header__intro">{{ intro }}</p>{% endif %}
+  </div>
+</header>

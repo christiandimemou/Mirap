@@ -1,0 +1,33 @@
+{% load i18n %}
+{# Filtres par type, ville et période ; tri par date (P03 / P05 / P06) #}
+<form class="filters" method="get">
+  {% if not hide_type %}
+  <label>{% trans "Type de marché" %}
+    <select name="type" data-autosubmit>
+      <option value="">{% trans "Tous les types" %}</option>
+      {% for t in types %}<option value="{{ t.slug }}"{% if filters.type == t.slug %} selected{% endif %}>{{ t.name }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <label>{% trans "Ville" %}
+    <select name="ville" data-autosubmit>
+      <option value="">{% trans "Toutes les villes" %}</option>
+      {% for c in cities %}<option value="{{ c.slug }}"{% if filters.ville == c.slug %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </label>
+  {% if not hide_period %}
+  <label>{% trans "Période" %}
+    <select name="periode" data-autosubmit>
+      {% for value, label in periods %}<option value="{{ value }}"{% if filters.periode == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>{% trans "Tri" %}
+    <select name="tri" data-autosubmit>
+      <option value="date"{% if filters.tri != '-date' %} selected{% endif %}>{% trans "Date croissante" %}</option>
+      <option value="-date"{% if filters.tri == '-date' %} selected{% endif %}>{% trans "Date décroissante" %}</option>
+    </select>
+  </label>
+  {% endif %}
+  {% for name, value in extra_hidden.items %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+  <noscript><button class="btn btn--primary" type="submit">{% trans "Filtrer" %}</button></noscript>
+</form>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Espace partenaires" %}{% endblock %}
+{% block content %}
+{% trans "Espace partenaires" as t %}{% trans "Producteurs, coopératives, GIC et opérateurs économiques : travaillons ensemble pour approvisionner les marchés." as i %}
+{% include "partials/page_header.html" with title=t intro=i %}
+<section class="section"><div class="container grid grid--4 tiles">
+  <a class="tile" href="{% url 'partenaires:directory' %}"><strong>{% trans "Liste des partenaires" %}</strong><span>{% blocktrans count counter=partners_count %}{{ counter }} partenaire référencé{% plural %}{{ counter }} partenaires référencés{% endblocktrans %}</span></a>
+  <a class="tile tile--accent" href="{% url 'partenaires:conditions' %}"><strong>{% trans "Devenir partenaire" %}</strong><span>{% trans "Avantages, engagements, conditions et inscription en ligne" %}</span></a>
+  <a class="tile" href="{% url 'produits:terroir' %}"><strong>{% trans "Produits du terroir" %}</strong><span>{% trans "Produits locaux et portraits de producteurs" %}</span></a>
+  <a class="tile" href="{% url 'partenaires:tenders' %}"><strong>{% trans "Appels d'offres et avis" %}</strong><span>{% trans "Avis aux fournisseurs et prestataires" %}</span></a>
+</div></section>
+{% if partners %}
+<section class="section section--tint"><div class="container">
+  <h2 class="section-title">{% trans "Ils travaillent avec la MIRAP" %}</h2>
+  <ul class="logo-strip">{% for p in partners %}<li>{% if p.logo %}<img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy" height="60">{% else %}<span>{{ p.name }}</span>{% endif %}</li>{% endfor %}</ul>
+</div></section>
+{% endif %}
+{% if tenders %}
+<section class="section"><div class="container">
+  <h2 class="section-title">{% trans "Derniers avis" %}</h2>
+  <ul class="results">{% for t in tenders %}<li><a href="{{ t.get_absolute_url }}">{{ t.reference }} — {{ t.title }}</a> <span class="badge badge--state badge--{{ t.state }}">{{ t.state_label }}</span></li>{% endfor %}</ul>
+</div></section>
+{% endif %}
+{% endblock %}

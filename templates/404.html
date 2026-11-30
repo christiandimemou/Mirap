@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Page introuvable" %}{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow confirm">
+  <h1>{% trans "Page introuvable" %}</h1>
+  <p>{% trans "La page demandée n'existe pas ou a été déplacée." %}</p>
+  <a class="btn btn--primary" href="/">{% trans "Retour à l'accueil" %}</a>
+</div></section>
+{% endblock %}

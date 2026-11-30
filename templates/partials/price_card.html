@@ -1,0 +1,19 @@
+{% load i18n mirap_tags %}
+{# Carte produit : photo, nom, conditionnement · type de marché, prix MIRAP, prix du marché barré, économie #}
+<article class="card price-card">
+  <a href="{{ price.product.get_absolute_url }}" class="price-card__img" tabindex="-1" aria-hidden="true">
+    {% if price.product.image %}
+      <img src="{{ price.product.image.url }}" alt="" loading="lazy" width="320" height="200">
+    {% else %}
+      <span class="img-placeholder">{% trans "Photo" %} : {{ price.product.name }}</span>
+    {% endif %}
+  </a>
+  <h3 class="price-card__name"><a href="{{ price.product.get_absolute_url }}">{{ price.product.name }}</a></h3>
+  <p class="price-card__pack">{{ price.product.packaging }} · {{ price.market_type.name }}{% if show_city and price.city %} · {{ price.city.name }}{% endif %}</p>
+  <p class="price-row"><span>{% trans "Prix MIRAP" %}</span> <strong class="price-row__mirap">{{ price.amount|fcfa }}</strong></p>
+  {% if price.market_price %}
+    <p class="price-row"><span>{% trans "Prix du marché" %}</span> <s class="price-row__market">{{ price.market_price|fcfa }}</s></p>
+    {% if price.savings %}<p class="savings">{% trans "Vous économisez" %} {{ price.savings|fcfa }}</p>{% endif %}
+  {% endif %}
+  {% if show_date %}<p class="price-card__meta">{% trans "Mis à jour le" %} {{ price.effective_date|date:"d/m/Y" }}</p>{% endif %}
+</article>

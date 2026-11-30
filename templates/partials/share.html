@@ -1,0 +1,8 @@
+{% load i18n mirap_tags %}
+{# F04 — Boutons de partage #}
+<div class="share">
+  <span class="share__label">{% trans "Partager" %} :</span>
+  <a class="btn btn--small btn--whatsapp" href="{% whatsapp_share share_url share_text %}" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn--small btn--facebook" href="{% facebook_share share_url %}" target="_blank" rel="noopener">Facebook</a>
+  <button class="btn btn--small btn--ghost" type="button" data-copy="{{ share_url }}">{% trans "Copier le lien" %}</button>
+</div>

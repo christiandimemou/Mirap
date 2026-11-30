@@ -1,0 +1,53 @@
+{% load i18n %}
+<footer class="site-footer">
+  <div class="tricolor" aria-hidden="true"></div>
+  <div class="container site-footer__grid">
+    <div>
+      <a class="site-footer__cartouche" href="{% url 'core:home' %}">{% include "partials/logo.html" with full=True width=160 height=106 %}</a>
+      <p>{% trans "Structure d'alerte, d'achat, d'importation et de stockage des produits de grande consommation, au service de l'approvisionnement des ménages." %}</p>
+    </div>
+    <div>
+      <p class="site-footer__title">{% trans "La MIRAP" %}</p>
+      <ul>
+        <li><a href="{% url 'core:institution' %}">{% trans "Présentation et missions" %}</a></li>
+        <li><a href="{% url 'core:governance' %}">{% trans "Gouvernance" %}</a></li>
+        <li><a href="{% url 'actualites:documents' %}">{% trans "Documents officiels" %}</a></li>
+        <li><a href="{% url 'partenaires:tenders' %}">{% trans "Appels d'offres et avis" %}</a></li>
+        <li><a href="{% url 'actualites:mediatheque' %}">{% trans "Médiathèque" %}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-footer__title">{% trans "Services" %}</p>
+      <ul>
+        <li><a href="{% url 'marches:index' %}">{% trans "Nos marchés" %}</a></li>
+        <li><a href="{% url 'produits:list' %}">{% trans "Produits et prix" %}</a></li>
+        <li><a href="{% url 'marches:map' %}">{% trans "Carte des points de vente" %}</a></li>
+        <li><a href="{% url 'actualites:factchecks' %}">{% trans "Vrai ou Faux" %}</a></li>
+        <li><a href="{% url 'partenaires:conditions' %}">{% trans "Devenir partenaire" %}</a></li>
+        <li><a href="{% url 'core:faq' %}">{% trans "Questions fréquentes" %}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-footer__title">{% trans "Nous contacter" %}</p>
+      {% if site.address %}<p>{{ site.address|linebreaksbr }}</p>{% endif %}
+      {% if site.phone %}<p>{{ site.phone }}</p>{% endif %}
+      {% if site.email %}<p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+      <ul class="social">
+        <li><a href="{{ site.facebook_url|default:'#' }}" rel="noopener" target="_blank">Facebook</a></li>
+        <li><a href="{{ site.youtube_url|default:'#' }}" rel="noopener" target="_blank">YouTube</a></li>
+        <li><a href="{{ site.whatsapp_channel_url|default:'#' }}" rel="noopener" target="_blank">{% trans "Chaîne WhatsApp" %}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__legal">
+    <div class="container">
+      <span>© {% now "Y" %} MIRAP — {% trans "Tous droits réservés" %}</span>
+      <nav aria-label="{% trans 'Informations légales' %}">
+        <a href="{% url 'core:legal' 'mentions-legales' %}">{% trans "Mentions légales" %}</a>
+        <a href="{% url 'core:legal' 'confidentialite' %}">{% trans "Confidentialité et cookies" %}</a>
+        <a href="{% url 'core:legal' 'conditions-utilisation' %}">{% trans "Conditions d'utilisation" %}</a>
+        <a href="{% url 'core:sitemap' %}">{% trans "Plan du site" %}</a>
+      </nav>
+    </div>
+  </div>
+</footer>

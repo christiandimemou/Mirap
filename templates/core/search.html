@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Recherche" %}{% endblock %}
+{% block content %}
+{% trans "Recherche" as t %}
+{% include "partials/page_header.html" with title=t %}
+<section class="section"><div class="container narrow">
+  <form class="search-form" method="get" role="search">
+    <label class="visually-hidden" for="q">{% trans "Rechercher" %}</label>
+    <input id="q" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Produit, marché, actualité, document…' %}" autofocus>
+    <button class="btn btn--primary" type="submit">{% trans "Rechercher" %}</button>
+  </form>
+  {% if q %}
+    <p class="muted">{% blocktrans count counter=total %}{{ counter }} résultat pour « {{ q }} »{% plural %}{{ counter }} résultats pour « {{ q }} »{% endblocktrans %}</p>
+    {% if results.products %}<h2>{% trans "Produits" %}</h2><ul class="results">{% for p in results.products %}<li><a href="{{ p.get_absolute_url }}">{{ p }}</a></li>{% endfor %}</ul>{% endif %}
+    {% if results.markets %}<h2>{% trans "Marchés" %}</h2><ul class="results">{% for m in results.markets %}<li><a href="{{ m.get_absolute_url }}">{{ m.title }}</a> — {{ m.city.name }}, {{ m.start_date|date:"j M Y" }} ({{ m.state_label }})</li>{% endfor %}</ul>{% endif %}
+    {% if results.articles %}<h2>{% trans "Actualités" %}</h2><ul class="results">{% for a in results.articles %}<li><a href="{{ a.get_absolute_url }}">{{ a.title }}</a> — {{ a.date|date:"j M Y" }}</li>{% endfor %}</ul>{% endif %}
+    {% if results.documents %}<h2>{% trans "Documents" %}</h2><ul class="results">{% for d in results.documents %}<li><a href="{{ d.file.url }}">{{ d.title }}</a> ({{ d.year }})</li>{% endfor %}</ul>{% endif %}
+  {% endif %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% load i18n static mirap_tags %}
+{% block title %}{% trans "Marchés MIRAP, produits et prix" %}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+{# ===== Bloc d'accueil : prochain Marché MIRAP ===== #}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div>
+      {% if next_market %}
+        <p class="eyebrow eyebrow--light">{% trans "Prochain Marché MIRAP" %}</p>
+        <h1 id="hero-title" class="hero__title">{{ next_market.title }}</h1>
+        <p class="hero__meta">
+          {% type_badge next_market.market_type %}
+          <span>{% if next_market.end_date and next_market.end_date != next_market.start_date %}{% blocktrans with start=next_market.start_date|date:"j" end=next_market.end_date|date:"j F Y" %}Du {{ start }} au {{ end }}{% endblocktrans %}{% else %}{{ next_market.start_date|date:"j F Y" }}{% endif %}</span>
+          <span>{{ next_market.site }}, {{ next_market.city.name }}</span>
+          {% if next_market.hours_label %}<span>{{ next_market.hours_label }}</span>{% endif %}
+        </p>
+      {% else %}
+        <p class="eyebrow eyebrow--light">{% trans "Au plus près des ménages" %}</p>
+        <h1 id="hero-title" class="hero__title">{% trans "Les produits essentiels au juste prix" %}</h1>
+        <p class="hero__meta">{% trans "Retrouvez les marchés MIRAP, les produits disponibles et les prix pratiqués." %}</p>
+      {% endif %}
+      <div class="hero__actions">
+        <a class="btn btn--cta" href="{% url 'marches:calendar' %}">{% trans "Voir le calendrier" %}</a>
+        <a class="btn btn--outline-light" href="{% url 'marches:map' %}">{% trans "Trouver un point de vente" %}</a>
+        {% if next_market %}<a class="link-light" href="{{ next_market.get_absolute_url }}">{% trans "Voir la fiche du marché" %}</a>{% endif %}
+      </div>
+    </div>
+    {# Cartouche blanc (logo sur fond coloré, charte §02) + QR code des prix du jour #}
+    <div class="hero__card">
+      {% include "partials/logo.html" with width=120 height=70 %}
+      {% url 'produits:list' as prices_url %}
+      <div class="hero__qr">
+        {% trans "Prix du jour" as qr_label %}{% qr_svg prices_url 3 qr_label %}
+        <span>{% trans "Scannez pour les prix du jour" %}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===== Mise en avant des marchés de fin de mois (dernière semaine) ===== #}
+{% if end_of_month_markets %}
+<section class="section section--highlight" aria-labelledby="fin-de-mois">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">{% trans "Fin du mois" %}</p><h2 id="fin-de-mois" class="section-title">{% trans "Marchés de fin de mois" %}</h2></div></div>
+    <div class="grid grid--4">
+      {% for market in end_of_month_markets %}{% include "partials/market_card.html" with compact_title=True %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ===== Produits de grande consommation et prix ===== #}
+<section class="section" id="produits-prix" aria-labelledby="produits-prix-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{% trans "Au meilleur prix" %}</p>
+        <h2 id="produits-prix-title" class="section-title">{% trans "Produits de grande consommation et prix" %}</h2>
+      </div>
+      <form class="filters-head" method="get" action="#produits-prix">
+        <label>{% trans "Type de marché" %}
+          <select name="type" data-autosubmit>
+            <option value="">{% trans "Tous les marchés" %}</option>
+            {% for t in market_types %}<option value="{{ t.slug }}"{% if price_filters.type == t.slug %} selected{% endif %}>{{ t.name }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>{% trans "Ville" %}
+          <select name="ville" data-autosubmit>
+            <option value="">{% trans "Toutes les villes" %}</option>
+            {% for c in cities %}<option value="{{ c.slug }}"{% if price_filters.ville == c.slug %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+          </select>
+        </label>
+        <noscript><button class="btn btn--primary btn--small" type="submit">{% trans "Filtrer" %}</button></noscript>
+      </form>
+    </div>
+    {% if home_prices %}
+      <div class="grid grid--4">
+        {% for price in home_prices %}{% include "partials/price_card.html" %}{% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">{% trans "Aucun prix publié pour ces critères." %}</p>
+    {% endif %}
+    <div class="section-foot">
+      <span>{% if prices_updated_at %}{% blocktrans with d=prices_updated_at|date:"d/m/Y" h=prices_updated_at|date:"H\hi" %}Prix mis à jour le {{ d }} à {{ h }} par le Service des Marchés{% endblocktrans %}{% endif %}</span>
+      <a class="link-arrow" href="{% url 'produits:list' %}">{% trans "Voir tous les produits et prix" %} →</a>
+    </div>
+  </div>
+</section>
+
+{# ===== Marchés du mois ===== #}
+<section class="section" aria-labelledby="marches-du-mois">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">{% trans "Ce mois-ci" %}</p><h2 id="marches-du-mois" class="section-title">{% trans "Marchés du mois" %}</h2></div></div>
+    {% if month_markets %}
+      <div class="grid grid--4">
+        {% for market in month_markets %}{% include "partials/market_card.html" with compact_title=True %}{% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">{% trans "Aucun marché annoncé ce mois-ci pour le moment." %}</p>
+    {% endif %}
+  </div>
+</section>
+
+{# ===== Activités en cours et à venir + mini-calendrier ===== #}
+<section class="section" aria-labelledby="activites">
+  <div class="container split split--agenda">
+    <div>
+      <div class="section-head"><div><p class="eyebrow">{% trans "Agenda" %}</p><h2 id="activites" class="section-title">{% trans "Activités en cours et à venir" %}</h2></div></div>
+      <ul class="activity-list">
+        {% for a in activities %}
+          <li class="activity">
+            <time class="activity__date" datetime="{{ a.start_date|date:'Y-m-d' }}"><strong>{{ a.start_date|date:"d" }}</strong><span>{{ a.start_date|date:"b" }}.</span></time>
+            <div class="activity__body">
+              <a class="activity__title" href="{{ a.get_absolute_url }}">{{ a.title }}</a>
+              <p class="activity__meta">{{ a.city.name }} · {{ a.market_type.name }}</p>
+            </div>
+            {% include "partials/state_badge.html" with state=a.state label=a.state_label %}
+          </li>
+        {% empty %}
+          <li class="empty">{% trans "Aucune activité programmée." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% include "partials/mini_calendar.html" with grid=mini_calendar %}
+  </div>
+</section>
+
+{# ===== La MIRAP en chiffres ===== #}
+{% include "partials/key_figures.html" %}
+
+{# ===== Vrai ou Faux + Dernières actualités ===== #}
+<section class="section" aria-labelledby="actualites">
+  <div class="container split{% if fact_check %} split--news{% endif %}">
+    {% if fact_check %}{% include "partials/factcheck.html" with fc=fact_check show_all_link=True %}{% endif %}
+    <div>
+      <div class="section-head">
+        <h2 id="actualites" class="section-title">{% trans "Dernières actualités" %}</h2>
+        <a class="link-arrow" href="{% url 'actualites:list' %}">{% trans "Toutes les actualités" %} →</a>
+      </div>
+      <div class="grid grid--3">
+        {% for article in latest_articles %}{% include "partials/article_card.html" %}{% empty %}<p class="empty">{% trans "Aucune actualité publiée." %}</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===== Partenaires ===== #}
+<section class="section" aria-labelledby="partenaires" style="padding-top:0">
+  <div class="container">
+    <div class="partners-box">
+      <div>
+        <p class="eyebrow">{% trans "Ils travaillent avec la MIRAP" %}</p>
+        <h2 id="partenaires">{% trans "Nos partenaires producteurs et opérateurs" %}</h2>
+        <a class="btn btn--primary" href="{% url 'partenaires:conditions' %}">{% trans "Devenir partenaire" %}</a>
+      </div>
+      <ul class="logo-strip">
+        {% for p in partners %}<li><img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy" height="44"></li>
+        {% empty %}{% for i in "1234" %}<li aria-hidden="true">{% trans "Logo" %}</li>{% endfor %}{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

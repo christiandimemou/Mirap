@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Liste des partenaires" %}{% endblock %}
+{% block content %}
+{% trans "Liste des partenaires" as t %}{% trans "Espace partenaires" as p %}{% url 'partenaires:index' as pu %}
+{% include "partials/page_header.html" with title=t parent_label=p parent_url=pu %}
+<section class="section"><div class="container">
+  <form class="filters" method="get">
+    <label>{% trans "Catégorie" %}<select name="categorie" data-autosubmit><option value="">{% trans "Toutes" %}</option>
+      {% for v, l in categories %}<option value="{{ v }}"{% if filters.categorie == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+    <label>{% trans "Région" %}<select name="region" data-autosubmit><option value="">{% trans "Toutes" %}</option>
+      {% for r in regions %}<option value="{{ r }}"{% if filters.region == r %} selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
+    <label>{% trans "Produit" %}<select name="produit" data-autosubmit><option value="">{% trans "Tous" %}</option>
+      {% for pr in products %}<option value="{{ pr.slug }}"{% if filters.produit == pr.slug %} selected{% endif %}>{{ pr.name }}</option>{% endfor %}</select></label>
+    <noscript><button class="btn btn--primary" type="submit">{% trans "Filtrer" %}</button></noscript>
+  </form>
+  <div class="grid grid--3">
+    {% for partner in page_obj %}
+      <article class="card partner-card">
+        {% if partner.logo %}<img src="{{ partner.logo.url }}" alt="" loading="lazy" height="64">{% endif %}
+        <h2>{{ partner.name }}</h2>
+        <p class="muted">{{ partner.get_category_display }}{% if partner.region %} · {{ partner.region }}{% endif %}</p>
+        <p>{% for pr in partner.products.all %}{{ pr.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if partner.products_text %}{% if partner.products.all %}, {% endif %}{{ partner.products_text }}{% endif %}</p>
+      </article>
+    {% empty %}<p class="empty">{% trans "Aucun partenaire ne correspond à ces critères." %}</p>{% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</div></section>
+{% endblock %}

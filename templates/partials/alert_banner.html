@@ -1,0 +1,15 @@
+{% load i18n %}
+{# F01 — Bandeau d'alerte (rouge réservé aux alertes, charte §03) : affiché uniquement si une alerte est active #}
+{% if active_alert %}
+<div class="alert-banner alert-banner--{{ active_alert.level }}" role="alert">
+  <div class="container alert-banner__inner">
+    <p class="alert-banner__text">
+      {% include "partials/icon.html" with name="alert" %}
+      <span>{% if active_alert.article %}<strong>{{ active_alert.article.get_kind_display }} :</strong> {% endif %}{{ active_alert.message }}</span>
+    </p>
+    {% with link=active_alert.get_link %}
+      {% if link %}<a class="alert-banner__link" href="{{ link }}">{% trans "Lire le communiqué" %} →</a>{% endif %}
+    {% endwith %}
+  </div>
+</div>
+{% endif %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Appels d'offres et avis" %}{% endblock %}
+{% block content %}
+{% trans "Appels d'offres et avis" as t %}{% trans "Espace partenaires" as p %}{% url 'partenaires:index' as pu %}
+{% include "partials/page_header.html" with title=t parent_label=p parent_url=pu %}
+<section class="section"><div class="container">
+  <form class="filters" method="get"><label>{% trans "Statut" %}<select name="statut" data-autosubmit><option value="">{% trans "Tous" %}</option>
+    {% for v, l in states %}<option value="{{ v }}"{% if state == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label></form>
+  <table class="table table--responsive">
+    <thead><tr><th>{% trans "Référence" %}</th><th>{% trans "Objet" %}</th><th>{% trans "Publication" %}</th><th>{% trans "Date limite" %}</th><th>{% trans "Statut" %}</th></tr></thead>
+    <tbody>{% for t in page_obj %}
+      <tr><td data-label="{% trans 'Référence' %}">{{ t.reference }}</td><td data-label="{% trans 'Objet' %}"><a href="{{ t.get_absolute_url }}">{{ t.title }}</a></td>
+        <td data-label="{% trans 'Publication' %}">{{ t.publication_date|date:"d/m/Y" }}</td><td data-label="{% trans 'Date limite' %}">{{ t.deadline|date:"d/m/Y H:i" }}</td>
+        <td data-label="{% trans 'Statut' %}"><span class="badge badge--state badge--{{ t.state }}">{{ t.state_label }}</span></td></tr>
+    {% empty %}<tr><td colspan="5" class="empty">{% trans "Aucun avis publié." %}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% include "partials/pagination.html" %}
+</div></section>
+{% endblock %}

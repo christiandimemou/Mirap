@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n static mirap_tags %}
+{% block title %}{% trans "Carte des points de vente" %}{% endblock %}
+{% block meta_description %}{% trans "Trouvez le marché MIRAP ou le magasin-témoin le plus proche de chez vous." %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">{% endblock %}
+{% block content %}
+{% trans "Carte des points de vente" as t %}{% trans "Marchés en cours ou à venir et magasins-témoins." as i %}
+{% include "partials/page_header.html" with title=t intro=i %}
+<section class="section">
+  <div class="container">
+    <form class="filters" method="get" role="search">
+      <label>{% trans "Ville ou quartier" %}<input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Ex. : Mvog-Mbi, Douala…' %}"></label>
+      <label>{% trans "Type de marché" %}
+        <select name="type" data-autosubmit><option value="">{% trans "Tous les types" %}</option>
+          {% for t in types %}<option value="{{ t.slug }}"{% if filters.type == t.slug %} selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></label>
+      <button class="btn btn--primary" type="submit">{% trans "Rechercher" %}</button>
+      <button class="btn btn--light" type="button" data-geolocate>{% trans "Autour de moi" %}</button>
+    </form>
+
+    <div class="view-switch" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-view="map">{% trans "Carte" %}</button>
+      <button type="button" role="tab" aria-selected="false" data-view="list">{% trans "Liste" %}</button>
+    </div>
+
+    <div id="sales-map" class="map" data-view-panel="map" aria-label="{% trans 'Carte interactive' %}"></div>
+    <ul class="legend legend--types">{% for t in types %}<li>{% type_badge t %}</li>{% endfor %}</ul>
+
+    {# Vue liste équivalente pour les connexions lentes #}
+    <div class="map-list" data-view-panel="list">
+      {% for m in markets %}
+        <article class="card map-item" id="marche-{{ m.pk }}">
+          {% type_badge m.market_type %} {% include "partials/state_badge.html" with state=m.state label=m.state_label %}
+          <h3><a href="{{ m.get_absolute_url }}">{{ m.title }}</a></h3>
+          <p>📍 {{ m.location_label }}</p>
+          <p>📅 {% if m.end_date %}{{ m.start_date|date:"j M" }} – {{ m.end_date|date:"j M Y" }}{% else %}{% trans "Tous les jours" %}{% endif %}{% if m.hours_label %} · {{ m.hours_label }}{% endif %}</p>
+          <a class="btn btn--small btn--light" href="{{ m.directions_url }}" target="_blank" rel="noopener">{% trans "Itinéraire" %}</a>
+        </article>
+      {% empty %}
+        <p class="empty">{% trans "Aucun point de vente trouvé." %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{{ points|json_script:"map-points" }}
+<script id="map-i18n" type="application/json">{"details":"{% trans 'Voir la fiche' %}","directions":"{% trans 'Itinéraire' %}","you":"{% trans 'Vous êtes ici' %}","geoError":"{% trans 'Impossible de vous localiser.' %}"}</script>
+{% endblock %}
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script src="{% static 'js/map.js' %}" defer></script>
+{% endblock %}

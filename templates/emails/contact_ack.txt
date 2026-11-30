@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with name=msg.name %}Bonjour {{ name }},{% endblocktrans %}
+
+{% trans "Nous accusons réception de votre message adressé à la MIRAP." %}
+{% trans "Objet" %} : {{ msg.get_subject_display }}
+
+{% trans "Nos services vous répondront dans les meilleurs délais." %}
+
+{% trans "Cordialement," %}
+MIRAP — Mission de Régulation des Approvisionnements des Produits de Grande Consommation
+{% endautoescape %}

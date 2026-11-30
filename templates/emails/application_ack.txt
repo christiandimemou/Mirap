@@ -1,0 +1,9 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with name=application.contact_name %}Bonjour {{ name }},{% endblocktrans %}
+
+{% blocktrans with org=application.organization ref=application.reference %}Nous accusons réception de la candidature de partenariat de « {{ org }} » (référence {{ ref }}).{% endblocktrans %}
+
+{% trans "Votre dossier va être étudié par nos services. Vous serez informé(e) de la décision par e-mail." %}
+
+{% trans "Cordialement," %}
+MIRAP — Service des partenariats
+{% endautoescape %}

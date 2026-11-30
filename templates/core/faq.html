@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Questions fréquentes" %}{% endblock %}
+{% block content %}
+{% trans "Questions fréquentes" as t %}
+{% include "partials/page_header.html" with title=t %}
+<section class="section">
+  <div class="container narrow">
+    {% for theme in themes %}
+      <h2 class="section-title" id="{{ theme.code }}">{{ theme.label }}</h2>
+      {% for item in theme.items %}
+        <details class="faq-item"><summary>{{ item.question }}</summary><div class="prose">{{ item.answer|linebreaks }}</div></details>
+      {% endfor %}
+    {% empty %}
+      <p class="empty">{% trans "Aucune question publiée pour le moment." %}</p>
+    {% endfor %}
+    <p class="notice">{% trans "Vous ne trouvez pas la réponse ?" %} <a href="{% url 'core:contact' %}">{% trans "Contactez-nous" %}</a>.</p>
+  </div>
+</section>
+{% endblock %}

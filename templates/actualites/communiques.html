@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Communiqués officiels" %}{% endblock %}
+{% block content %}
+{% trans "Communiqués officiels" as t %}{% trans "Actualités" as p %}{% url 'actualites:list' as pu %}
+{% include "partials/page_header.html" with title=t parent_label=p parent_url=pu %}
+<section class="section"><div class="container split">
+  <div>
+    <ul class="release-list">{% for a in page_obj %}
+      <li><time datetime="{{ a.date|date:'Y-m-d' }}">{{ a.date|date:"d/m/Y" }}</time> <a href="{{ a.get_absolute_url }}">{{ a.title }}</a>{% if a.attachment %} · <a href="{{ a.attachment.url }}">PDF</a>{% endif %}</li>
+    {% empty %}<li class="empty">{% trans "Aucun communiqué." %}</li>{% endfor %}</ul>
+    {% include "partials/pagination.html" %}
+  </div>
+  <aside class="card"><h2>{% trans "Archive des alertes" %}</h2>
+    <ul>{% for al in past_alerts %}<li><small class="muted">{{ al.start_at|date:"d/m/Y" }}</small> {{ al.message }}{% with link=al.get_link %}{% if link %} <a href="{{ link }}">→</a>{% endif %}{% endwith %}</li>{% empty %}<li class="muted">{% trans "Aucune alerte archivée." %}</li>{% endfor %}</ul>
+  </aside>
+</div></section>
+{% endblock %}

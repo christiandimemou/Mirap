@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ market_type.name }}{% endblock %}
+{% block meta_description %}{{ market_type.description|truncatechars:160 }}{% endblock %}
+{% block content %}
+{% trans "Nos marchés" as p %}{% url 'marches:index' as pu %}
+{% include "partials/page_header.html" with title=market_type.name intro=market_type.description parent_label=p parent_url=pu %}
+<section class="section">
+  <div class="container">
+    {% if market_type.opening_info %}<p class="notice">{% trans "Ouverture" %} : {{ market_type.opening_info }}</p>{% endif %}
+    {% include "partials/market_filters.html" with hide_type=True %}
+    <div class="grid grid--3">
+      {% for market in page_obj %}{% include "partials/market_card.html" %}{% empty %}<p class="empty">{% trans "Aucun marché ne correspond à ces critères." %}</p>{% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+{% endblock %}

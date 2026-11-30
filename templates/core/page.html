@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:page.intro }}{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with title=page.title intro=page.intro %}
+<section class="section"><div class="container prose narrow">{{ page.body|safe }}
+  <p class="muted">{{ page.updated_at|date:"j F Y" }}</p>
+</div></section>
+{% endblock %}

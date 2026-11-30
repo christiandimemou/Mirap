@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Devenir partenaire" %}{% endblock %}
+{% block content %}
+{% trans "Devenir partenaire" as t %}{% trans "Espace partenaires" as p %}{% url 'partenaires:index' as pu %}
+{% include "partials/page_header.html" with title=t intro=page.intro parent_label=p parent_url=pu %}
+<section class="section"><div class="container narrow prose">
+  {% if page %}{{ page.body|safe }}{% else %}
+    <h2>{% trans "Conditions à remplir" %}</h2>
+    <ul>
+      <li>{% trans "Activité légalement identifiée : pièce d'identité ou statut de la coopérative / GIC ; RCCM et NIU pour les entreprises." %}</li>
+      <li>{% trans "Produits conformes aux normes de qualité et d'hygiène." %}</li>
+      <li>{% trans "Capacité d'approvisionnement régulière." %}</li>
+      <li>{% trans "Respect des prix et conditions négociés et du calendrier des marchés." %}</li>
+    </ul>
+  {% endif %}
+  <p><a class="btn btn--primary" href="{% url 'partenaires:apply' %}">{% trans "Remplir la fiche d'inscription" %}</a></p>
+</div></section>
+{% endblock %}

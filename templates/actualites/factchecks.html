@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Vrai ou Faux" %}{% endblock %}
+{% block meta_description %}{% trans "La MIRAP vérifie les rumeurs sur les pénuries et les prix des produits de grande consommation." %}{% endblock %}
+{% block content %}
+{% trans "Vrai ou Faux" as t %}{% trans "La MIRAP vérifie les informations qui circulent sur les pénuries et les prix." as i %}
+{% include "partials/page_header.html" with title=t intro=i %}
+<section class="section"><div class="container">
+  <div class="grid grid--3">
+    {% for fc in page_obj %}{% include "partials/factcheck.html" %}{% empty %}<p class="empty">{% trans "Aucune vérification publiée." %}</p>{% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</div></section>
+{% endblock %}

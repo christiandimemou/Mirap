@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Présentation" %}{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:page.intro|default:site.tagline }}{% endblock %}
+{% block content %}
+{% trans "Présentation" as t %}{% trans "La MIRAP" as p %}{% url 'core:institution' as pu %}
+{% include "partials/page_header.html" with title=page.title|default:t intro=page.intro parent_label=p parent_url=pu %}
+<section class="section">
+  <div class="container prose">
+    {% if page.image %}<img class="prose__img" src="{{ page.image.url }}" alt="" loading="lazy">{% endif %}
+    {% if page %}{{ page.body|safe }}{% else %}
+      <table class="identity">
+        <tr><th>{% trans "Dénomination" %}</th><td>Mission de Régulation des Approvisionnements des Produits de Grande Consommation (MIRAP)</td></tr>
+        <tr><th>{% trans "Statut" %}</th><td>{% trans "Établissement public de type particulier, doté de la personnalité juridique et de l'autonomie financière" %}</td></tr>
+        <tr><th>{% trans "Création" %}</th><td>2011</td></tr>
+        <tr><th>{% trans "Implantations" %}</th><td>Yaoundé, Douala</td></tr>
+      </table>
+    {% endif %}
+  </div>
+</section>
+{% include "partials/key_figures.html" %}
+{% endblock %}

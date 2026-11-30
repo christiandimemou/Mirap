@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n static mirap_tags %}
+{% block title %}{% trans "Calendrier des activités" %} — {{ month_date|date:"F Y" }}{% endblock %}
+{% block content %}
+{% trans "Calendrier des activités" as t %}{% trans "Marchés, ouvertures de magasins-témoins et événements de la MIRAP." as i %}
+{% include "partials/page_header.html" with title=t intro=i %}
+
+<section class="section">
+  <div class="container">
+    <div class="cal-toolbar">
+      <a class="btn btn--ghost" href="{% url_replace annee=prev.annee mois=prev.mois %}" aria-label="{% trans 'Mois précédent' %}">‹</a>
+      <h2 class="cal-toolbar__month">{{ month_date|date:"F Y"|capfirst }}</h2>
+      <a class="btn btn--ghost" href="{% url_replace annee=next.annee mois=next.mois %}" aria-label="{% trans 'Mois suivant' %}">›</a>
+      {% include "partials/market_filters.html" with hide_period=True extra_hidden=month_hidden %}
+    </div>
+
+    {# Vue mensuelle (ordinateur / tablette) #}
+    <table class="calendar" aria-label="{{ month_date|date:'F Y' }}">
+      <thead><tr>
+        <th scope="col">{% trans "Lun" %}</th><th scope="col">{% trans "Mar" %}</th><th scope="col">{% trans "Mer" %}</th>
+        <th scope="col">{% trans "Jeu" %}</th><th scope="col">{% trans "Ven" %}</th><th scope="col">{% trans "Sam" %}</th><th scope="col">{% trans "Dim" %}</th>
+      </tr></thead>
+      <tbody>
+        {% for week in grid %}
+        <tr>
+          {% for day in week %}
+            {% if not day.in_month %}
+              <td class="is-out"></td>
+            {% elif day.events %}
+              <td class="has-event{% if day.is_today %} is-today{% endif %}" id="jour-{{ day.date|date:'Y-m-d' }}">
+                <button type="button" class="calendar__day" data-day="{{ day.date|date:'Y-m-d' }}" data-label="{{ day.date|date:'l j F' }}">
+                  <span class="calendar__num">{{ day.date.day }}</span>
+                  <span class="calendar__count">● {% blocktrans count counter=day.events|length %}{{ counter }} activité{% plural %}{{ counter }} activités{% endblocktrans %}</span>
+                </button>
+              </td>
+            {% else %}
+              <td class="{% if day.is_today %}is-today{% endif %}"><span class="calendar__num">{{ day.date.day }}</span></td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <p class="legend"><span class="legend__swatch"></span> {% trans "Jour avec activité prévue (cliquable) — le détail s'affiche au clic" %}</p>
+    <ul class="legend legend--types">{% for t in types %}<li>{% type_badge t %}</li>{% endfor %}</ul>
+
+    {# Vue liste chronologique (téléphone, sans JavaScript) #}
+    <div class="cal-list">
+      <h2 class="section-title">{% trans "Activités du mois" %}</h2>
+      {% for market in markets %}{% include "partials/market_card.html" %}{% empty %}<p class="empty">{% trans "Aucune activité ce mois-ci." %}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Fenêtre de détail #}
+<dialog id="day-dialog" class="dialog" aria-labelledby="day-dialog-title">
+  <div class="dialog__head"><h2 id="day-dialog-title"></h2><button type="button" class="icon-btn" data-close aria-label="{% trans 'Fermer' %}">✕</button></div>
+  <div class="dialog__body" id="day-dialog-body"></div>
+</dialog>
+
+{{ days_data|json_script:"calendar-data" }}
+<script id="calendar-i18n" type="application/json">{"type":"{% trans 'Type' %}","place":"{% trans 'Lieu' %}","hours":"{% trans 'Horaires' %}","products":"{% trans 'Produits' %}","state":"{% trans 'Statut' %}","map":"{% trans 'Voir sur la carte' %}","share":"{% trans 'Partager (WhatsApp)' %}","details":"{% trans 'Voir la fiche' %}","mapUrl":"{% url 'marches:map' %}"}</script>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/calendar.js' %}" defer></script>{% endblock %}

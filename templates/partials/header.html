@@ -1,0 +1,107 @@
+{% load i18n static mirap_tags %}
+{% get_current_language as LANG %}
+{% get_available_languages as LANGUAGES %}
+{% with ns=request.resolver_match.namespace url_name=request.resolver_match.url_name %}
+{# Bandeau supérieur : dénomination, version légère, téléphone, langue #}
+<div class="topbar">
+  <div class="container topbar__inner">
+    <p class="topbar__name">{% trans "Mission de Régulation des Approvisionnements des Produits de Grande Consommation" %}</p>
+    <div class="topbar__tools">
+      <a class="topbar__lite" href="{% url 'core:lite' %}?next={{ request.get_full_path|urlencode }}" rel="nofollow">
+        {% include "partials/icon.html" with name="bolt" %}{% if lite_mode %}{% trans "Version complète" %}{% else %}{% trans "Version légère" %}{% endif %}
+      </a>
+      {% if site.primary_phone %}<a class="topbar__phone" href="tel:{{ site.primary_phone_tel }}">{{ site.primary_phone }}</a>{% endif %}
+      {# FR | EN : l'URL cible est déjà traduite depuis la page courante (ex. /fr/marches/ → /en/markets/) #}
+      <div class="lang-switch">
+        {% for code, name in LANGUAGES %}
+          {% if not forloop.first %}<span class="lang-switch__sep" aria-hidden="true">|</span>{% endif %}
+          <form action="{% url 'set_language' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% lang_url code %}">
+            <button type="submit" name="language" value="{{ code }}" class="lang-switch__btn{% if code == LANG %} is-active{% endif %}"
+                    {% if code == LANG %}aria-current="true"{% endif %} title="{{ name }}" lang="{{ code }}">{{ code|upper }}</button>
+          </form>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="{% url 'core:home' %}" aria-label="{% trans 'MIRAP — Accueil' %}">
+      {% include "partials/logo.html" with width=96 height=56 %}
+      <span class="logo__name">MIRAP</span>
+    </a>
+
+    {# Menu principal (section 04) #}
+    <nav id="main-nav" class="main-nav" aria-label="{% trans 'Menu principal' %}">
+      <ul class="main-nav__list">
+        <li class="main-nav__item{% if ns == 'core' and url_name == 'home' %} is-active{% endif %}">
+          <a href="{% url 'core:home' %}"{% if ns == 'core' and url_name == 'home' %} aria-current="page"{% endif %}>{% trans "Accueil" %}</a>
+        </li>
+        <li class="main-nav__item{% if ns == 'core' and url_name in 'institution presentation missions governance director_word' %} is-active{% endif %}">
+          <a href="{% url 'core:institution' %}">{% trans "La MIRAP" %}</a>
+          <ul class="submenu">
+            <li><a href="{% url 'core:presentation' %}">{% trans "Présentation" %}</a></li>
+            <li><a href="{% url 'core:missions' %}">{% trans "Missions" %}</a></li>
+            <li><a href="{% url 'core:governance' %}">{% trans "Gouvernance et organisation" %}</a></li>
+            <li><a href="{% url 'core:director_word' %}">{% trans "Mot de l'Administrateur" %}</a></li>
+          </ul>
+        </li>
+        <li class="main-nav__item{% if ns == 'marches' and url_name != 'calendar' and url_name != 'map' %} is-active{% endif %}">
+          <a href="{% url 'marches:index' %}">{% trans "Nos marchés" %}</a>
+          <ul class="submenu">
+            {% for t in market_types %}<li><a href="{{ t.get_absolute_url }}">{{ t.name }}</a></li>{% endfor %}
+          </ul>
+        </li>
+        <li class="main-nav__item{% if ns == 'produits' and url_name != 'terroir' or url_name == 'map' %} is-active{% endif %}">
+          <a href="{% url 'produits:list' %}">{% trans "Prix" %}</a>
+          <ul class="submenu">
+            <li><a href="{% url 'produits:list' %}">{% trans "Produits et prix" %}</a></li>
+            <li><a href="{% url 'marches:map' %}">{% trans "Carte des points de vente" %}</a></li>
+          </ul>
+        </li>
+        <li class="main-nav__item{% if url_name == 'calendar' %} is-active{% endif %}">
+          <a href="{% url 'marches:calendar' %}">{% trans "Calendrier" %}</a>
+        </li>
+        <li class="main-nav__item{% if ns == 'partenaires' or url_name == 'terroir' %} is-active{% endif %}">
+          <a href="{% url 'partenaires:index' %}">{% trans "Partenaires" %}</a>
+          <ul class="submenu">
+            <li><a href="{% url 'produits:terroir' %}">{% trans "Produits du terroir" %}</a></li>
+            <li><a href="{% url 'partenaires:directory' %}">{% trans "Liste des partenaires" %}</a></li>
+            <li><a href="{% url 'partenaires:conditions' %}">{% trans "Devenir partenaire" %}</a></li>
+            <li><a href="{% url 'partenaires:tenders' %}">{% trans "Appels d'offres et avis" %}</a></li>
+          </ul>
+        </li>
+        <li class="main-nav__item{% if ns == 'actualites' %} is-active{% endif %}">
+          <a href="{% url 'actualites:list' %}">{% trans "Actualités" %}</a>
+          <ul class="submenu">
+            <li><a href="{% url 'actualites:list' %}">{% trans "Actualités et communiqués" %}</a></li>
+            <li><a href="{% url 'actualites:factchecks' %}">{% trans "Vrai ou Faux" %}</a></li>
+            <li><a href="{% url 'actualites:mediatheque' %}">{% trans "Médiathèque" %}</a></li>
+            <li><a href="{% url 'actualites:documents' %}">{% trans "Documents officiels" %}</a></li>
+          </ul>
+        </li>
+        <li class="main-nav__item main-nav__item--contact">
+          <a class="btn btn--primary" href="{% url 'core:contact' %}">{% trans "Contact" %}</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="site-header__tools">
+      <button class="icon-btn icon-btn--round" type="button" data-toggle="search" aria-label="{% trans 'Rechercher' %}" aria-expanded="false" aria-controls="header-search">{% include "partials/icon.html" with name="search" %}</button>
+      <a class="btn btn--primary site-header__contact{% if url_name == 'contact' %} is-active{% endif %}" href="{% url 'core:contact' %}">{% trans "Contact" %}</a>
+      <button class="icon-btn nav-toggle" type="button" data-toggle="nav" aria-label="{% trans 'Menu' %}" aria-expanded="false" aria-controls="main-nav">{% include "partials/icon.html" with name="menu" %}</button>
+    </div>
+  </div>
+
+  <form id="header-search" class="header-search" action="{% url 'core:search' %}" method="get" role="search" hidden>
+    <div class="container">
+      <label class="visually-hidden" for="q-header">{% trans "Rechercher sur le site" %}</label>
+      <input id="q-header" type="search" name="q" placeholder="{% trans 'Produit, marché, actualité, document…' %}">
+      <button class="btn btn--primary" type="submit">{% trans "Rechercher" %}</button>
+    </div>
+  </form>
+</header>
+{% endwith %}

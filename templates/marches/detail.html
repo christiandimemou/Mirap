@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load i18n static mirap_tags %}
+{% block title %}{{ market.title }} — {{ market.city.name }}{% endblock %}
+{% block meta_description %}{{ market.market_type.name }} — {{ market.location_label }}, {{ market.start_date|date:"j F Y" }}. {{ market.description|truncatechars:100 }}{% endblock %}
+{% block og_title %}{{ market.title }}{% endblock %}
+{% block og_image %}{% if market.cover %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ market.cover.url }}">{% endif %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <p class="page-header__crumb"><a href="{% url 'marches:index' %}">{% trans "Nos marchés" %}</a> / <a href="{{ market.market_type.get_absolute_url }}">{{ market.market_type.name }}</a></p>
+    <p>{% type_badge market.market_type %} {% include "partials/state_badge.html" with state=market.state label=market.state_label %}</p>
+    <h1>{{ market.title }}</h1>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      {% if market.cover %}<img class="detail-cover" src="{{ market.cover.url }}" alt="{{ market.title }}" width="800" height="450">{% endif %}
+
+      <dl class="facts">
+        <div><dt>{% trans "Type" %}</dt><dd>{{ market.market_type.name }}</dd></div>
+        <div><dt>{% trans "Ville" %}</dt><dd>{{ market.city.name }}</dd></div>
+        {% if market.district %}<div><dt>{% trans "Quartier" %}</dt><dd>{{ market.district }}</dd></div>{% endif %}
+        <div><dt>{% trans "Site" %}</dt><dd>{{ market.site }}</dd></div>
+        <div><dt>{% trans "Dates" %}</dt><dd>
+          {% if market.end_date %}{{ market.start_date|date:"j F Y" }}{% if market.end_date != market.start_date %} → {{ market.end_date|date:"j F Y" }}{% endif %}
+          {% else %}{% trans "Ouvert tous les jours depuis le" %} {{ market.start_date|date:"j F Y" }}{% endif %}</dd></div>
+        {% if market.hours_label %}<div><dt>{% trans "Horaires" %}</dt><dd>{{ market.hours_label }}</dd></div>{% endif %}
+        <div><dt>{% trans "Statut" %}</dt><dd>{{ market.state_label }}</dd></div>
+      </dl>
+
+      {% if market.description %}<div class="prose">{{ market.description|linebreaks }}</div>{% endif %}
+
+      <h2>{% trans "Produits disponibles et prix" %}</h2>
+      {% if products %}
+        <table class="table">
+          <thead><tr><th>{% trans "Produit" %}</th><th>{% trans "Conditionnement" %}</th><th>{% trans "Prix MIRAP" %}</th></tr></thead>
+          <tbody>
+            {% for row in products %}
+              <tr><td><a href="{{ row.product.get_absolute_url }}">{{ row.product.name }}</a></td><td>{{ row.product.packaging }}</td>
+                <td>{% if row.price %}<strong>{{ row.price.amount|fcfa }}</strong> <small class="muted">({{ row.price.effective_date|date:"d/m/Y" }})</small>{% else %}—{% endif %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <p class="muted small">{% trans "Prix pratiqués sur les sites MIRAP." %}</p>
+      {% else %}
+        <p class="empty">{% trans "La liste des produits sera publiée prochainement." %}</p>
+      {% endif %}
+
+      {% if market.photos.all %}
+        <h2>{% trans "Photos" %}</h2>
+        <div class="gallery">{% for ph in market.photos.all %}<figure><img src="{{ ph.image.url }}" alt="{{ ph.caption }}" loading="lazy">{% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}</figure>{% endfor %}</div>
+      {% endif %}
+    </div>
+
+    <aside class="detail-aside">
+      <div class="card">
+        <a class="btn btn--primary btn--block" href="{% url 'marches:map' %}#marche-{{ market.pk }}">{% trans "Voir sur la carte" %}</a>
+        <a class="btn btn--light btn--block" href="{{ market.directions_url }}" target="_blank" rel="noopener">{% trans "Itinéraire" %}</a>
+        <a class="btn btn--light btn--block" href="{% url 'marches:ics' market.slug %}">{% trans "Ajouter à mon agenda" %}</a>
+        {% include "partials/share.html" with share_text=market.title %}
+      </div>
+      {% if market.has_coordinates %}
+        <div id="detail-map" class="map map--small" data-lat="{{ market.latitude|stringformat:'s' }}" data-lng="{{ market.longitude|stringformat:'s' }}" data-title="{{ market.title }}" data-color="{{ market.market_type.color }}"></div>
+      {% endif %}
+      {% if market.access_info %}<div class="card"><h3>{% trans "Plan d'accès" %}</h3>{{ market.access_info|linebreaks }}</div>{% endif %}
+      {% if related %}
+        <div class="card"><h3>{% trans "Autres marchés de ce type" %}</h3>
+          <ul>{% for m in related %}<li><a href="{{ m.get_absolute_url }}">{{ m.title }}</a> — {{ m.start_date|date:"j M" }}</li>{% endfor %}</ul></div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{% if market.has_coordinates %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script src="{% static 'js/map.js' %}" defer></script>
+{% endif %}
+{% endblock %}

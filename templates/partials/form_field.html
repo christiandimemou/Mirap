@@ -1,0 +1,11 @@
+{# Champ de formulaire accessible : label, aide, erreurs #}
+<div class="field{% if field.errors %} has-error{% endif %}{% if field.field.widget.input_type == 'checkbox' %} field--checkbox{% endif %}">
+  {% if field.field.widget.input_type == 'checkbox' %}
+    {{ field }} <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+  {% else %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+    {{ field }}
+  {% endif %}
+  {% if field.help_text %}<small class="field__help">{{ field.help_text }}</small>{% endif %}
+  {% for e in field.errors %}<p class="field__error" role="alert">{{ e }}</p>{% endfor %}
+</div>

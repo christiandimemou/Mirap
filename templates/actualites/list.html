@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Actualités et communiqués" %}{% endblock %}
+{% block content %}
+{% trans "Actualités et communiqués" as t %}
+{% include "partials/page_header.html" with title=t %}
+<section class="section"><div class="container">
+  <form class="filters" method="get">
+    <label>{% trans "Catégorie" %}<select name="categorie" data-autosubmit><option value="">{% trans "Toutes" %}</option>
+      {% for v, l in categories %}<option value="{{ v }}"{% if filters.categorie == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+    <label>{% trans "Nature" %}<select name="nature" data-autosubmit><option value="">{% trans "Toutes" %}</option>
+      {% for v, l in kinds %}<option value="{{ v }}"{% if filters.nature == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+    <a class="link-arrow" href="{% url 'actualites:communiques' %}">{% trans "Communiqués officiels et alertes passées" %} →</a>
+  </form>
+  <div class="grid grid--3">{% for article in page_obj %}{% include "partials/article_card.html" %}{% empty %}<p class="empty">{% trans "Aucune actualité." %}</p>{% endfor %}</div>
+  {% include "partials/pagination.html" %}
+</div></section>
+{% endblock %}

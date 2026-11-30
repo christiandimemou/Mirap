@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+{% block extrahead %}{{ block.super }}<link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png">{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  :root { --primary: #17602A; --secondary: #17602A; --header-bg: #17602A; --header-link-color: #fff; --breadcrumbs-bg: #2CA241;
+          --link-fg: #17602A; --link-hover-color: #2CA241; --button-bg: #17602A; --button-hover-bg: #2CA241;
+          --default-button-bg: #2CA241; --default-button-hover-bg: #17602A; --selected-row: #FEF6D3; }
+  #header { border-bottom: 4px solid #FBD53A; }
+  #branding h1 { display: flex; align-items: center; gap: 12px; }
+  #branding img { background: #fff; border-radius: 8px; padding: 3px 6px; height: 44px; width: auto; }
+</style>{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}" style="display:flex;align-items:center;gap:12px">
+  <img src="{% static 'img/logo-mirap.png' %}" alt="" height="44" style="background:#fff;border-radius:8px;padding:3px 6px">{{ site_header|default:_('Django administration') }}</a></div>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+{% block nav-global %}{% endblock %}

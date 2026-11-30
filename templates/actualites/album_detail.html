@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ album.title }}{% endblock %}
+{% block content %}
+{% trans "Médiathèque" as p %}{% url 'actualites:mediatheque' as pu %}
+{% include "partials/page_header.html" with title=album.title intro=album.description parent_label=p parent_url=pu %}
+<section class="section"><div class="container gallery">
+  {% for ph in album.photos.all %}<figure><a href="{{ ph.image.url }}"><img src="{{ ph.image.url }}" alt="{{ ph.caption }}" loading="lazy"></a>{% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}</figure>{% endfor %}
+</div></section>
+{% endblock %}
