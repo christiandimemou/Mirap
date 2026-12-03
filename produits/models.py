@@ -114,8 +114,9 @@ class ProducerProfile(Publishable):
     name = models.CharField(_("nom"), max_length=150)
     slug = models.SlugField(max_length=170, unique=True, blank=True)
     region = models.CharField(_("région"), max_length=120, blank=True)
-    photo = models.ImageField(_("photo"), upload_to="producteurs/", blank=True)
-    story = models.TextField(_("portrait"))
+    photo = models.ImageField(_("photo"), upload_to="producteurs/", blank=True,
+                              help_text=_("Photo du producteur, de la coopérative ou de l'activité (format paysage conseillé)."))
+    story = models.TextField(_("portrait"), help_text=_("Présentation : activité, histoire, savoir-faire, zone de production…"))
     products = models.ManyToManyField(Product, verbose_name=_("produits"), blank=True, related_name="producers")
     partner = models.ForeignKey(
         "partenaires.Partner", verbose_name=_("partenaire lié"), null=True, blank=True,
@@ -134,6 +135,9 @@ class ProducerProfile(Publishable):
         if not self.slug:
             self.slug = unique_slugify(self, self.name)
         super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        return reverse("partenaires:portrait", args=[self.slug])
 
 
 class Recipe(Publishable):

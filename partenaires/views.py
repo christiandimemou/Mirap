@@ -9,7 +9,7 @@ from django.utils.translation import gettext as _
 
 from core.models import Page
 from core.notifications import send_templated
-from produits.models import Product
+from produits.models import ProducerProfile, Product
 
 from .forms import PartnerApplicationForm
 from .models import ApplicationAttachment, Partner, PartnerCategory, Tender
@@ -17,6 +17,7 @@ from .models import ApplicationAttachment, Partner, PartnerCategory, Tender
 
 def partners_home(request):
     return render(request, "partenaires/index.html", {
+        "portraits": ProducerProfile.objects.published().select_related("partner")[:6],
         "partners": Partner.directory().filter(show_on_home=True)[:12],
         "partners_count": Partner.directory().count(),
         "tenders": Tender.objects.published()[:3],
@@ -24,7 +25,7 @@ def partners_home(request):
 
 
 def directory(request):
-    partners = Partner.directory().prefetch_related("products")
+    partners = Partner.directory().prefetch_related("products", "profiles")
     params = {
         "categorie": request.GET.get("categorie", ""),
         "region": request.GET.get("region", ""),
@@ -85,6 +86,18 @@ def apply(request):
 def apply_done(request):
     return render(request, "partenaires/apply_done.html", {
         "reference": request.session.pop("application_ref", None),
+    })
+
+
+def portrait_detail(request, slug):
+    portrait = get_object_or_404(
+        ProducerProfile.objects.published().select_related("partner").prefetch_related("products"), slug=slug
+    )
+    others = ProducerProfile.objects.published().exclude(pk=portrait.pk)[:3]
+    return render(request, "partenaires/portrait_detail.html", {
+        "portrait": portrait,
+        "others": others,
+        "share_url": request.build_absolute_uri(portrait.get_absolute_url()),
     })
 
 

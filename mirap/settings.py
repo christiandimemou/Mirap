@@ -143,6 +143,8 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 # Pièces jointes (P08 / P14) : 5 Mo maximum par fichier
 MAX_UPLOAD_SIZE = 5 * 1024 * 1024
+# Documents officiels, communiqués, dossiers d'appels d'offres déposés via l'admin (PDF)
+MAX_DOCUMENT_SIZE = 20 * 1024 * 1024
 DATA_UPLOAD_MAX_MEMORY_SIZE = 30 * 1024 * 1024
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

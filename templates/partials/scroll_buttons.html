@@ -1,0 +1,10 @@
+{% load i18n %}
+{# Boutons ronds de défilement rapide : haut de page / bas de page (affichés selon la position) #}
+<div class="scroll-nav" data-scroll-nav>
+  <button type="button" class="scroll-nav__btn" data-scroll="top" aria-label="{% trans 'Remonter en haut de la page' %}" title="{% trans 'Haut de page' %}" hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <button type="button" class="scroll-nav__btn" data-scroll="bottom" aria-label="{% trans 'Descendre en bas de la page' %}" title="{% trans 'Bas de page' %}" hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </button>
+</div>

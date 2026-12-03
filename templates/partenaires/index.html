@@ -10,6 +10,14 @@
   <a class="tile" href="{% url 'produits:terroir' %}"><strong>{% trans "Produits du terroir" %}</strong><span>{% trans "Produits locaux et portraits de producteurs" %}</span></a>
   <a class="tile" href="{% url 'partenaires:tenders' %}"><strong>{% trans "Appels d'offres et avis" %}</strong><span>{% trans "Avis aux fournisseurs et prestataires" %}</span></a>
 </div></section>
+{% if portraits %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">{% trans "Ils font vivre nos marchés" %}</p><h2 class="section-title">{% trans "Portraits de nos partenaires" %}</h2></div></div>
+    <div class="grid grid--3">{% for pr in portraits %}{% include "partials/portrait_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
 {% if partners %}
 <section class="section section--tint"><div class="container">
   <h2 class="section-title">{% trans "Ils travaillent avec la MIRAP" %}</h2>

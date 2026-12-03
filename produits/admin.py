@@ -52,8 +52,17 @@ class PriceAdmin(WorkflowAdminMixin, TranslationAdmin):
 
 @admin.register(ProducerProfile)
 class ProducerProfileAdmin(WorkflowAdminMixin, TranslationAdmin):
-    list_display = ("name", "region")
+    """Portrait d'un partenaire (producteur, coopérative, opérateur) affiché sur le site."""
+
+    list_display = ("name", "region", "partner")
+    list_filter = ("region",)
+    search_fields = ("name", "story")
     filter_horizontal = ("products",)
+    autocomplete_fields = ("partner",)
+    fieldsets = (
+        (_("Portrait"), {"fields": ("name", "partner", "region", "photo", "story", "products")}),
+        (_("Validation"), {"fields": ("status", "review_comment", "created_by", "submitted_at", "validated_by", "published_at")}),
+    )
 
 
 @admin.register(Recipe)

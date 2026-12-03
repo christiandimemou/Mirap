@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:page.title }}{% endblock %}
+{% block content %}
+{# En-tête crème : fil d'Ariane, titre, date de mise à jour (maquettes P15) #}
+<header class="legal-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="{% trans 'Fil d’Ariane' %}">
+      <a href="{% url 'core:home' %}">{% trans "Accueil" %}</a> <span aria-hidden="true">›</span> <span aria-current="page">{{ crumb }}</span>
+    </nav>
+    <h1>{{ page.title }}</h1>
+    <p class="legal-header__date">{% trans "Dernière mise à jour :" %} <time datetime="{{ page.updated_at|date:'Y-m-d' }}">{{ page.updated_at|date:"d/m/Y" }}</time></p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container legal">
+    {% if toc %}
+    <aside class="legal__toc">
+      <nav class="toc" aria-labelledby="toc-title">
+        <p id="toc-title" class="toc__title">{% trans "Sommaire" %}</p>
+        <ol>{% for anchor, label in toc %}<li><a href="#{{ anchor }}">{{ label }}</a></li>{% endfor %}</ol>
+      </nav>
+    </aside>
+    {% endif %}
+
+    <article class="legal__body">
+      {{ body|safe }}
+
+      {% if show_cookie_form %}
+      {# Gestion du consentement aux cookies de mesure d'audience #}
+      <form class="cookie-prefs" method="post" action="{% url 'core:cookie_preferences' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <p class="cookie-prefs__title">{% trans "Gérer mes préférences" %}</p>
+        <div class="field--checkbox">
+          <input type="checkbox" id="ck-necessary" checked disabled>
+          <label for="ck-necessary">{% trans "Cookies nécessaires (toujours actifs)" %}</label>
+        </div>
+        <div class="field--checkbox">
+          <input type="checkbox" id="ck-analytics" name="analytics" value="1"{% if analytics_consent %} checked{% endif %}>
+          <label for="ck-analytics">{% trans "Cookies de mesure d’audience" %}</label>
+        </div>
+        <button class="btn btn--primary" type="submit">{% trans "Enregistrer mes choix" %}</button>
+      </form>
+      {% endif %}
+    </article>
+  </div>
+</section>
+{% endblock %}

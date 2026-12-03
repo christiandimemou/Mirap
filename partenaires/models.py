@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from core.models import Publishable, TimeStampedModel, unique_slugify
+from core.validators import validate_pdf
 
 
 class PartnerCategory(models.TextChoices):
@@ -61,6 +62,11 @@ class Partner(Publishable):
     @classmethod
     def directory(cls):
         return cls.objects.published().filter(publication_consent=True)
+
+    @property
+    def public_profile(self):
+        """Portrait publié du partenaire (utilise le prefetch « profiles » si présent)."""
+        return next((p for p in self.profiles.all() if p.is_published), None)
 
 
 class PartnerApplication(TimeStampedModel):
@@ -188,7 +194,10 @@ class TenderDocument(models.Model):
     tender = models.ForeignKey(Tender, on_delete=models.CASCADE, related_name="documents")
     kind = models.CharField(_("nature"), max_length=10, choices=Kind.choices, default=Kind.FILE)
     title = models.CharField(_("intitulé"), max_length=200)
-    file = models.FileField(_("fichier PDF"), upload_to="appels-offres/%Y/")
+    file = models.FileField(
+        _("fichier PDF"), upload_to="appels-offres/%Y/", validators=[validate_pdf],
+        help_text=_("Format PDF uniquement, 20 Mo maximum."),
+    )
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

@@ -20,7 +20,8 @@
         {% if partner.logo %}<img src="{{ partner.logo.url }}" alt="" loading="lazy" height="64">{% endif %}
         <h2>{{ partner.name }}</h2>
         <p class="muted">{{ partner.get_category_display }}{% if partner.region %} · {{ partner.region }}{% endif %}</p>
-        <p>{% for pr in partner.products.all %}{{ pr.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if partner.products_text %}{% if partner.products.all %}, {% endif %}{{ partner.products_text }}{% endif %}</p>
+        <p>{% for pr in partner.products.all %}{{ pr.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if partner.products_text and not partner.products.all %}{{ partner.products_text }}{% endif %}</p>
+        {% with profile=partner.public_profile %}{% if profile %}<a class="link-arrow" href="{{ profile.get_absolute_url }}">{% trans "Voir le portrait" %} →</a>{% endif %}{% endwith %}
       </article>
     {% empty %}<p class="empty">{% trans "Aucun partenaire ne correspond à ces critères." %}</p>{% endfor %}
   </div>

@@ -1,18 +1,40 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{% trans "Documents officiels" %}{% endblock %}
+{% block meta_description %}{% trans "Texte de création, plaquette de présentation, communiqués et rapports d'activité de la MIRAP à consulter et télécharger." %}{% endblock %}
 {% block content %}
-{% trans "Documents officiels" as t %}
-{% include "partials/page_header.html" with title=t %}
+{% trans "Documents officiels" as t %}{% trans "Consultez et téléchargez les documents publics de la MIRAP." as i %}
+{% include "partials/page_header.html" with title=t intro=i %}
 <section class="section"><div class="container">
   <form class="filters" method="get">
     <label>{% trans "Catégorie" %}<select name="categorie" data-autosubmit><option value="">{% trans "Toutes" %}</option>
       {% for v, l in categories %}<option value="{{ v }}"{% if filters.categorie == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
     <label>{% trans "Année" %}<select name="annee" data-autosubmit><option value="">{% trans "Toutes" %}</option>
       {% for y in years %}<option value="{{ y }}"{% if filters.annee == y|stringformat:'s' %} selected{% endif %}>{{ y }}</option>{% endfor %}</select></label>
+    <noscript><button class="btn btn--primary btn--small" type="submit">{% trans "Filtrer" %}</button></noscript>
   </form>
-  <ul class="doc-list">{% for d in documents %}
-    <li><a href="{{ d.file.url }}" download>📄 {{ d.title }}</a> <span class="muted">{{ d.get_category_display }} · {{ d.year }}{% if d.size_label %} · PDF {{ d.size_label }}{% endif %}</span>{% if d.description %}<br><small>{{ d.description }}</small>{% endif %}</li>
-  {% empty %}<li class="empty">{% trans "Aucun document publié." %}</li>{% endfor %}</ul>
+
+  <ul class="docs">
+    {% for d in documents %}
+      <li class="doc-card">
+        <span class="doc-card__icon" aria-hidden="true">{% include "partials/icon.html" with name="file" %}</span>
+        <div class="doc-card__body">
+          <h2 class="doc-card__title">{{ d.title }}</h2>
+          <p class="doc-card__meta">{{ d.get_category_display }} · {{ d.year }}{% if d.size_label %} · PDF, {{ d.size_label }}{% endif %}</p>
+          {% if d.description %}<p class="doc-card__desc">{{ d.description }}</p>{% endif %}
+        </div>
+        <div class="doc-card__actions">
+          <a class="btn btn--ghost btn--small" href="{{ d.file.url }}" target="_blank" rel="noopener"
+             aria-label="{% blocktrans with title=d.title %}Voir le document « {{ title }} » (nouvel onglet){% endblocktrans %}">
+            {% include "partials/icon.html" with name="eye" %}{% trans "Voir le document" %}</a>
+          <a class="btn btn--primary btn--small" href="{% url 'actualites:document_download' d.pk %}"
+             aria-label="{% blocktrans with title=d.title %}Télécharger le document « {{ title }} »{% endblocktrans %}">
+            {% include "partials/icon.html" with name="download" %}{% trans "Télécharger" %}</a>
+        </div>
+      </li>
+    {% empty %}
+      <li class="empty">{% trans "Aucun document publié." %}</li>
+    {% endfor %}
+  </ul>
 </div></section>
 {% endblock %}

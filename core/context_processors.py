@@ -13,4 +13,6 @@ def site_context(request):
         "active_alert": Alert.objects.active().select_related("article").first(),
         "market_types": MarketType.objects.all(),
         "lite_mode": request.COOKIES.get("lite") == "1",
+        # Cookies de mesure d'audience : uniquement avec l'accord du visiteur (P15)
+        "analytics_consent": request.COOKIES.get("cookie_consent") == "analytics",
     }

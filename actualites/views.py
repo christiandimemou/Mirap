@@ -1,6 +1,8 @@
 """P10 Actualités et communiqués · P11 Médiathèque · P12 Documents officiels."""
 
 from django.core.paginator import Paginator
+from django.http import FileResponse, Http404
+from django.utils.text import slugify
 from django.shortcuts import get_object_or_404, render
 
 from core.models import Alert
@@ -56,6 +58,17 @@ def documents(request):
         "categories": OfficialDocument.Category.choices,
         "years": OfficialDocument.objects.published().values_list("year", flat=True).distinct().order_by("-year"),
     })
+
+
+def document_download(request, pk):
+    """Télécharge un document officiel publié, sous un nom de fichier lisible."""
+    doc = get_object_or_404(OfficialDocument.objects.published(), pk=pk)
+    try:
+        handle = doc.file.open("rb")
+    except (FileNotFoundError, ValueError):
+        raise Http404
+    filename = f"MIRAP-{slugify(doc.title)[:80] or doc.pk}-{doc.year}.pdf"
+    return FileResponse(handle, as_attachment=True, filename=filename, content_type="application/pdf")
 
 
 def mediatheque(request):

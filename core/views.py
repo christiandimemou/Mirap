@@ -7,7 +7,9 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_GET
+from django.contrib import messages
+from django.utils.translation import gettext_lazy as _lazy
+from django.views.decorators.http import require_GET, require_POST
 
 from actualites.models import Article, FactCheck, OfficialDocument
 from marches.models import City, Market, MarketType
@@ -19,6 +21,7 @@ from produits.views import latest_prices, published_prices
 from .forms import ContactForm
 from .models import FAQ, GovernanceMember, KeyFigure, Mission, Office, Page
 from .notifications import send_templated
+from .utils import add_heading_ids
 
 
 # ---------------------------------------------------------------------------
@@ -176,14 +179,41 @@ def contact_done(request):
 # ---------------------------------------------------------------------------
 # P15 — Pages réglementaires
 # ---------------------------------------------------------------------------
-LEGAL_SLUGS = {"mentions-legales", "confidentialite", "conditions-utilisation"}
+# Libellé court (fil d'Ariane, pied de page) de chaque page réglementaire
+LEGAL_PAGES = {
+    "mentions-legales": _lazy("Mentions légales"),
+    "confidentialite": _lazy("Confidentialité et cookies"),
+    "conditions-utilisation": _lazy("Conditions d'utilisation"),
+}
+COOKIE_CONSENT = "cookie_consent"
 
 
 def legal_page(request, slug):
-    if slug not in LEGAL_SLUGS:
+    if slug not in LEGAL_PAGES:
         raise Http404
     page = get_object_or_404(Page.objects.published(), slug=slug)
-    return render(request, "core/page.html", {"page": page})
+    body, toc = add_heading_ids(page.body)
+    return render(request, "core/legal.html", {
+        "page": page,
+        "body": body,
+        "toc": toc,
+        "crumb": LEGAL_PAGES[slug],
+        "show_cookie_form": slug == "confidentialite",
+    })
+
+
+@require_POST
+def cookie_preferences(request):
+    """Enregistre le choix du visiteur : cookies de mesure d'audience acceptés ou non."""
+    target = request.POST.get("next") or "/"
+    if not url_has_allowed_host_and_scheme(target, allowed_hosts={request.get_host()}):
+        target = "/"
+    analytics = request.POST.get("analytics") == "1"
+    messages.success(request, _("Vos préférences de cookies ont été enregistrées."))
+    response = redirect(target)
+    response.set_cookie(COOKIE_CONSENT, "analytics" if analytics else "necessary",
+                        max_age=60 * 60 * 24 * 180, samesite="Lax", secure=request.is_secure())
+    return response
 
 
 def toggle_lite(request):

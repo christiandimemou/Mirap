@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from core.models import Publishable, TimeStampedModel, unique_slugify
+from core.validators import validate_pdf
 
 
 def current_year():
@@ -36,7 +37,10 @@ class Article(Publishable):
     image_alt = models.CharField(_("texte alternatif de l'image"), max_length=200, blank=True)
     summary = models.CharField(_("résumé"), max_length=300, blank=True)
     body = models.TextField(_("texte"), help_text=_("HTML simple autorisé."))
-    attachment = models.FileField(_("pièce jointe (PDF)"), upload_to="communiques/%Y/", blank=True)
+    attachment = models.FileField(
+        _("pièce jointe (PDF)"), upload_to="communiques/%Y/", blank=True, validators=[validate_pdf],
+        help_text=_("Format PDF uniquement, 20 Mo maximum."),
+    )
     is_urgent = models.BooleanField(
         _("urgent"), default=False,
         help_text=_("Communiqué urgent : publication le jour même, sans attendre la validation."),
@@ -70,7 +74,10 @@ class OfficialDocument(Publishable):
     title = models.CharField(_("titre"), max_length=250)
     category = models.CharField(_("catégorie"), max_length=12, choices=Category.choices)
     year = models.PositiveSmallIntegerField(_("année"), default=current_year)
-    file = models.FileField(_("fichier PDF"), upload_to="documents/%Y/")
+    file = models.FileField(
+        _("fichier PDF"), upload_to="documents/%Y/", validators=[validate_pdf],
+        help_text=_("Format PDF uniquement, 20 Mo maximum."),
+    )
     description = models.TextField(_("description"), blank=True)
 
     class Meta:

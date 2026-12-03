@@ -1,4 +1,6 @@
 from django.contrib import admin
+from django.utils.html import format_html
+from django.utils.translation import gettext_lazy as _
 from modeltranslation.admin import TranslationAdmin, TranslationTabularInline
 
 from core.admin_mixins import WorkflowAdminMixin
@@ -35,9 +37,29 @@ class ArticleAdmin(WorkflowAdminMixin, TranslationAdmin):
 
 @admin.register(OfficialDocument)
 class OfficialDocumentAdmin(WorkflowAdminMixin, TranslationAdmin):
-    list_display = ("title", "category", "year")
+    """P12 — Dépôt des documents officiels (PDF) : texte de création, plaquette,
+    communiqués, rapports d'activité (après accord de la tutelle)."""
+
+    list_display = ("title", "category", "year", "file_link", "file_size")
     list_filter = ("category", "year")
-    search_fields = ("title",)
+    search_fields = ("title", "description")
+    fieldsets = (
+        (_("Document"), {"fields": ("title", "category", "year", "file", "description")}),
+        (_("Validation"), {
+            "fields": ("status", "review_comment", "created_by", "submitted_at", "validated_by", "published_at"),
+            "description": _("Le document apparaît sur la page « Documents officiels » du site une fois publié."),
+        }),
+    )
+
+    @admin.display(description=_("Fichier"))
+    def file_link(self, obj):
+        if not obj.file:
+            return "—"
+        return format_html('<a href="{}" target="_blank" rel="noopener">{}</a>', obj.file.url, _("Ouvrir le PDF"))
+
+    @admin.display(description=_("Taille"))
+    def file_size(self, obj):
+        return obj.size_label or "—"
 
 
 class PhotoInline(TranslationTabularInline):

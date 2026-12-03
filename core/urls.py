@@ -22,5 +22,6 @@ urlpatterns = [
     # P15
     path(_("plan-du-site/"), views.sitemap_page, name="sitemap"),
     path(_("version-legere/"), views.toggle_lite, name="lite"),
+    path(_("preferences-cookies/"), views.cookie_preferences, name="cookie_preferences"),
     path("<slug:slug>/", views.legal_page, name="legal"),
 ]

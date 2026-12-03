@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ portrait.name }}{% endblock %}
+{% block meta_description %}{{ portrait.story|striptags|truncatechars:160 }}{% endblock %}
+{% block og_image %}{% if portrait.photo %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ portrait.photo.url }}">{% endif %}{% endblock %}
+{% block content %}
+{% trans "Espace partenaires" as p %}{% url 'partenaires:index' as pu %}
+{% include "partials/page_header.html" with title=portrait.name intro=portrait.region parent_label=p parent_url=pu %}
+<section class="section">
+  <div class="container split">
+    <article>
+      {% if portrait.photo %}<img class="detail-cover" src="{{ portrait.photo.url }}" alt="{{ portrait.name }}" width="800" height="500">{% endif %}
+      <p class="eyebrow">{% trans "Portrait de partenaire" %}</p>
+      <div class="prose">{{ portrait.story|linebreaks }}</div>
+      {% include "partials/share.html" with share_text=portrait.name %}
+    </article>
+    <aside class="detail-aside">
+      <div class="card">
+        <dl class="facts facts--small">
+          {% if portrait.partner %}<div><dt>{% trans "Catégorie" %}</dt><dd>{{ portrait.partner.get_category_display }}</dd></div>{% endif %}
+          {% if portrait.region %}<div><dt>{% trans "Région" %}</dt><dd>{{ portrait.region }}</dd></div>{% endif %}
+          {% if portrait.products.all %}<div><dt>{% trans "Produits" %}</dt><dd>{% for pr in portrait.products.all %}<a href="{{ pr.get_absolute_url }}">{{ pr.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>
+          {% elif portrait.partner.products_text %}<div><dt>{% trans "Produits" %}</dt><dd>{{ portrait.partner.products_text }}</dd></div>{% endif %}
+        </dl>
+      </div>
+      <div class="card">
+        <h3>{% trans "Vous êtes producteur ou opérateur ?" %}</h3>
+        <p class="small">{% trans "Rejoignez les partenaires de la MIRAP." %}</p>
+        <a class="btn btn--primary" href="{% url 'partenaires:conditions' %}">{% trans "Devenir partenaire" %}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% if others %}
+<section class="section section--creme">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title">{% trans "Autres portraits" %}</h2></div>
+    <div class="grid grid--3">{% for pr in others %}{% include "partials/portrait_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

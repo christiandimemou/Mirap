@@ -23,10 +23,7 @@
 {% if producers %}
 <section class="section section--tint"><div class="container">
   <h2 class="section-title">{% trans "Portraits de producteurs" %}</h2>
-  <div class="grid grid--3">{% for pr in producers %}
-    <article class="card person">{% if pr.photo %}<img src="{{ pr.photo.url }}" alt="{{ pr.name }}" loading="lazy">{% endif %}
-      <h3>{{ pr.name }}</h3>{% if pr.region %}<p class="muted">{{ pr.region }}</p>{% endif %}<p>{{ pr.story|truncatewords:40 }}</p></article>
-  {% endfor %}</div>
+  <div class="grid grid--3">{% for pr in producers %}{% include "partials/portrait_card.html" %}{% endfor %}</div>
 </div></section>
 {% endif %}
 {% if recipes %}

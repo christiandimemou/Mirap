@@ -63,6 +63,8 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--demo", action="store_true", help="Ajoute des données de démonstration.")
+        parser.add_argument("--legal", action="store_true",
+                            help="Remplace le texte des pages réglementaires par celui des maquettes (core/legal_content.py).")
 
     @transaction.atomic
     def handle(self, *args, **opts):
@@ -72,6 +74,8 @@ class Command(BaseCommand):
             self.create_demo()
         fill_english()
         self.stdout.write("  Versions anglaises : OK")
+        apply_legal_content(overwrite=opts["legal"])
+        self.stdout.write("  Pages réglementaires : OK" + (" (textes remplacés)" if opts["legal"] else ""))
         self.stdout.write(self.style.SUCCESS("Initialisation MIRAP terminée."))
 
     # --- 7.1 Rôles et droits ---------------------------------------------
@@ -284,3 +288,16 @@ def fill_english():
               explanation="Security stocks are sufficient and the reference stores in Douala are being supplied normally.")
     for al in Alert.objects.filter(message_fr="arrivage de riz dans les magasins-témoins de Yaoundé et Douala"):
         _fill(al, message="rice delivery at the reference stores in Yaoundé and Douala")
+
+
+def apply_legal_content(overwrite=False):
+    """Crée les pages réglementaires ; avec overwrite, remplace leurs textes par ceux des maquettes."""
+    from core.legal_content import LEGAL_PAGES
+
+    for slug, content in LEGAL_PAGES.items():
+        page, created = Page.objects.get_or_create(slug=slug, defaults={"kind": Page.Kind.LEGAL, "status": Page.Status.PUBLISHED})
+        if created or overwrite:
+            for field, value in content.items():
+                setattr(page, field, value.strip())
+            page.kind = Page.Kind.LEGAL
+            page.save()

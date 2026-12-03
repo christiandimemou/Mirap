@@ -31,7 +31,7 @@
   {% endif %}
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
   {% block extra_head %}{% endblock %}
-  {% if site.analytics_code %}{{ site.analytics_code|safe }}{% endif %}
+  {% if site.analytics_code and analytics_consent %}{{ site.analytics_code|safe }}{% endif %}
 </head>
 <body class="{% block body_class %}{% endblock %}{% if lite_mode %} is-lite{% endif %}">
   <a class="skip-link" href="#contenu">{% trans "Aller au contenu" %}</a>
@@ -49,6 +49,7 @@
   </main>
 
   {% include "partials/footer.html" %}
+  {% include "partials/scroll_buttons.html" %}
 
   <script src="{% static 'js/script.js' %}" defer></script>
   {% block extra_js %}{% endblock %}

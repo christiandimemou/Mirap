@@ -4,7 +4,7 @@ from django.urls import reverse
 
 from actualites.models import Article
 from marches.models import Market, MarketType
-from produits.models import Product
+from produits.models import ProducerProfile, Product
 
 
 class StaticSitemap(Sitemap):
@@ -63,7 +63,18 @@ class ArticleSitemap(Sitemap):
         return obj.updated_at
 
 
+class PortraitSitemap(Sitemap):
+    i18n = True
+
+    def items(self):
+        return ProducerProfile.objects.published()
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
 sitemaps = {
+    "portraits": PortraitSitemap,
     "static": StaticSitemap,
     "types": MarketTypeSitemap,
     "marches": MarketSitemap,

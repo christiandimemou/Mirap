@@ -55,3 +55,37 @@
     sync();
   });
 })();
+
+/* Boutons ronds de défilement rapide (haut / bas de page) */
+(function () {
+  "use strict";
+  var nav = document.querySelector("[data-scroll-nav]");
+  if (!nav) return;
+  var up = nav.querySelector('[data-scroll="top"]');
+  var down = nav.querySelector('[data-scroll="bottom"]');
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var THRESHOLD = 300;
+
+  function update() {
+    var y = window.scrollY || window.pageYOffset;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    up.hidden = y < THRESHOLD;                 // visible dès qu'on a défilé
+    down.hidden = max < THRESHOLD * 2 || y > max - THRESHOLD;  // masqué près du bas ou sur page courte
+  }
+  function go(top) {
+    window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
+  }
+  up.addEventListener("click", function () {
+    go(0);
+    var skip = document.querySelector(".skip-link");
+    if (skip) skip.focus({ preventScroll: true });
+  });
+  down.addEventListener("click", function () { go(document.documentElement.scrollHeight); });
+
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { update(); ticking = false; }); }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();

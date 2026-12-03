@@ -1,0 +1,12 @@
+{% load i18n %}
+<article class="card portrait-card">
+  <a class="portrait-card__img" href="{{ pr.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+    {% if pr.photo %}<img src="{{ pr.photo.url }}" alt="" loading="lazy" width="400" height="250">{% else %}<span class="img-placeholder">{{ pr.name }}</span>{% endif %}
+  </a>
+  <div class="portrait-card__body">
+    {% if pr.region %}<p class="article-card__meta">{{ pr.region }}</p>{% endif %}
+    <h3 class="article-card__title"><a href="{{ pr.get_absolute_url }}">{{ pr.name }}</a></h3>
+    <p class="small">{{ pr.story|striptags|truncatewords:22 }}</p>
+    <a class="link-arrow" href="{{ pr.get_absolute_url }}">{% trans "Lire le portrait" %} →</a>
+  </div>
+</article>
