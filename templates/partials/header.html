@@ -86,7 +86,7 @@
         </li>
         {% if user.is_staff and perms.produits.view_sale %}
         <li class="main-nav__item main-nav__item--contact">
-          <a class="btn btn--stats" href="{% url 'admin:produits_sale_stats' %}">{% include "partials/icon.html" with name="chart" %}{% trans "Statistiques" %}</a>
+          <a class="btn btn--stats" href="{% url 'admin:produits_sale_stats' %}">{% include "partials/icon.html" with name="chart" %}{% trans "Stats" %}</a>
         </li>
         {% endif %}
         <li class="main-nav__item main-nav__item--contact">
@@ -99,7 +99,7 @@
       <button class="icon-btn icon-btn--round" type="button" data-toggle="search" aria-label="{% trans 'Rechercher' %}" aria-expanded="false" aria-controls="header-search">{% include "partials/icon.html" with name="search" %}</button>
       {% if user.is_staff and perms.produits.view_sale %}
         <a class="btn btn--stats site-header__stats" href="{% url 'admin:produits_sale_stats' %}" title="{% trans 'Statistiques des ventes (équipe MIRAP)' %}">
-          {% include "partials/icon.html" with name="chart" %}<span>{% trans "Statistiques" %}</span></a>
+          {% include "partials/icon.html" with name="chart" %}<span>{% trans "Stats" %}</span></a>
       {% endif %}
       <a class="btn btn--primary site-header__contact{% if url_name == 'contact' %} is-active{% endif %}" href="{% url 'core:contact' %}">{% trans "Contact" %}</a>
       <button class="icon-btn nav-toggle" type="button" data-toggle="nav" aria-label="{% trans 'Menu' %}" aria-expanded="false" aria-controls="main-nav">{% include "partials/icon.html" with name="menu" %}</button>

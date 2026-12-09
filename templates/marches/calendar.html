@@ -62,4 +62,4 @@
 {{ days_data|json_script:"calendar-data" }}
 <script id="calendar-i18n" type="application/json">{"type":"{% trans 'Type' %}","place":"{% trans 'Lieu' %}","hours":"{% trans 'Horaires' %}","products":"{% trans 'Produits' %}","state":"{% trans 'Statut' %}","map":"{% trans 'Voir sur la carte' %}","share":"{% trans 'Partager (WhatsApp)' %}","details":"{% trans 'Voir la fiche' %}","mapUrl":"{% url 'marches:map' %}"}</script>
 {% endblock %}
-{% block extra_js %}<script src="{% static 'js/calendar.js' %}" defer></script>{% endblock %}
+{% block extra_js %}<script src="{% asset 'js/calendar.js' %}" defer></script>{% endblock %}

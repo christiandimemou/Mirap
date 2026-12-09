@@ -171,6 +171,7 @@ strong { font-weight: 600; }
 .section-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 16px; font-size: .8125rem; color: var(--gris); }
 .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
 .split { display: grid; gap: 24px; }
+.split > * { min-width: 0; }  /* une colonne ne s'élargit jamais à cause d'un mot très long */
 
 /* En-tête des pages intérieures : vert profond + arc */
 .page-header { position: relative; overflow: hidden; background: var(--vert-profond); color: #fff; padding: 36px 0; }
@@ -237,6 +238,14 @@ strong { font-weight: 600; }
 .person img { margin: 0 auto 10px; border-radius: 50%; width: 140px; height: 140px; object-fit: cover; }
 .mission-card__num { font-size: 2rem; font-weight: 700; color: var(--or-texte); margin: 0; font-family: var(--font-serif); }
 .partner-card img { max-height: 64px; width: auto; margin-bottom: 8px; }
+.partner-card h2 a { color: var(--vert-profond); text-decoration: none; }
+.partner-card h2 a:hover { text-decoration: underline; }
+.partner-logo-box { display: inline-grid; place-items: center; background: var(--blanc); border: 1px solid var(--ligne); border-radius: var(--radius); padding: 16px 24px; margin-bottom: 20px; }
+.partner-logo-box img { max-height: 120px; width: auto; }
+.partner-about { padding: 22px 24px; margin-bottom: 4px; overflow-wrap: anywhere; word-break: break-word; }
+.partner-about .prose { max-width: none; }
+.partner-about .prose p:last-child { margin-bottom: 0; }
+.partner-portrait__img { border-radius: 8px; margin: 6px 0 10px; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .album-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--anthracite); }
 
 /* ==========================================================================
@@ -373,7 +382,7 @@ textarea { min-height: 120px; }
 .confirm { text-align: center; padding: 48px 16px; }
 
 /* --- Contenus ---------------------------------------------------------- */
-.prose { max-width: 75ch; }
+.prose { max-width: 75ch; overflow-wrap: anywhere; }  /* un mot très long ne déborde pas */
 .prose img { border-radius: var(--radius); }
 .lead { font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; color: var(--or-texte); }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: var(--creme); border-radius: var(--radius); padding: 16px; margin: 0 0 20px; }
@@ -531,6 +540,7 @@ textarea { min-height: 120px; }
   .logo-strip { grid-template-columns: repeat(4, 1fr); }
   .site-footer__grid { grid-template-columns: 1fr 1fr; }
   .facts { grid-template-columns: repeat(3, 1fr); }
+  .facts--small { grid-template-columns: 1fr; }  /* panneaux latéraux étroits : une info par ligne */
   .word { grid-template-columns: 280px 1fr; }
   .topbar__phone { display: inline; }
 }

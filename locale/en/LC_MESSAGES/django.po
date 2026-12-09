@@ -85,15 +85,15 @@ msgstr "Last 3 months"
 msgid "4 produits au maximum. Sans choix : les 4 plus vendus."
 msgstr "4 products maximum. If none is chosen: the 4 best sellers."
 
-#: partenaires/models.py:98
+#: partenaires/models.py:104
 msgid "accepte d'apparaître dans l'annuaire"
 msgstr "agrees to appear in the directory"
 
-#: partenaires/models.py:97
+#: partenaires/models.py:103
 msgid "accepte le traitement des données"
 msgstr "accepts data processing"
 
-#: partenaires/models.py:96
+#: partenaires/models.py:102
 msgid "accepte les conditions"
 msgstr "accepts the terms"
 
@@ -101,11 +101,11 @@ msgstr "accepts the terms"
 msgid "Accepter, informer le candidat et créer son portrait"
 msgstr "Accept, notify the applicant and create their profile"
 
-#: partenaires/models.py:78
+#: partenaires/models.py:84
 msgid "Acceptée"
 msgstr "Accepted"
 
-#: partenaires/models.py:43
+#: partenaires/models.py:46
 msgid "accord de publication"
 msgstr "publication consent"
 
@@ -113,7 +113,7 @@ msgstr "publication consent"
 msgid "Accueil"
 msgstr "Home"
 
-#: partenaires/views.py:68
+#: partenaires/views.py:67
 msgid "Accusé de réception — candidature de partenariat MIRAP"
 msgstr "Acknowledgement of receipt — MIRAP partnership application"
 
@@ -173,7 +173,7 @@ msgstr "news and press releases"
 msgid "Actualités et médias"
 msgstr "News and media"
 
-#: partenaires/models.py:191
+#: partenaires/models.py:197
 msgid "Additif"
 msgstr "Addendum"
 
@@ -241,6 +241,10 @@ msgstr "Skip to content"
 msgid "annuaire/"
 msgstr "directory/"
 
+#: partenaires/urls.py:11
+msgid "annuaire/<slug:slug>/"
+msgstr "directory/<slug:slug>/"
+
 #: templates/actualites/documents.html:12 produits/stats.py:24
 msgid "Année"
 msgstr "Year"
@@ -257,7 +261,7 @@ msgstr "Last year"
 msgid "Année en cours"
 msgstr "Current year"
 
-#: partenaires/models.py:163
+#: partenaires/models.py:169
 msgid "appel d'offres / avis"
 msgstr "tender / notice"
 
@@ -265,15 +269,15 @@ msgstr "tender / notice"
 msgid "Appels d'offres et avis"
 msgstr "Tenders and notices"
 
-#: partenaires/models.py:164
+#: partenaires/models.py:170
 msgid "appels d'offres et avis"
 msgstr "tenders and notices"
 
-#: partenaires/urls.py:16
+#: partenaires/urls.py:17
 msgid "appels-d-offres/"
 msgstr "tenders/"
 
-#: partenaires/urls.py:17
+#: partenaires/urls.py:18
 msgid "appels-d-offres/<slug:slug>/"
 msgstr "tenders/<slug:slug>/"
 
@@ -298,11 +302,11 @@ msgstr "Alert archive"
 msgid "Attention"
 msgstr "Warning"
 
-#: partenaires/models.py:151
+#: partenaires/models.py:157
 msgid "Attribué"
 msgstr "Awarded"
 
-#: partenaires/models.py:159
+#: partenaires/models.py:165
 msgid "attribué"
 msgstr "awarded"
 
@@ -350,7 +354,7 @@ msgstr "No market announced."
 msgid "Aucun marché ne correspond à ces critères."
 msgstr "No market matches these criteria."
 
-#: templates/partenaires/directory.html:26
+#: templates/partenaires/directory.html:27
 msgid "Aucun partenaire ne correspond à ces critères."
 msgstr "No partner matches these criteria."
 
@@ -426,7 +430,7 @@ msgstr "Other"
 msgid "Autres marchés de ce type"
 msgstr "Other markets of this type"
 
-#: templates/partenaires/portrait_detail.html:37
+#: templates/partenaires/portrait_detail.html:38
 msgid "Autres portraits"
 msgstr "Other profiles"
 
@@ -497,11 +501,11 @@ msgstr "Application from “%(org)s” accepted. The applicant did not consent t
 msgid "Candidature envoyée"
 msgstr "Application sent"
 
-#: partenaires/models.py:114
+#: partenaires/models.py:120
 msgid "candidature partenaire"
 msgstr "partner application"
 
-#: partenaires/models.py:115
+#: partenaires/models.py:121
 msgid "candidatures partenaires"
 msgstr "partner applications"
 
@@ -601,7 +605,7 @@ msgstr "Click a product to see its details."
 msgid "Cliquez sur une courbe pour ouvrir les statistiques du produit."
 msgstr "Click a curve to open the product's statistics."
 
-#: partenaires/models.py:150
+#: partenaires/models.py:156
 msgid "Clos"
 msgstr "Closed"
 
@@ -617,7 +621,7 @@ msgstr "analytics code"
 msgid "commentaire du validateur"
 msgstr "approver's comment"
 
-#: partenaires/models.py:101
+#: partenaires/models.py:107
 msgid "commentaires internes"
 msgstr "internal comments"
 
@@ -818,7 +822,7 @@ msgstr "end date"
 msgid "date de mise à jour"
 msgstr "update date"
 
-#: partenaires/models.py:156
+#: partenaires/models.py:162
 msgid "date de publication"
 msgstr "publication date"
 
@@ -834,7 +838,7 @@ msgstr "Latest first"
 msgid "Date limite"
 msgstr "Deadline"
 
-#: partenaires/models.py:157
+#: partenaires/models.py:163
 msgid "date limite"
 msgstr "deadline"
 
@@ -858,7 +862,7 @@ msgstr "since"
 msgid "Depuis le début"
 msgstr "Since the beginning"
 
-#: templates/partenaires/index.html:30
+#: templates/partenaires/index.html:24
 msgid "Derniers avis"
 msgstr "Latest notices"
 
@@ -894,15 +898,15 @@ msgstr "default SEO description"
 msgid "Devenir partenaire"
 msgstr "Become a partner"
 
-#: partenaires/urls.py:11
+#: partenaires/urls.py:12
 msgid "devenir-partenaire/"
 msgstr "become-a-partner/"
 
-#: partenaires/urls.py:12
+#: partenaires/urls.py:13
 msgid "devenir-partenaire/inscription/"
 msgstr "become-a-partner/apply/"
 
-#: partenaires/urls.py:13
+#: partenaires/urls.py:14
 msgid "devenir-partenaire/merci/"
 msgstr "become-a-partner/thank-you/"
 
@@ -926,7 +930,7 @@ msgstr "Django administration"
 msgid "Django site admin"
 msgstr "Django site admin"
 
-#: partenaires/models.py:205
+#: partenaires/models.py:211
 msgid "document"
 msgstr "document"
 
@@ -942,7 +946,7 @@ msgstr "official document"
 msgid "Documents"
 msgstr "Documents"
 
-#: partenaires/models.py:206
+#: partenaires/models.py:212
 msgid "documents"
 msgstr "documents"
 
@@ -962,7 +966,7 @@ msgstr "documents/"
 msgid "documents/<int:pk>/telecharger/"
 msgstr "documents/<int:pk>/download/"
 
-#: partenaires/models.py:190
+#: partenaires/models.py:196
 msgid "Dossier"
 msgstr "Tender file"
 
@@ -984,7 +988,7 @@ msgstr "From %(start)s to %(end)s · grouped by %(grain)s"
 msgid "début d'affichage"
 msgstr "display start"
 
-#: partenaires/models.py:106
+#: partenaires/models.py:112
 msgid "décision notifiée le"
 msgstr "decision notified on"
 
@@ -996,7 +1000,7 @@ msgstr "Discover MIRAP's partner producers, cooperatives and businesses."
 msgid "Dénomination"
 msgstr "Name"
 
-#: partenaires/models.py:89
+#: partenaires/models.py:95
 msgid "département"
 msgstr "division"
 
@@ -1013,7 +1017,7 @@ msgstr "Details: %(label)s"
 msgid "Détails du signalement"
 msgstr "Report details"
 
-#: core/models.py:159 core/models.py:430 partenaires/models.py:40
+#: core/models.py:159 core/models.py:430 partenaires/models.py:43
 msgid "e-mail"
 msgstr "email"
 
@@ -1037,7 +1041,7 @@ msgstr "Learn more"
 msgid "En validation"
 msgstr "Pending approval"
 
-#: partenaires/models.py:77
+#: partenaires/models.py:83
 msgid "En étude"
 msgstr "Under review"
 
@@ -1121,7 +1125,7 @@ msgstr "Close"
 msgid "Fermer le détail"
 msgstr "Close details"
 
-#: partenaires/models.py:108
+#: partenaires/models.py:114
 msgid "fiche annuaire"
 msgstr "directory entry"
 
@@ -1133,7 +1137,7 @@ msgstr "Partner application form"
 msgid "Fiche produit"
 msgstr "Product record"
 
-#: partenaires/models.py:133
+#: partenaires/models.py:139
 msgid "fichier"
 msgstr "file"
 
@@ -1141,7 +1145,7 @@ msgstr "file"
 msgid "Fichier"
 msgstr "File"
 
-#: partenaires/models.py:198 actualites/models.py:78
+#: partenaires/models.py:204 actualites/models.py:78
 msgid "fichier PDF"
 msgstr "PDF file"
 
@@ -1173,7 +1177,7 @@ msgstr "position"
 msgid "Format non accepté (PDF, JPG, PNG ou WEBP uniquement)."
 msgstr "Format not accepted (PDF, JPG, PNG or WEBP only)."
 
-#: partenaires/models.py:199 actualites/models.py:42 actualites/models.py:79
+#: partenaires/models.py:205 actualites/models.py:42 actualites/models.py:79
 msgid "Format PDF uniquement, 20 Mo maximum."
 msgstr "PDF format only, 20 MB maximum."
 
@@ -1281,7 +1285,7 @@ msgstr "They bring MIRAP markets to life: partner producers, cooperatives and bu
 msgid "Ils font vivre nos marchés"
 msgstr "They bring our markets to life"
 
-#: templates/core/home.html:155 templates/partenaires/index.html:24
+#: templates/core/home.html:155
 msgid "Ils travaillent avec la MIRAP"
 msgstr "They work with MIRAP"
 
@@ -1337,7 +1341,7 @@ msgstr "ingredients"
 msgid "Institution"
 msgstr "Institution"
 
-#: partenaires/models.py:196
+#: partenaires/models.py:202
 msgid "intitulé"
 msgstr "title"
 
@@ -1386,7 +1390,7 @@ msgstr "Day with a scheduled activity (clickable) — click to see details"
 msgid "Jour avec une activité prévue"
 msgstr "Day with a scheduled activity"
 
-#: partenaires/models.py:137
+#: partenaires/models.py:143
 msgid "justificatif"
 msgstr "supporting document"
 
@@ -1394,7 +1398,7 @@ msgstr "supporting document"
 msgid "Justificatifs"
 msgstr "Supporting documents"
 
-#: partenaires/models.py:138
+#: partenaires/models.py:144
 msgid "justificatifs"
 msgstr "supporting documents"
 
@@ -1442,6 +1446,10 @@ msgstr "MIRAP checks rumours about shortages and prices of essential consumer go
 #: templates/404.html:7
 msgid "La page demandée n'existe pas ou a été déplacée."
 msgstr "The requested page does not exist or has been moved."
+
+#: templates/partenaires/partner_detail.html:17
+msgid "La présentation de ce partenaire sera publiée prochainement."
+msgstr "This partner's description will be published soon."
 
 #: core/urls.py:11
 msgid "la-mirap/"
@@ -1509,7 +1517,7 @@ msgstr "The file “%(name)s” exceeds 5 MB."
 msgid "Le formulaire a expiré, veuillez recharger la page."
 msgstr "The form has expired, please reload the page."
 
-#: partenaires/models.py:44
+#: partenaires/models.py:47
 msgid "Le partenaire a donné son accord pour apparaître dans l'annuaire."
 msgstr "The partner has agreed to appear in the directory."
 
@@ -1557,7 +1565,7 @@ msgstr "location"
 msgid "Lire le communiqué"
 msgstr "Read the press release"
 
-#: templates/partials/portrait_card.html:10
+#: templates/partenaires/partner_detail.html:42 templates/partials/portrait_card.html:10
 msgid "Lire le portrait"
 msgstr "Read the profile"
 
@@ -1569,7 +1577,7 @@ msgstr "List"
 msgid "Liste des partenaires"
 msgstr "Partner directory"
 
-#: partenaires/models.py:90
+#: partenaires/models.py:96
 msgid "localité"
 msgstr "locality"
 
@@ -1581,7 +1589,7 @@ msgstr "Logo"
 msgid "logo"
 msgstr "logo"
 
-#: partenaires/models.py:46
+#: partenaires/models.py:49
 msgid "logo sur l'accueil"
 msgstr "logo on home page"
 
@@ -1839,7 +1847,7 @@ msgstr "Media library"
 msgid "Nature"
 msgstr "Type"
 
-#: partenaires/models.py:195 actualites/models.py:31
+#: partenaires/models.py:201 actualites/models.py:31
 msgid "nature"
 msgstr "type"
 
@@ -1855,7 +1863,7 @@ msgstr "name"
 msgid "Nom d'icône (optionnel)."
 msgstr "Icon name (optional)."
 
-#: partenaires/models.py:84
+#: partenaires/models.py:90
 msgid "nom du responsable"
 msgstr "contact person"
 
@@ -1863,7 +1871,7 @@ msgstr "contact person"
 msgid "nom du site"
 msgstr "site name"
 
-#: partenaires/models.py:27 partenaires/models.py:83
+#: partenaires/models.py:27 partenaires/models.py:89
 msgid "nom ou raison sociale"
 msgstr "name or company name"
 
@@ -1917,7 +1925,7 @@ msgstr "Contact us"
 msgid "Nouveau"
 msgstr "New"
 
-#: partenaires/views.py:72
+#: partenaires/views.py:71
 msgid "Nouvelle candidature de partenariat : %s"
 msgstr "New partnership application: %s"
 
@@ -1925,7 +1933,7 @@ msgstr "New partnership application: %s"
 msgid "Objet"
 msgstr "Subject"
 
-#: core/models.py:428 partenaires/models.py:153
+#: core/models.py:428 partenaires/models.py:159
 msgid "objet"
 msgstr "subject"
 
@@ -1941,7 +1949,7 @@ msgstr "order"
 msgid "ordre d'affichage"
 msgstr "display order"
 
-#: partenaires/models.py:149
+#: partenaires/models.py:155
 msgid "Ouvert"
 msgstr "Open"
 
@@ -2026,7 +2034,11 @@ msgstr "Share"
 msgid "Partager (WhatsApp)"
 msgstr "Share (WhatsApp)"
 
-#: partenaires/models.py:51
+#: templates/partenaires/portrait_detail.html:20
+msgid "Partenaire"
+msgstr "Partner"
+
+#: partenaires/models.py:54
 msgid "partenaire"
 msgstr "partner"
 
@@ -2042,7 +2054,7 @@ msgstr "related partner"
 msgid "Partenaires"
 msgstr "Partners"
 
-#: partenaires/models.py:52
+#: partenaires/models.py:55
 msgid "partenaires"
 msgstr "partners"
 
@@ -2178,13 +2190,17 @@ msgstr "producer profile"
 msgid "Portrait du partenaire"
 msgstr "Partner profile"
 
+#: templates/partenaires/partner_detail.html:38
+msgid "Portrait du producteur"
+msgstr "Producer profile"
+
 #: partenaires/admin.py:68
 msgid "Portrait sur le site"
 msgstr "Profile on the website"
 
 #: templates/partenaires/index.html:16
-msgid "Portraits de nos partenaires"
-msgstr "Our partners' profiles"
+msgid "Portraits de nos producteurs"
+msgstr "Our producers' profiles"
 
 #: templates/partenaires/portraits.html:3 templates/partenaires/portraits.html:6 templates/partials/footer.html:26
 msgid "Portraits de producteurs"
@@ -2194,11 +2210,11 @@ msgstr "Producer profiles"
 msgid "portraits de producteurs"
 msgstr "producer profiles"
 
-#: partenaires/urls.py:14
+#: partenaires/urls.py:15
 msgid "portraits/"
 msgstr "profiles/"
 
-#: partenaires/urls.py:15
+#: partenaires/urls.py:16
 msgid "portraits/<slug:slug>/"
 msgstr "profiles/<slug:slug>/"
 
@@ -2333,7 +2349,7 @@ msgstr "Best-selling product"
 msgid "Produit, marché, actualité, document…"
 msgstr "Product, market, news, document…"
 
-#: templates/core/search.html:15 templates/marches/calendar.html:63 templates/partenaires/portrait_detail.html:22
+#: templates/core/search.html:15 templates/marches/calendar.html:63 templates/partenaires/portrait_detail.html:23
 msgid "Produits"
 msgstr "Products"
 
@@ -2377,6 +2393,10 @@ msgstr "Local products used"
 msgid "Produits et prix"
 msgstr "Products and prices"
 
+#: templates/partenaires/partner_detail.html:28
+msgid "Produits fournis"
+msgstr "Products supplied"
+
 #: partenaires/models.py:32
 msgid "produits fournis"
 msgstr "products supplied"
@@ -2397,7 +2417,7 @@ msgstr "Local products and producer profiles"
 msgid "Produits non référencés dans le catalogue."
 msgstr "Products not listed in the catalogue."
 
-#: partenaires/models.py:92
+#: partenaires/models.py:98
 msgid "produits proposés"
 msgstr "products offered"
 
@@ -2421,13 +2441,17 @@ msgstr "method"
 msgid "Présentation"
 msgstr "Overview"
 
-#: partenaires/models.py:38
+#: partenaires/models.py:39
 msgid "présentation"
 msgstr "overview"
 
 #: produits/models.py:129
 msgid "Présentation : activité, histoire, savoir-faire, zone de production…"
 msgstr "Description: activity, history, know-how, production area…"
+
+#: templates/partenaires/partner_detail.html:13
+msgid "Présentation du partenaire"
+msgstr "About this partner"
 
 #: templates/partials/footer.html:12
 msgid "Présentation et missions"
@@ -2569,7 +2593,7 @@ msgstr "Reject and notify the applicant"
 msgid "Refusé"
 msgstr "Rejected"
 
-#: partenaires/models.py:79
+#: partenaires/models.py:85
 msgid "Refusée"
 msgstr "Rejected"
 
@@ -2577,7 +2601,7 @@ msgstr "Rejected"
 msgid "Regrouper par"
 msgstr "Group by"
 
-#: templates/partenaires/portrait_detail.html:28
+#: templates/partenaires/portrait_detail.html:29
 msgid "Rejoignez les partenaires de la MIRAP."
 msgstr "Join MIRAP's partners."
 
@@ -2621,7 +2645,7 @@ msgstr "Back to the overview"
 msgid "Retrouvez les marchés MIRAP, les produits disponibles et les prix pratiqués."
 msgstr "Find MIRAP markets, available products and prices."
 
-#: partenaires/models.py:76
+#: partenaires/models.py:82
 msgid "Reçue"
 msgstr "Received"
 
@@ -2641,11 +2665,11 @@ msgstr "recurrence"
 msgid "Référence"
 msgstr "Reference"
 
-#: partenaires/models.py:155
+#: partenaires/models.py:161
 msgid "référence"
 msgstr "reference"
 
-#: templates/partenaires/directory.html:11 templates/partenaires/portrait_detail.html:21
+#: templates/partenaires/directory.html:11 templates/partenaires/partner_detail.html:26 templates/partenaires/portrait_detail.html:22
 msgid "Région"
 msgstr "Region"
 
@@ -2673,7 +2697,7 @@ msgstr "answer"
 msgid "Réseaux sociaux"
 msgstr "Social media"
 
-#: partenaires/models.py:192
+#: partenaires/models.py:198
 msgid "Résultats"
 msgstr "Results"
 
@@ -2706,7 +2730,7 @@ msgstr "Manual entry (“value” field)"
 msgid "Saisonnalité"
 msgstr "Seasonality"
 
-#: produits/models.py:56 partenaires/models.py:94
+#: produits/models.py:56 partenaires/models.py:100
 msgid "saisonnalité"
 msgstr "seasonality"
 
@@ -2766,7 +2790,11 @@ msgstr "site"
 msgid "Site et institution"
 msgstr "Website and institution"
 
-#: partenaires/models.py:41
+#: templates/partenaires/partner_detail.html:33
+msgid "Site web"
+msgstr "Website"
+
+#: partenaires/models.py:44
 msgid "site web"
 msgstr "website"
 
@@ -2790,7 +2818,7 @@ msgstr "submitted on"
 msgid "source"
 msgstr "source"
 
-#: templates/admin/produits/sale/stats.html:7 templates/admin/produits/sale/stats_product.html:8 templates/partials/header.html:89
+#: templates/admin/produits/sale/stats.html:7 templates/admin/produits/sale/stats_product.html:8
 msgid "Statistiques"
 msgstr "Statistics"
 
@@ -2811,11 +2839,15 @@ msgstr "Sales statistics"
 msgid "Statistiques des ventes (équipe MIRAP)"
 msgstr "Sales statistics (MIRAP staff)"
 
+#: templates/partials/header.html:89 templates/partials/header.html:102
+msgid "Stats"
+msgstr "Stats"
+
 #: templates/core/institution/presentation.html:14 templates/marches/calendar.html:63 templates/marches/detail.html:32
 msgid "Statut"
 msgstr "Status"
 
-#: core/models.py:59 partenaires/models.py:100
+#: core/models.py:59 partenaires/models.py:106
 msgid "statut"
 msgstr "status"
 
@@ -2854,6 +2886,10 @@ msgstr "local-products/"
 #: actualites/models.py:39
 msgid "texte"
 msgstr "text"
+
+#: partenaires/models.py:40
+msgid "Texte affiché sur la fiche publique du partenaire (distinct du portrait du producteur)."
+msgstr "Text shown on the partner's public page (separate from the producer profile)."
 
 #: actualites/models.py:37
 msgid "texte alternatif de l'image"
@@ -2947,7 +2983,7 @@ msgstr "Processing"
 msgid "Traité"
 msgstr "Processed"
 
-#: partenaires/models.py:103
+#: partenaires/models.py:109
 msgid "traité par"
 msgstr "handled by"
 
@@ -2987,7 +3023,7 @@ msgstr "Market type"
 msgid "type de marché"
 msgstr "market type"
 
-#: partenaires/models.py:82
+#: partenaires/models.py:88
 msgid "type de partenaire"
 msgstr "partner type"
 
@@ -3016,7 +3052,7 @@ msgstr "Download the document “%(title)s”"
 msgid "téléphone"
 msgstr "phone"
 
-#: partenaires/models.py:86
+#: partenaires/models.py:92
 msgid "téléphone (WhatsApp)"
 msgstr "phone (WhatsApp)"
 
@@ -3181,9 +3217,14 @@ msgstr "Cities covered by markets"
 msgid "visible"
 msgstr "visible"
 
-#: templates/marches/calendar.html:63 templates/marches/map.html:45
+#: templates/marches/calendar.html:63 templates/marches/map.html:45 templates/partenaires/directory.html:24
 msgid "Voir la fiche"
 msgstr "View details"
+
+#: templates/partials/partner_logo.html:3
+#, python-format
+msgid "Voir la fiche de %(name)s"
+msgstr "View %(name)s's page"
 
 #: templates/core/home.html:28 templates/partials/market_card.html:21
 msgid "Voir la fiche du marché"
@@ -3202,14 +3243,9 @@ msgstr "View document"
 msgid "Voir le document « %(title)s » (nouvel onglet)"
 msgstr "View the document “%(title)s” (new tab)"
 
-#: templates/partenaires/directory.html:24
+#: templates/partenaires/directory.html:25
 msgid "Voir le portrait"
 msgstr "View profile"
-
-#: templates/partials/partner_logo.html:5
-#, python-format
-msgid "Voir le portrait de %(name)s"
-msgstr "View %(name)s's profile"
 
 #: templates/admin/produits/sale/stats.html:27 templates/admin/produits/sale/stats.html:51 templates/admin/produits/sale/stats_product.html:28
 msgid "Voir les données sous forme de tableau"
@@ -3235,7 +3271,7 @@ msgstr "View all"
 msgid "Voir tous les produits et prix"
 msgstr "View all products and prices"
 
-#: partenaires/models.py:93
+#: partenaires/models.py:99
 msgid "volumes ou capacité mensuelle"
 msgstr "monthly volumes or capacity"
 
@@ -3267,7 +3303,7 @@ msgstr "You save"
 msgid "Vous êtes ici"
 msgstr "You are here"
 
-#: templates/partenaires/portrait_detail.html:27
+#: templates/partenaires/partner_detail.html:46 templates/partenaires/portrait_detail.html:28
 msgid "Vous êtes producteur ou opérateur ?"
 msgstr "Are you a producer or a business?"
 

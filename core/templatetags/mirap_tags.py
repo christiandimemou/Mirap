@@ -92,3 +92,23 @@ def index(sequence, i):
         return sequence[int(i)]
     except (IndexError, TypeError, ValueError):
         return None
+
+
+@register.simple_tag
+def asset(path):
+    """URL d'un fichier statique avec un numéro de version (date de modification) en développement :
+    le navigateur recharge le CSS / JS dès qu'il change, sans vider le cache à la main.
+    En production, ManifestStaticFilesStorage ajoute déjà une empreinte au nom du fichier."""
+    import os
+
+    from django.conf import settings
+    from django.templatetags.static import static
+
+    url = static(path)
+    if settings.DEBUG:
+        from django.contrib.staticfiles import finders
+
+        found = finders.find(path)
+        if found:
+            url += f"?v={int(os.path.getmtime(found))}"
+    return url

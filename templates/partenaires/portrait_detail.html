@@ -17,7 +17,8 @@
     <aside class="detail-aside">
       <div class="card">
         <dl class="facts facts--small">
-          {% if portrait.partner %}<div><dt>{% trans "Catégorie" %}</dt><dd>{{ portrait.partner.get_category_display }}</dd></div>{% endif %}
+          {% if portrait.partner %}<div><dt>{% trans "Partenaire" %}</dt><dd>{% if portrait.partner.is_published and portrait.partner.publication_consent %}<a href="{{ portrait.partner.get_absolute_url }}">{{ portrait.partner.name }}</a>{% else %}{{ portrait.partner.name }}{% endif %}</dd></div>
+          <div><dt>{% trans "Catégorie" %}</dt><dd>{{ portrait.partner.get_category_display }}</dd></div>{% endif %}
           {% if portrait.region %}<div><dt>{% trans "Région" %}</dt><dd>{{ portrait.region }}</dd></div>{% endif %}
           {% if portrait.products.all %}<div><dt>{% trans "Produits" %}</dt><dd>{% for pr in portrait.products.all %}<a href="{{ pr.get_absolute_url }}">{{ pr.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>
           {% elif portrait.partner.products_text %}<div><dt>{% trans "Produits" %}</dt><dd>{{ portrait.partner.products_text }}</dd></div>{% endif %}

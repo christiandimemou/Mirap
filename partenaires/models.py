@@ -35,7 +35,10 @@ class Partner(Publishable):
         _("autres produits"), max_length=300, blank=True, help_text=_("Produits non référencés dans le catalogue.")
     )
     logo = models.ImageField(_("logo"), upload_to="partenaires/", blank=True)
-    description = models.TextField(_("présentation"), blank=True)
+    description = models.TextField(
+        _("présentation"), blank=True,
+        help_text=_("Texte affiché sur la fiche publique du partenaire (distinct du portrait du producteur)."),
+    )
     phone = models.CharField(_("téléphone"), max_length=30, blank=True)
     email = models.EmailField(_("e-mail"), blank=True)
     website = models.URLField(_("site web"), blank=True)
@@ -58,6 +61,9 @@ class Partner(Publishable):
         if not self.slug:
             self.slug = unique_slugify(self, self.name)
         super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        return reverse("partenaires:partner_detail", args=[self.slug])
 
     @classmethod
     def directory(cls):

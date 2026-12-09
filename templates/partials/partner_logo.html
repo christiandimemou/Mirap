@@ -1,8 +1,5 @@
 {% load i18n %}
-{# Logo d'un partenaire : cliquable vers son portrait s'il en a un, sinon vers l'annuaire #}
-{% with profile=p.public_profile %}
-<a class="logo-strip__link" href="{% if profile %}{{ profile.get_absolute_url }}{% else %}{% url 'partenaires:directory' %}{% endif %}"
-   title="{% if profile %}{% blocktrans with name=p.name %}Voir le portrait de {{ name }}{% endblocktrans %}{% else %}{{ p.name }}{% endif %}">
+{# Logo d'un partenaire : cliquable vers sa fiche (présentation saisie dans l'admin) #}
+<a class="logo-strip__link" href="{{ p.get_absolute_url }}" title="{% blocktrans with name=p.name %}Voir la fiche de {{ name }}{% endblocktrans %}">
   {% if p.logo %}<img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy" height="44">{% else %}<span>{{ p.name }}</span>{% endif %}
 </a>
-{% endwith %}

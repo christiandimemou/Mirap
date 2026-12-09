@@ -8,6 +8,7 @@ app_name = "partenaires"
 urlpatterns = [
     path("", views.partners_home, name="index"),
     path(_("annuaire/"), views.directory, name="directory"),
+    path(_("annuaire/<slug:slug>/"), views.partner_detail, name="partner_detail"),
     path(_("devenir-partenaire/"), views.conditions, name="conditions"),
     path(_("devenir-partenaire/inscription/"), views.apply, name="apply"),
     path(_("devenir-partenaire/merci/"), views.apply_done, name="apply_done"),

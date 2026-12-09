@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600;700&display=swap">
   {% endif %}
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% asset 'css/style.css' %}">
   {% block extra_head %}{% endblock %}
   {% if site.analytics_code and analytics_consent %}{{ site.analytics_code|safe }}{% endif %}
 </head>
@@ -51,7 +51,7 @@
   {% include "partials/footer.html" %}
   {% include "partials/scroll_buttons.html" %}
 
-  <script src="{% static 'js/script.js' %}" defer></script>
+  <script src="{% asset 'js/script.js' %}" defer></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

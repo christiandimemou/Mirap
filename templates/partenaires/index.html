@@ -13,17 +13,11 @@
 {% if portraits %}
 <section class="section">
   <div class="container">
-    <div class="section-head"><div><p class="eyebrow">{% trans "Ils font vivre nos marchés" %}</p><h2 class="section-title">{% trans "Portraits de nos partenaires" %}</h2></div>
+    <div class="section-head"><div><p class="eyebrow">{% trans "Ils font vivre nos marchés" %}</p><h2 class="section-title">{% trans "Portraits de nos producteurs" %}</h2></div>
       <a class="link-arrow" href="{% url 'partenaires:portraits' %}">{% trans "Tous les portraits" %} →</a></div>
     <div class="grid grid--3">{% for pr in portraits %}{% include "partials/portrait_card.html" %}{% endfor %}</div>
   </div>
 </section>
-{% endif %}
-{% if partners %}
-<section class="section section--tint"><div class="container">
-  <h2 class="section-title">{% trans "Ils travaillent avec la MIRAP" %}</h2>
-  <ul class="logo-strip">{% for p in partners %}<li>{% include "partials/partner_logo.html" %}</li>{% endfor %}</ul>
-</div></section>
 {% endif %}
 {% if tenders %}
 <section class="section"><div class="container">

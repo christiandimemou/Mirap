@@ -1,6 +1,6 @@
 {% extends "admin/base_site.html" %}
 {% load i18n static mirap_tags %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/stats.css' %}">{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% asset 'css/stats.css' %}">{% endblock %}
 {% block breadcrumbs %}
 <div class="breadcrumbs">
   <a href="{% url 'admin:index' %}">{% trans "Accueil" %}</a> ›
@@ -73,5 +73,5 @@
 </div>
 {{ chart|json_script:"stats-data" }}
 {% include "admin/produits/sale/_i18n.html" %}
-<script src="{% static 'js/stats.js' %}"></script>
+<script src="{% asset 'js/stats.js' %}"></script>
 {% endblock %}

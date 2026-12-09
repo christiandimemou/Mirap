@@ -86,7 +86,7 @@ def home(request):
         "month_date": first,
         "key_figures": KeyFigure.objects.filter(is_visible=True),
         "latest_articles": Article.objects.published()[:3],
-        "partners": Partner.directory().filter(show_on_home=True).exclude(logo="").prefetch_related("profiles")[:10],
+        "partners": Partner.directory().filter(show_on_home=True).exclude(logo="")[:10],
     })
 
 

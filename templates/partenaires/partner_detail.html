@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ partner.name }}{% endblock %}
+{% block meta_description %}{{ partner.description|striptags|truncatechars:160|default:partner.get_category_display }}{% endblock %}
+{% block og_image %}{% if partner.logo %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ partner.logo.url }}">{% endif %}{% endblock %}
+{% block content %}
+{% trans "Liste des partenaires" as p %}{% url 'partenaires:directory' as pu %}
+{% include "partials/page_header.html" with title=partner.name intro=partner.get_category_display parent_label=p parent_url=pu %}
+<section class="section">
+  <div class="container split">
+    <article>
+      {% if partner.logo %}<div class="partner-logo-box"><img src="{{ partner.logo.url }}" alt="{{ partner.name }}" width="240" height="120"></div>{% endif %}
+      {# Cadre de la présentation : s'agrandit avec le texte, ne déborde jamais sur la colonne de droite #}
+      <div class="card partner-about">
+        <p class="eyebrow">{% trans "Présentation du partenaire" %}</p>
+        {% if partner.description %}
+          <div class="prose">{{ partner.description|linebreaks }}</div>
+        {% else %}
+          <p class="empty">{% trans "La présentation de ce partenaire sera publiée prochainement." %}</p>
+        {% endif %}
+      </div>
+      {% include "partials/share.html" with share_text=partner.name %}
+    </article>
+
+    <aside class="detail-aside">
+      <div class="card">
+        <dl class="facts facts--small">
+          <div><dt>{% trans "Catégorie" %}</dt><dd>{{ partner.get_category_display }}</dd></div>
+          {% if partner.region %}<div><dt>{% trans "Région" %}</dt><dd>{{ partner.region }}</dd></div>{% endif %}
+          {% if partner.products.all or partner.products_text %}
+            <div><dt>{% trans "Produits fournis" %}</dt><dd>
+              {% for pr in partner.products.all %}<a href="{{ pr.get_absolute_url }}">{{ pr.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+              {% if partner.products_text and not partner.products.all %}{{ partner.products_text }}{% endif %}
+            </dd></div>
+          {% endif %}
+          {% if partner.website %}<div><dt>{% trans "Site web" %}</dt><dd><a href="{{ partner.website }}" target="_blank" rel="noopener">{{ partner.website|cut:"https://"|cut:"http://" }}</a></dd></div>{% endif %}
+        </dl>
+      </div>
+      {% if portrait %}
+        <div class="card">
+          <p class="eyebrow">{% trans "Portrait du producteur" %}</p>
+          {% if portrait.photo %}<img class="partner-portrait__img" src="{{ portrait.photo.url }}" alt="{{ portrait.name }}" loading="lazy" width="400" height="250">{% endif %}
+          <h3>{{ portrait.name }}</h3>
+          <p class="small">{{ portrait.story|striptags|truncatewords:25 }}</p>
+          <a class="link-arrow" href="{{ portrait.get_absolute_url }}">{% trans "Lire le portrait" %} →</a>
+        </div>
+      {% endif %}
+      <div class="card">
+        <h3>{% trans "Vous êtes producteur ou opérateur ?" %}</h3>
+        <a class="btn btn--primary" href="{% url 'partenaires:conditions' %}">{% trans "Devenir partenaire" %}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

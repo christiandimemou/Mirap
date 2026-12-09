@@ -18,7 +18,6 @@ from .models import ApplicationAttachment, Partner, PartnerCategory, Tender
 def partners_home(request):
     return render(request, "partenaires/index.html", {
         "portraits": ProducerProfile.objects.published().select_related("partner")[:6],
-        "partners": Partner.directory().filter(show_on_home=True).prefetch_related("profiles")[:12],
         "partners_count": Partner.directory().count(),
         "tenders": Tender.objects.published()[:3],
     })
@@ -86,6 +85,16 @@ def apply(request):
 def apply_done(request):
     return render(request, "partenaires/apply_done.html", {
         "reference": request.session.pop("application_ref", None),
+    })
+
+
+def partner_detail(request, slug):
+    """Fiche publique d'un partenaire : sa présentation telle que saisie dans l'admin."""
+    partner = get_object_or_404(Partner.directory().prefetch_related("products", "profiles"), slug=slug)
+    return render(request, "partenaires/partner_detail.html", {
+        "partner": partner,
+        "portrait": partner.public_profile,
+        "share_url": request.build_absolute_uri(partner.get_absolute_url()),
     })
 
 
