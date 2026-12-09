@@ -3,7 +3,13 @@ Produits et prix (P04) et produits du terroir (P07).
 Les prix ne sont publiés qu'après validation de la direction (07).
 """
 
+from decimal import Decimal
+
+from django.conf import settings
+from django.core.validators import MinValueValidator
 from django.db import models
+from django.db.models import Q
+from django.utils import timezone
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
@@ -40,6 +46,10 @@ class Product(TimeStampedModel):
     description = models.TextField(_("description"), blank=True)
     is_active = models.BooleanField(_("actif"), default=True)
     order = models.PositiveSmallIntegerField(_("ordre d'affichage"), default=0)
+    weight_kg = models.DecimalField(
+        _("poids d'une unité (kg)"), max_digits=8, decimal_places=2, null=True, blank=True,
+        help_text=_("Ex. : 25 pour un sac de 25 kg. Sert au calcul des tonnes vendues dans les statistiques."),
+    )
     # --- Produit du terroir (P07) ------------------------------------------
     is_local = models.BooleanField(_("produit du terroir"), default=False)
     origin_region = models.CharField(_("région d'origine"), max_length=120, blank=True)
@@ -168,3 +178,75 @@ class Recipe(Publishable):
 
     def ingredient_list(self):
         return [line.strip() for line in self.ingredients.splitlines() if line.strip()]
+
+
+
+class Sale(TimeStampedModel):
+    """Vente enregistrée sur un site MIRAP (marché, magasin-témoin) : base des statistiques.
+    Une ligne = un produit vendu un jour donné sur un site (quantité cumulée de la journée)."""
+
+    date = models.DateField(_("date de vente"), default=timezone.localdate, db_index=True)
+    product = models.ForeignKey(Product, verbose_name=_("produit"), on_delete=models.PROTECT, related_name="sales")
+    market = models.ForeignKey(
+        "marches.Market", verbose_name=_("marché / point de vente"), null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="sales",
+    )
+    city = models.ForeignKey(
+        "marches.City", verbose_name=_("ville"), null=True, blank=True, on_delete=models.PROTECT, related_name="sales",
+        help_text=_("Renseignée automatiquement à partir du marché."),
+    )
+    market_type = models.ForeignKey(
+        "marches.MarketType", verbose_name=_("type de marché"), null=True, blank=True,
+        on_delete=models.PROTECT, related_name="sales", help_text=_("Renseigné automatiquement à partir du marché."),
+    )
+    quantity = models.DecimalField(
+        _("quantité vendue"), max_digits=12, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))],
+        help_text=_("Nombre d'unités vendues (sacs, bidons, cartons…) selon le conditionnement du produit."),
+    )
+    unit_price = models.PositiveIntegerField(
+        _("prix unitaire (FCFA)"), null=True, blank=True,
+        help_text=_("Laisser vide pour reprendre le dernier prix MIRAP publié pour ce produit."),
+    )
+    amount = models.PositiveBigIntegerField(_("montant (FCFA)"), default=0, editable=False)
+    note = models.CharField(_("remarque"), max_length=200, blank=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+", editable=False,
+    )
+
+    class Meta:
+        ordering = ["-date", "product__order"]
+        verbose_name = _("vente")
+        verbose_name_plural = _("ventes")
+        indexes = [models.Index(fields=["product", "date"])]
+
+    def __str__(self):
+        return f"{self.date:%d/%m/%Y} — {self.product} × {self.quantity}"
+
+    def reference_price(self):
+        """Dernier prix MIRAP publié à la date de la vente, du plus précis au plus général :
+        même type de marché et même ville → même type → même ville → tout prix du produit."""
+        prices = self.product.prices.published().order_by("-effective_date", "-pk")
+        same_city = Q(city_id=self.city_id) | Q(city__isnull=True) if self.city_id else Q()
+        candidates = []
+        if self.market_type_id:
+            candidates += [prices.filter(same_city, market_type_id=self.market_type_id),
+                           prices.filter(market_type_id=self.market_type_id)]
+        candidates += [prices.filter(same_city), prices]
+        for qs in candidates:
+            price = qs.filter(effective_date__lte=self.date).first() or qs.first()
+            if price:
+                return price.amount
+        return None
+
+    def save(self, *args, **kwargs):
+        if self.market_id:
+            self.city_id = self.city_id or self.market.city_id
+            self.market_type_id = self.market_type_id or self.market.market_type_id
+        if self.unit_price is None:
+            self.unit_price = self.reference_price()
+        self.amount = int(round(self.quantity * (self.unit_price or 0)))
+        super().save(*args, **kwargs)
+
+    @property
+    def weight_kg(self):
+        return self.quantity * self.product.weight_kg if self.product.weight_kg else None

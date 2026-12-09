@@ -1,0 +1,54 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static mirap_tags %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/stats.css' %}">{% endblock %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% trans "Accueil" %}</a> ›
+  <a href="{% url 'admin:produits_sale_changelist' %}">{% trans "Ventes" %}</a> ›
+  <a href="{{ back_url }}">{% trans "Statistiques" %}</a> › {{ product }}
+</div>
+{% endblock %}
+{% block content %}
+<div class="viz-root stats" id="stats-root">
+  <p><a href="{{ back_url }}">← {% trans "Retour à la vue d’ensemble" %}</a> · <a href="{% url 'admin:produits_product_change' product.pk %}">{% trans "Fiche produit" %}</a></p>
+  {% include "admin/produits/sale/_filters.html" %}
+  {% include "admin/produits/sale/_kpi.html" %}
+  {% include "admin/produits/sale/_detail.html" %}
+
+  <section class="stats-card">
+    <div class="stats-card__head">
+      <div>
+        <h2>{% blocktrans with name=product m=metric.label grain=f.grain_label|lower %}{{ name }} — {{ m }} par {{ grain }}{% endblocktrans %}</h2>
+        <p class="stats-hint">{% trans "Cliquez sur un point de la courbe pour voir les ventes de la période." %}</p>
+      </div>
+    </div>
+    <div class="chart-box" id="chart-evolution" aria-label="{% trans 'Courbe d’évolution des ventes' %}"></div>
+    {% if chart.partialLast %}<p class="stats-hint stats-note">* {% trans "Période en cours : les ventes ne sont pas encore complètes (point creux)." %}</p>{% endif %}
+    <details class="stats-tableview">
+      <summary>{% trans "Voir les données sous forme de tableau" %}</summary>
+      <div class="stats-table-wrap"><table class="stats-table">
+        <thead><tr><th>{% trans "Période" %}</th><th class="num">{{ metric.short }}</th></tr></thead>
+        <tbody>{% for label, start, value in rows %}
+          <tr><td><a href="?{{ f.params }}&amp;detail={{ start|date:'Y-m-d' }}#detail">{{ label }}</a></td><td class="num">{{ value|stat:f.metric }}</td></tr>
+        {% endfor %}</tbody>
+      </table></div>
+    </details>
+  </section>
+
+  <div class="stats-grid stats-grid--3">
+    <section class="stats-card"><h2>{% trans "Par ville" %}</h2>{% include "admin/produits/sale/_bars.html" with rows=by_city %}</section>
+    <section class="stats-card"><h2>{% trans "Par type de marché" %}</h2>{% include "admin/produits/sale/_bars.html" with rows=by_type %}</section>
+    <section class="stats-card"><h2>{% trans "Par point de vente" %}</h2>{% include "admin/produits/sale/_bars.html" with rows=by_market %}</section>
+  </div>
+
+  {% if not detail %}
+  <section class="stats-card">
+    <h2>{% trans "Dernières ventes de la période" %}</h2>
+    {% include "admin/produits/sale/_sales_table.html" with sales=recent_sales %}
+  </section>
+  {% endif %}
+</div>
+{{ chart|json_script:"stats-data" }}
+{% include "admin/produits/sale/_i18n.html" %}
+<script src="{% static 'js/stats.js' %}"></script>
+{% endblock %}

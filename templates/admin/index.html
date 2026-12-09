@@ -1,0 +1,13 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+{% block content %}
+{% if perms.produits.view_sale %}
+<div class="module" style="margin-bottom:20px">
+  <table style="width:100%"><caption>{% trans "Pilotage" %}</caption>
+    <tr><th scope="row"><a href="{% url 'admin:produits_sale_stats' %}">{% trans "Statistiques des ventes" %}</a></th>
+        <td style="color:var(--body-quiet-color)">{% trans "Évolution des ventes, produits les plus vendus par semaine, mois et année" %}</td></tr>
+  </table>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

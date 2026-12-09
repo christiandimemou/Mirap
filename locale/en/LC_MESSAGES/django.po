@@ -34,6 +34,25 @@ msgstr[1] "%(counter)s results for “%(q)s”"
 msgid "%(n)d fichiers maximum."
 msgstr "%(n)d files maximum."
 
+#: templates/produits/product_detail.html:31
+#, python-format
+msgid "%(n)s autre série de prix figure dans le tableau ci-dessous."
+msgid_plural "%(n)s autres séries de prix figurent dans le tableau ci-dessous."
+msgstr[0] "%(n)s other price series is shown in the table below."
+msgstr[1] "%(n)s other price series are shown in the table below."
+
+#: templates/admin/produits/sale/_detail.html:8
+#, python-format
+msgid "%(n)s vente"
+msgid_plural "%(n)s ventes"
+msgstr[0] "%(n)s sale"
+msgstr[1] "%(n)s sales"
+
+#: templates/admin/produits/sale/stats_product.html:21
+#, python-format
+msgid "%(name)s — %(m)s par %(grain)s"
+msgstr "%(name)s — %(m)s per %(grain)s"
+
 #: partenaires/admin.py:144
 msgid "%d candidature(s) acceptée(s). Ouvrez chaque candidature et cliquez sur « Créer le portrait »."
 msgstr "%d application(s) accepted. Open each application and click “Create the profile”."
@@ -53,6 +72,18 @@ msgstr "%d item(s) rejected."
 #: core/admin_mixins.py:132
 msgid "%d élément(s) soumis à validation."
 msgstr "%d item(s) submitted for approval."
+
+#: core/models.py:253 produits/stats.py:33
+msgid "12 derniers mois"
+msgstr "Last 12 months"
+
+#: produits/stats.py:32
+msgid "3 derniers mois"
+msgstr "Last 3 months"
+
+#: templates/admin/produits/sale/_filters.html:34
+msgid "4 produits au maximum. Sans choix : les 4 plus vendus."
+msgstr "4 products maximum. If none is chosen: the 4 best sellers."
 
 #: partenaires/models.py:98
 msgid "accepte d'apparaître dans l'annuaire"
@@ -78,7 +109,7 @@ msgstr "Accepted"
 msgid "accord de publication"
 msgstr "publication consent"
 
-#: templates/core/legal.html:10 templates/core/sitemap.html:8 templates/partials/header.html:41
+#: templates/admin/produits/sale/stats.html:6 templates/admin/produits/sale/stats_product.html:6 templates/core/legal.html:10
 msgid "Accueil"
 msgstr "Home"
 
@@ -90,7 +121,7 @@ msgstr "Acknowledgement of receipt — MIRAP partnership application"
 msgid "Accusé de réception — MIRAP"
 msgstr "Acknowledgement of receipt — MIRAP"
 
-#: produits/models.py:41
+#: produits/models.py:47
 msgid "actif"
 msgstr "active"
 
@@ -166,6 +197,10 @@ msgstr "address"
 msgid "adresse du siège"
 msgstr "head office address"
 
+#: core/admin.py:86
+msgid "Affiché sur le site"
+msgstr "Shown on the website"
+
 #: core/admin.py:48
 msgid "Affichée"
 msgstr "Displayed"
@@ -206,13 +241,21 @@ msgstr "Skip to content"
 msgid "annuaire/"
 msgstr "directory/"
 
-#: templates/actualites/documents.html:12
+#: templates/actualites/documents.html:12 produits/stats.py:24
 msgid "Année"
 msgstr "Year"
 
 #: actualites/models.py:76
 msgid "année"
 msgstr "year"
+
+#: core/models.py:254 produits/stats.py:35
+msgid "Année dernière"
+msgstr "Last year"
+
+#: core/models.py:252
+msgid "Année en cours"
+msgstr "Current year"
 
 #: partenaires/models.py:163
 msgid "appel d'offres / avis"
@@ -233,6 +276,10 @@ msgstr "tenders/"
 #: partenaires/urls.py:16
 msgid "appels-d-offres/<slug:slug>/"
 msgstr "tenders/<slug:slug>/"
+
+#: templates/admin/produits/sale/_filters.html:43
+msgid "Appliquer"
+msgstr "Apply"
 
 #: actualites/models.py:23
 msgid "Approvisionnement"
@@ -258,6 +305,10 @@ msgstr "Awarded"
 #: partenaires/models.py:159
 msgid "attribué"
 msgstr "awarded"
+
+#: templates/admin/produits/sale/_filters.html:12
+msgid "Au"
+msgstr "To"
 
 #: templates/core/home.html:60
 msgid "Au meilleur prix"
@@ -291,7 +342,7 @@ msgstr "No document."
 msgid "Aucun marché annoncé ce mois-ci pour le moment."
 msgstr "No market announced this month yet."
 
-#: templates/marches/index.html:20 templates/produits/product_detail.html:32
+#: templates/marches/index.html:20 templates/produits/product_detail.html:45
 msgid "Aucun marché annoncé."
 msgstr "No market announced."
 
@@ -339,9 +390,21 @@ msgstr "No archived alert."
 msgid "Aucune question publiée pour le moment."
 msgstr "No question published yet."
 
+#: templates/admin/produits/sale/stats.html:59
+msgid "Aucune vente enregistrée."
+msgstr "No sales recorded."
+
+#: templates/admin/produits/sale/_sales_table.html:17
+msgid "Aucune vente sur cette période."
+msgstr "No sales in this period."
+
 #: templates/actualites/factchecks.html:10
 msgid "Aucune vérification publiée."
 msgstr "No fact-check published."
+
+#: templates/produits/product_detail.html:40
+msgid "aujourd’hui"
+msgstr "today"
 
 #: core/models.py:63
 msgid "auteur"
@@ -351,7 +414,7 @@ msgstr "author"
 msgid "Autour de moi"
 msgstr "Near me"
 
-#: core/models.py:357 actualites/models.py:72
+#: core/models.py:421 actualites/models.py:72
 msgid "Autre"
 msgstr "Other"
 
@@ -375,7 +438,7 @@ msgstr "Benefits, commitments, requirements and online application"
 msgid "Avis aux fournisseurs et prestataires"
 msgstr "Notices for suppliers and service providers"
 
-#: marches/admin.py:24
+#: marches/admin.py:25
 msgid "Badge"
 msgstr "Badge"
 
@@ -383,7 +446,7 @@ msgstr "Badge"
 msgid "Bas de page"
 msgstr "Bottom of page"
 
-#: core/models.py:312
+#: core/models.py:376
 msgid "biographie"
 msgstr "biography"
 
@@ -395,6 +458,10 @@ msgstr "Dear %(name)s,"
 #: core/models.py:53
 msgid "Brouillon"
 msgstr "Draft"
+
+#: core/admin.py:91
+msgid "calculé"
+msgstr "calculated"
 
 #: templates/core/sitemap.html:18 templates/partials/header.html:66
 msgid "Calendrier"
@@ -454,19 +521,19 @@ msgstr "Interactive map"
 msgid "carte/"
 msgstr "map/"
 
-#: templates/actualites/documents.html:10 templates/actualites/list.html:9 templates/partenaires/directory.html:9
+#: templates/actualites/documents.html:10 templates/actualites/list.html:9 templates/admin/produits/sale/_filters.html:28
 msgid "Catégorie"
 msgstr "Category"
 
-#: produits/models.py:36 partenaires/models.py:29 actualites/models.py:32
+#: produits/models.py:42 partenaires/models.py:29 actualites/models.py:32
 msgid "catégorie"
 msgstr "category"
 
-#: produits/models.py:20
+#: produits/models.py:26
 msgid "catégorie de produits"
 msgstr "product category"
 
-#: produits/models.py:21
+#: produits/models.py:27
 msgid "catégories de produits"
 msgstr "product categories"
 
@@ -478,7 +545,11 @@ msgstr "This field is required for a report."
 msgid "Ce mois-ci"
 msgstr "This month"
 
-#: core/models.py:274
+#: produits/stats.py:34
+msgid "Cette année"
+msgstr "This year"
+
+#: core/models.py:338
 msgid "chapeau"
 msgstr "lead paragraph"
 
@@ -490,13 +561,41 @@ msgstr "WhatsApp channel"
 msgid "chaîne WhatsApp"
 msgstr "WhatsApp channel"
 
-#: core/models.py:246
+#: core/models.py:277
 msgid "chiffre clé"
 msgstr "key figure"
 
-#: core/models.py:247
+#: produits/stats.py:28 produits/stats.py:28
+msgid "Chiffre d'affaires"
+msgstr "Revenue"
+
+#: core/models.py:278
 msgid "chiffres clés"
 msgstr "key figures"
+
+#: core/admin.py:80
+msgid "Choisissez « Saisie manuelle » et indiquez la valeur, ou une source automatique : le chiffre se met alors à jour seul (toutes les 10 minutes). Une valeur saisie remplace toujours le calcul."
+msgstr "Choose “Manual entry” and enter the value, or an automatic source: the figure then updates itself (every 10 minutes). An entered value always overrides the calculation."
+
+#: templates/admin/produits/sale/_i18n.html:2
+msgid "Cliquer pour le détail"
+msgstr "Click for details"
+
+#: templates/admin/produits/sale/stats.html:21
+msgid "Cliquez sur un point de la courbe pour voir le détail de la période."
+msgstr "Click a point on the curve to see the details of that period."
+
+#: templates/admin/produits/sale/stats_product.html:22
+msgid "Cliquez sur un point de la courbe pour voir les ventes de la période."
+msgstr "Click a point on the curve to see the sales for that period."
+
+#: templates/admin/produits/sale/stats.html:67
+msgid "Cliquez sur un produit pour voir son détail."
+msgstr "Click a product to see its details."
+
+#: templates/admin/produits/sale/stats.html:43
+msgid "Cliquez sur une courbe pour ouvrir les statistiques du produit."
+msgstr "Click a curve to open the product's statistics."
 
 #: partenaires/models.py:150
 msgid "Clos"
@@ -554,7 +653,7 @@ msgstr "Official press releases and past alerts"
 msgid "Conditionnement"
 msgstr "Packaging"
 
-#: produits/models.py:39
+#: produits/models.py:45
 msgid "conditionnement"
 msgstr "packaging"
 
@@ -574,7 +673,7 @@ msgstr "Privacy and cookies"
 msgid "Consentement"
 msgstr "Consent"
 
-#: core/models.py:375
+#: core/models.py:439
 msgid "consentement au traitement des données"
 msgstr "consent to data processing"
 
@@ -610,11 +709,11 @@ msgstr "contact/thank-you/"
 msgid "Contactez-nous"
 msgstr "Contact us"
 
-#: core/models.py:275
+#: core/models.py:339
 msgid "contenu"
 msgstr "content"
 
-#: marches/admin.py:67
+#: marches/admin.py:81
 msgid "Contenu"
 msgstr "Content"
 
@@ -654,9 +753,17 @@ msgstr "Kind regards,"
 msgid "couleur du badge"
 msgstr "badge colour"
 
-#: templates/produits/product_detail.html:26
+#: templates/produits/product_detail.html:30
 msgid "Courbe d’évolution des prix"
 msgstr "Price trend chart"
+
+#: templates/admin/produits/sale/stats.html:24 templates/admin/produits/sale/stats_product.html:25
+msgid "Courbe d’évolution des ventes"
+msgstr "Sales trend chart"
+
+#: templates/admin/produits/sale/stats.html:48
+msgid "Courbes d’évolution par produit"
+msgstr "Sales trend by product"
 
 #: actualites/models.py:107
 msgid "couverture"
@@ -679,11 +786,15 @@ msgctxt "dimanche"
 msgid "D"
 msgstr "S"
 
+#: templates/admin/produits/sale/_sales_table.html:4 templates/produits/product_detail.html:35
+msgid "Date"
+msgstr "Date"
+
 #: actualites/models.py:35 actualites/models.py:105 actualites/models.py:149
 msgid "date"
 msgstr "date"
 
-#: core/models.py:373
+#: core/models.py:437
 msgid "date constatée"
 msgstr "date observed"
 
@@ -699,13 +810,17 @@ msgstr "start date"
 msgid "date de fin"
 msgstr "end date"
 
-#: produits/models.py:92
+#: produits/models.py:102
 msgid "date de mise à jour"
 msgstr "update date"
 
 #: partenaires/models.py:156
 msgid "date de publication"
 msgstr "publication date"
+
+#: produits/models.py:188
+msgid "date de vente"
+msgstr "sale date"
 
 #: templates/partials/market_filters.html:27
 msgid "Date décroissante"
@@ -723,17 +838,21 @@ msgstr "deadline"
 msgid "Dates"
 msgstr "Dates"
 
-#: marches/admin.py:66
+#: marches/admin.py:80
 msgid "Dates et horaires"
 msgstr "Dates and opening hours"
 
-#: core/models.py:353
+#: core/models.py:417
 msgid "Demande d'information"
 msgstr "Information request"
 
-#: templates/core/institution/governance.html:14 core/models.py:310
+#: templates/core/institution/governance.html:14 core/models.py:374
 msgid "depuis"
 msgstr "since"
+
+#: core/models.py:255
+msgid "Depuis le début"
+msgstr "Since the beginning"
 
 #: templates/partenaires/index.html:29
 msgid "Derniers avis"
@@ -747,15 +866,19 @@ msgstr "Last updated:"
 msgid "Dernières actualités"
 msgstr "Latest news"
 
+#: templates/admin/produits/sale/stats_product.html:46
+msgid "Dernières ventes de la période"
+msgstr "Latest sales in the period"
+
 #: templates/partials/scroll_buttons.html:7
 msgid "Descendre en bas de la page"
 msgstr "Scroll to the bottom of the page"
 
-#: core/models.py:292 marches/models.py:57 marches/models.py:143
+#: core/models.py:356 marches/models.py:57 marches/models.py:143
 msgid "description"
 msgstr "description"
 
-#: core/models.py:277
+#: core/models.py:341
 msgid "description SEO"
 msgstr "SEO description"
 
@@ -839,10 +962,19 @@ msgstr "documents/<int:pk>/download/"
 msgid "Dossier"
 msgstr "Tender file"
 
+#: templates/admin/produits/sale/_filters.html:9
+msgid "Du"
+msgstr "From"
+
 #: templates/core/home.html:16 templates/partials/market_card.html:17 templates/partials/market_card.html:18
 #, python-format
 msgid "Du %(start)s au %(end)s"
 msgstr "From %(start)s to %(end)s"
+
+#: templates/admin/produits/sale/_filters.html:47
+#, python-format
+msgid "Du %(start)s au %(end)s · regroupé par %(grain)s"
+msgstr "From %(start)s to %(end)s · grouped by %(grain)s"
 
 #: core/models.py:206
 msgid "début d'affichage"
@@ -864,11 +996,16 @@ msgstr "division"
 msgid "Désactiver les alertes sélectionnées"
 msgstr "Deactivate selected alerts"
 
+#: templates/admin/produits/sale/_detail.html:7
+#, python-format
+msgid "Détail : %(label)s"
+msgstr "Details: %(label)s"
+
 #: templates/core/contact.html:19
 msgid "Détails du signalement"
 msgstr "Report details"
 
-#: core/models.py:159 core/models.py:366 partenaires/models.py:40
+#: core/models.py:159 core/models.py:430 partenaires/models.py:40
 msgid "e-mail"
 msgstr "email"
 
@@ -880,7 +1017,7 @@ msgstr "contact email"
 msgid "En cours"
 msgstr "Ongoing"
 
-#: core/models.py:361
+#: core/models.py:425
 msgid "En cours de traitement"
 msgstr "In progress"
 
@@ -924,9 +1061,9 @@ msgstr "Submit my application"
 msgid "Espace partenaires"
 msgstr "Partners area"
 
-#: core/models.py:239
-msgid "Ex. : 120, 15 000, 8+"
-msgstr "E.g.: 120, 15,000, 8+"
+#: produits/models.py:51
+msgid "Ex. : 25 pour un sac de 25 kg. Sert au calcul des tonnes vendues dans les statistiques."
+msgstr "E.g.: 25 for a 25 kg bag. Used to calculate tonnes sold in the statistics."
 
 #: marches/models.py:138
 msgid "Ex. : Chaque samedi. Remplace l'affichage des dates sur les cartes."
@@ -948,11 +1085,11 @@ msgstr "E.g.: Sugar shortage in Douala this week"
 msgid "Ex. : riz"
 msgstr "E.g.: rice"
 
-#: produits/models.py:39
+#: produits/models.py:45
 msgid "Ex. : sac de 25 kg, bidon de 5 L"
 msgstr "E.g.: 25 kg bag, 5 L can"
 
-#: core/models.py:240
+#: core/models.py:270
 msgid "Ex. : tonnes"
 msgstr "E.g.: tonnes"
 
@@ -968,6 +1105,10 @@ msgstr "False"
 msgid "Fermer"
 msgstr "Close"
 
+#: templates/admin/produits/sale/_detail.html:10
+msgid "Fermer le détail"
+msgstr "Close details"
+
 #: partenaires/models.py:108
 msgid "fiche annuaire"
 msgstr "directory entry"
@@ -975,6 +1116,10 @@ msgstr "directory entry"
 #: templates/partenaires/apply.html:3 templates/partenaires/apply.html:5
 msgid "Fiche d'inscription partenaire"
 msgstr "Partner application form"
+
+#: templates/admin/produits/sale/stats_product.html:13
+msgid "Fiche produit"
+msgstr "Product record"
 
 #: partenaires/models.py:133
 msgid "fichier"
@@ -1008,7 +1153,7 @@ msgstr "End of month"
 msgid "Fin du mois"
 msgstr "End of the month"
 
-#: core/models.py:309
+#: core/models.py:373
 msgid "fonction"
 msgstr "position"
 
@@ -1032,13 +1177,21 @@ msgstr "Institutional website management"
 msgid "Gouvernance"
 msgstr "Governance"
 
-#: core/models.py:318
+#: core/models.py:382
 msgid "gouvernance"
 msgstr "governance"
 
 #: templates/core/institution/governance.html:3 templates/core/institution/governance.html:5 templates/core/institution/index.html:13
 msgid "Gouvernance et organisation"
 msgstr "Governance and organisation"
+
+#: templates/admin/produits/sale/_i18n.html:2
+msgid "Graphique : flèches gauche et droite pour les périodes, haut et bas pour les produits, Entrée pour ouvrir le détail"
+msgstr "Chart: left and right arrows for periods, up and down for products, Enter to open details"
+
+#: templates/admin/produits/sale/_i18n.html:2
+msgid "Graphique : flèches gauche et droite pour parcourir les périodes, Entrée pour ouvrir le détail"
+msgstr "Chart: left and right arrows to move between periods, Enter to open details"
 
 #: templates/core/legal.html:36
 msgid "Gérer mes préférences"
@@ -1076,19 +1229,19 @@ msgstr "opening hours"
 msgid "horaires d'ouverture"
 msgstr "opening hours"
 
-#: core/models.py:275 actualites/models.py:39
+#: core/models.py:339 actualites/models.py:39
 msgid "HTML simple autorisé."
 msgstr "Simple HTML allowed."
 
-#: core/models.py:293
+#: core/models.py:357
 msgid "icône"
 msgstr "icon"
 
-#: core/models.py:267
+#: core/models.py:331
 msgid "identifiant d'URL"
 msgstr "URL identifier"
 
-#: core/models.py:268
+#: core/models.py:332
 msgid "Identifiants réservés : presentation, gouvernance, mot-administrateur, mentions-legales, confidentialite, conditions-partenariat."
 msgstr "Reserved identifiers: presentation, gouvernance, mot-administrateur, mentions-legales, confidentialite, conditions-partenariat."
 
@@ -1104,7 +1257,7 @@ msgstr "Identity"
 msgid "Idées de recettes"
 msgstr "Recipe ideas"
 
-#: core/models.py:294 marches/models.py:60
+#: core/models.py:358 marches/models.py:60
 msgid "illustration"
 msgstr "illustration"
 
@@ -1116,7 +1269,7 @@ msgstr "They bring our markets to life"
 msgid "Ils travaillent avec la MIRAP"
 msgstr "They work with MIRAP"
 
-#: core/models.py:276 produits/models.py:38 produits/models.py:148
+#: core/models.py:340 produits/models.py:44 produits/models.py:158
 msgid "image"
 msgstr "image"
 
@@ -1140,6 +1293,14 @@ msgstr "Importer"
 msgid "Impossible de vous localiser."
 msgstr "Unable to locate you."
 
+#: templates/admin/produits/sale/_filters.html:18
+msgid "Indicateur"
+msgstr "Measure"
+
+#: core/models.py:285
+msgid "Indiquez la valeur, ou choisissez une source automatique."
+msgstr "Enter the value, or choose an automatic source."
+
 #: core/models.py:192
 msgid "Information"
 msgstr "Information"
@@ -1152,7 +1313,7 @@ msgstr "Legal information"
 msgid "Ingrédients"
 msgstr "Ingredients"
 
-#: produits/models.py:149
+#: produits/models.py:159
 msgid "ingrédients"
 msgstr "ingredients"
 
@@ -1286,11 +1447,15 @@ msgstr "about/administrator-message/"
 msgid "la-mirap/presentation/"
 msgstr "about/overview/"
 
+#: produits/models.py:208
+msgid "Laisser vide pour reprendre le dernier prix MIRAP publié pour ce produit."
+msgstr "Leave empty to use the latest published MIRAP price for this product."
+
 #: marches/models.py:131
 msgid "Laisser vide pour un point de vente permanent (magasin-témoin)."
 msgstr "Leave empty for a permanent sales point (reference store)."
 
-#: produits/models.py:90
+#: produits/models.py:100
 msgid "Laisser vide si le prix s'applique à toutes les villes."
 msgstr "Leave empty if the price applies to all cities."
 
@@ -1344,7 +1509,7 @@ msgstr "The prices shown are those charged at MIRAP sites. MIRAP does not set ma
 msgid "Les produits essentiels au juste prix"
 msgstr "Essential goods at fair prices"
 
-#: core/models.py:238
+#: core/models.py:258
 msgid "libellé"
 msgstr "label"
 
@@ -1352,7 +1517,7 @@ msgstr "label"
 msgid "lien"
 msgstr "link"
 
-#: core/models.py:295
+#: core/models.py:359
 msgid "lien vers la page correspondante"
 msgstr "link to the related page"
 
@@ -1364,11 +1529,11 @@ msgstr "Link to the press release (full URL or path, e.g. /en/news/…)."
 msgid "lien YouTube"
 msgstr "YouTube link"
 
-#: templates/marches/calendar.html:63 marches/admin.py:65
+#: templates/marches/calendar.html:63 marches/admin.py:79
 msgid "Lieu"
 msgstr "Location"
 
-#: core/models.py:372
+#: core/models.py:436
 msgid "lieu"
 msgstr "location"
 
@@ -1424,6 +1589,10 @@ msgstr "Monday"
 msgid "légende"
 msgstr "caption"
 
+#: core/key_figures.py:74
+msgid "M"
+msgstr "M"
+
 #: templates/partials/mini_calendar.html:10
 msgctxt "mardi"
 msgid "M"
@@ -1445,6 +1614,14 @@ msgstr "markets/"
 #: marches/models.py:154
 msgid "marché / activité"
 msgstr "market / activity"
+
+#: templates/admin/produits/sale/_sales_table.html:4
+msgid "Marché / point de vente"
+msgstr "Market / sales point"
+
+#: produits/models.py:191
+msgid "marché / point de vente"
+msgstr "market / sales point"
 
 #: marches/models.py:52
 msgid "Marché forain"
@@ -1482,7 +1659,7 @@ msgstr "This month's markets"
 msgid "Marchés en cours ou à venir et magasins-témoins."
 msgstr "Current or upcoming markets and reference stores."
 
-#: core/models.py:329
+#: core/models.py:393
 msgid "Marchés et horaires"
 msgstr "Markets and opening hours"
 
@@ -1498,6 +1675,10 @@ msgstr "MIRAP markets in Yaoundé, Douala and across Cameroon: periodic markets,
 msgid "Marchés MIRAP, produits et prix"
 msgstr "MIRAP markets, products and prices"
 
+#: core/models.py:247
+msgid "Marchés organisés (publiés)"
+msgstr "Markets held (published)"
+
 #: templates/marches/calendar.html:5
 msgid "Marchés, ouvertures de magasins-témoins et événements de la MIRAP."
 msgstr "MIRAP markets, reference store openings and events."
@@ -1505,6 +1686,10 @@ msgstr "MIRAP markets, reference store openings and events."
 #: templates/partials/mini_calendar.html:10
 msgid "Mardi"
 msgstr "Tuesday"
+
+#: core/key_figures.py:74
+msgid "Md"
+msgstr "bn"
 
 #: actualites/urls.py:14
 msgid "mediatheque/"
@@ -1514,7 +1699,7 @@ msgstr "media-library/"
 msgid "mediatheque/<slug:slug>/"
 msgstr "media-library/<slug:slug>/"
 
-#: core/models.py:317
+#: core/models.py:381
 msgid "membre de la gouvernance"
 msgstr "governance member"
 
@@ -1542,11 +1727,11 @@ msgstr "Thank you, your message has been sent."
 msgid "Mercredi"
 msgstr "Wednesday"
 
-#: core/models.py:196 core/models.py:368
+#: core/models.py:196 core/models.py:432
 msgid "message"
 msgstr "message"
 
-#: core/models.py:381
+#: core/models.py:445
 msgid "message de contact"
 msgstr "contact message"
 
@@ -1554,7 +1739,7 @@ msgstr "contact message"
 msgid "Message envoyé"
 msgstr "Message sent"
 
-#: core/models.py:382
+#: core/models.py:446
 msgid "messages de contact"
 msgstr "contact messages"
 
@@ -1578,7 +1763,7 @@ msgstr "Updated on"
 msgid "Mise à jour"
 msgstr "Updated"
 
-#: core/models.py:300
+#: core/models.py:364
 msgid "mission"
 msgstr "mission"
 
@@ -1590,7 +1775,7 @@ msgstr "Mission for the Regulation of Supplies of Essential Consumer Goods"
 msgid "Missions"
 msgstr "Missions"
 
-#: core/models.py:301
+#: core/models.py:365
 msgid "missions"
 msgstr "missions"
 
@@ -1598,9 +1783,13 @@ msgstr "missions"
 msgid "Modifier le portrait"
 msgstr "Edit the profile"
 
-#: core/models.py:34
+#: core/models.py:34 core/models.py:273
 msgid "modifié le"
 msgstr "modified on"
+
+#: produits/stats.py:23
+msgid "Mois"
+msgstr "Month"
 
 #: marches/utils.py:105
 msgid "Mois prochain"
@@ -1613,6 +1802,14 @@ msgstr "Previous month"
 #: templates/marches/calendar.html:13
 msgid "Mois suivant"
 msgstr "Next month"
+
+#: templates/admin/produits/sale/_sales_table.html:4
+msgid "Montant"
+msgstr "Amount"
+
+#: produits/models.py:210
+msgid "montant (FCFA)"
+msgstr "amount (FCFA)"
 
 #: templates/core/institution/director_word.html:3 templates/core/institution/director_word.html:5 templates/core/institution/index.html:14
 msgid "Mot de l'Administrateur"
@@ -1634,11 +1831,11 @@ msgstr "type"
 msgid "niveau"
 msgstr "level"
 
-#: core/models.py:155 core/models.py:308 core/models.py:365
+#: core/models.py:155 core/models.py:372 core/models.py:429
 msgid "nom"
 msgstr "name"
 
-#: core/models.py:293
+#: core/models.py:357
 msgid "Nom d'icône (optionnel)."
 msgstr "Icon name (optional)."
 
@@ -1653,6 +1850,10 @@ msgstr "site name"
 #: partenaires/models.py:27 partenaires/models.py:83
 msgid "nom ou raison sociale"
 msgstr "name or company name"
+
+#: produits/models.py:204
+msgid "Nombre d'unités vendues (sacs, bidons, cartons…) selon le conditionnement du produit."
+msgstr "Number of units sold (bags, cans, cartons…) according to the product's packaging."
 
 #: templates/core/contact.html:36
 msgid "Nos coordonnées"
@@ -1674,7 +1875,7 @@ msgstr "Our partner producers and operators"
 msgid "Nos services vous répondront dans les meilleurs délais."
 msgstr "Our team will reply as soon as possible."
 
-#: core/models.py:377
+#: core/models.py:441
 msgid "notes internes"
 msgstr "internal notes"
 
@@ -1696,7 +1897,7 @@ msgstr "We are pleased to inform you that your partnership application (%(ref)s)
 msgid "Nous contacter"
 msgstr "Contact us"
 
-#: core/models.py:360
+#: core/models.py:424
 msgid "Nouveau"
 msgstr "New"
 
@@ -1708,7 +1909,7 @@ msgstr "New partnership application: %s"
 msgid "Objet"
 msgstr "Subject"
 
-#: core/models.py:364 partenaires/models.py:153
+#: core/models.py:428 partenaires/models.py:153
 msgid "objet"
 msgstr "subject"
 
@@ -1716,11 +1917,11 @@ msgstr "subject"
 msgid "Offre"
 msgstr "Offer"
 
-#: core/models.py:164 core/models.py:241 core/models.py:296
+#: core/models.py:164 core/models.py:271 core/models.py:360
 msgid "ordre"
 msgstr "order"
 
-#: produits/models.py:42
+#: produits/models.py:48
 msgid "ordre d'affichage"
 msgstr "display order"
 
@@ -1748,11 +1949,11 @@ msgstr "opening"
 msgid "Ouvrir le PDF"
 msgstr "Open the PDF"
 
-#: templates/produits/product_detail.html:31
+#: templates/produits/product_detail.html:44
 msgid "Où l'acheter ?"
 msgstr "Where to buy it?"
 
-#: core/models.py:281
+#: core/models.py:345
 msgid "page"
 msgstr "page"
 
@@ -1765,17 +1966,33 @@ msgstr "Page %(n)s of %(total)s"
 msgid "Page introuvable"
 msgstr "Page not found"
 
-#: core/models.py:262
+#: core/models.py:326
 msgid "Page réglementaire"
 msgstr "Legal page"
 
-#: core/models.py:282
+#: core/models.py:346
 msgid "pages"
 msgstr "pages"
 
 #: templates/partials/pagination.html:3
 msgid "Pagination"
 msgstr "Pagination"
+
+#: templates/admin/produits/sale/stats_product.html:41
+msgid "Par point de vente"
+msgstr "By sales point"
+
+#: templates/admin/produits/sale/_kpi.html:9
+msgid "par rapport à la période précédente"
+msgstr "compared with the previous period"
+
+#: templates/admin/produits/sale/stats_product.html:40
+msgid "Par type de marché"
+msgstr "By market type"
+
+#: templates/admin/produits/sale/stats_product.html:39
+msgid "Par ville"
+msgstr "By city"
 
 #: core/models.py:124 core/models.py:125
 msgid "paramètres du site"
@@ -1801,7 +2018,7 @@ msgstr "partner"
 msgid "Partenaire institutionnel"
 msgstr "Institutional partner"
 
-#: produits/models.py:122
+#: produits/models.py:132
 msgid "partenaire lié"
 msgstr "related partner"
 
@@ -1813,17 +2030,25 @@ msgstr "Partners"
 msgid "partenaires"
 msgstr "partners"
 
+#: core/models.py:249
+msgid "Partenaires publiés dans l'annuaire"
+msgstr "Partners published in the directory"
+
 #: mirap/urls.py:23
 msgid "partenaires/"
 msgstr "partners/"
 
-#: core/models.py:331 core/models.py:354
+#: core/models.py:395 core/models.py:418
 msgid "Partenariat"
 msgstr "Partnership"
 
 #: actualites/models.py:24
 msgid "Partenariats"
 msgstr "Partnerships"
+
+#: templates/admin/produits/sale/_kpi.html:11
+msgid "Pas de données sur la période précédente"
+msgstr "No data for the previous period"
 
 #: partenaires/admin.py:131
 msgid "Passer « En étude »"
@@ -1833,7 +2058,7 @@ msgstr "Mark as “Under review”"
 msgid "Photo"
 msgstr "Photo"
 
-#: core/models.py:374 marches/models.py:240 marches/models.py:246
+#: core/models.py:438 marches/models.py:240 marches/models.py:246
 msgid "photo"
 msgstr "photo"
 
@@ -1841,11 +2066,11 @@ msgstr "photo"
 msgid "Photo de l'actualité"
 msgstr "News photo"
 
-#: produits/models.py:118
+#: produits/models.py:128
 msgid "Photo du producteur, de la coopérative ou de l'activité (format paysage conseillé)."
 msgstr "Photo of the producer, cooperative or activity (landscape format recommended)."
 
-#: core/models.py:311
+#: core/models.py:375
 msgid "photo officielle"
 msgstr "official photo"
 
@@ -1864,6 +2089,10 @@ msgstr "Photos"
 #: marches/models.py:247 actualites/models.py:140
 msgid "photos"
 msgstr "photos"
+
+#: templates/admin/index.html:6
+msgid "Pilotage"
+msgstr "Management"
 
 #: partenaires/forms.py:31
 msgid "Pièce d'identité ou statut de la coopérative / GIC ; RCCM et NIU pour les entreprises. PDF ou image, 5 Mo maximum par fichier."
@@ -1897,19 +2126,27 @@ msgstr "sitemap/"
 msgid "Plaquette de présentation"
 msgstr "Presentation brochure"
 
+#: produits/models.py:50
+msgid "poids d'une unité (kg)"
+msgstr "unit weight (kg)"
+
 #: templates/produits/terroir.html:17
 msgid "Points de vente"
 msgstr "Sales points"
 
-#: produits/models.py:47
+#: produits/models.py:57
 msgid "points de vente"
 msgstr "sales points"
+
+#: templates/admin/produits/sale/_kpi.html:18
+msgid "Points de vente concernés"
+msgstr "Sales points involved"
 
 #: produits/admin.py:63
 msgid "Portrait"
 msgstr "Profile"
 
-#: produits/models.py:119
+#: produits/models.py:129
 msgid "portrait"
 msgstr "profile"
 
@@ -1917,7 +2154,7 @@ msgstr "profile"
 msgid "Portrait de partenaire"
 msgstr "Partner profile"
 
-#: produits/models.py:128
+#: produits/models.py:138
 msgid "portrait de producteur"
 msgstr "producer profile"
 
@@ -1937,7 +2174,7 @@ msgstr "Our partners' profiles"
 msgid "Portraits de producteurs"
 msgstr "Producer profiles"
 
-#: produits/models.py:129
+#: produits/models.py:139
 msgid "portraits de producteurs"
 msgstr "producer profiles"
 
@@ -1945,11 +2182,15 @@ msgstr "producer profiles"
 msgid "portraits/<slug:slug>/"
 msgstr "profiles/<slug:slug>/"
 
+#: core/models.py:268
+msgid "Pour la saisie manuelle. Ex. : 120, 15 000, 8+. Si renseignée, elle remplace aussi un chiffre calculé."
+msgstr "For manual entry. E.g.: 120, 15,000, 8+. If filled in, it also overrides a calculated figure."
+
 #: core/urls.py:25
 msgid "preferences-cookies/"
 msgstr "cookie-preferences/"
 
-#: core/models.py:355
+#: core/models.py:419
 msgid "Presse"
 msgstr "Press"
 
@@ -1961,7 +2202,7 @@ msgstr "Takes priority in the “Next MIRAP market” block."
 msgid "Prix"
 msgstr "Prices"
 
-#: produits/models.py:97 produits/models.py:98
+#: produits/models.py:107 produits/models.py:108
 msgid "prix"
 msgstr "price"
 
@@ -1982,7 +2223,7 @@ msgstr "Today's prices"
 msgid "Prix du marché"
 msgstr "Market price"
 
-#: produits/models.py:82
+#: produits/models.py:92
 msgid "prix du marché (FCFA)"
 msgstr "market price (FCFA)"
 
@@ -1994,7 +2235,7 @@ msgstr "Prices of rice, oil, sugar, flour and essential consumer goods in MIRAP 
 msgid "Prix MIRAP"
 msgstr "MIRAP price"
 
-#: produits/models.py:80
+#: produits/models.py:90
 msgid "prix MIRAP (FCFA)"
 msgstr "MIRAP price (FCFA)"
 
@@ -2008,7 +2249,7 @@ msgstr "MIRAP price of %(name)s and price history."
 msgid "Prix mis à jour le %(d)s à %(h)s par le Service des Marchés"
 msgstr "Prices updated on %(d)s at %(h)s by the Markets Department"
 
-#: produits/models.py:83
+#: produits/models.py:93
 msgid "Prix moyen constaté hors MIRAP, pour afficher l'économie réalisée."
 msgstr "Average price observed outside MIRAP, used to show the savings."
 
@@ -2019,6 +2260,14 @@ msgstr "Prices charged at MIRAP markets and reference stores."
 #: templates/marches/detail.html:48
 msgid "Prix pratiqués sur les sites MIRAP."
 msgstr "Prices charged at MIRAP sites."
+
+#: templates/admin/produits/sale/_sales_table.html:4
+msgid "Prix unitaire"
+msgstr "Unit price"
+
+#: produits/models.py:207
+msgid "prix unitaire (FCFA)"
+msgstr "unit price (FCFA)"
 
 #: mirap/urls.py:22
 msgid "prix/"
@@ -2036,25 +2285,29 @@ msgstr "Producer"
 msgid "Producteurs, coopératives, GIC et opérateurs économiques : travaillons ensemble pour approvisionner les marchés."
 msgstr "Producers, cooperatives, CIGs and businesses: let's work together to supply the markets."
 
-#: templates/marches/detail.html:40 templates/partenaires/directory.html:13 templates/produits/price_list.html:11
+#: templates/admin/produits/sale/_sales_table.html:4 templates/marches/detail.html:40 templates/partenaires/directory.html:13
 msgid "Produit"
 msgstr "Product"
 
-#: produits/models.py:51 produits/models.py:79
+#: produits/models.py:61 produits/models.py:89 produits/models.py:189
 msgid "produit"
 msgstr "product"
 
-#: core/models.py:370
+#: core/models.py:434
 msgid "produit concerné"
 msgstr "product concerned"
 
-#: produits/models.py:44
+#: produits/models.py:54
 msgid "produit du terroir"
 msgstr "local product"
 
 #: produits/admin.py:39
 msgid "Produit du terroir (P07)"
 msgstr "Local product (P07)"
+
+#: templates/admin/produits/sale/_kpi.html:23 templates/admin/produits/sale/stats.html:29
+msgid "Produit le plus vendu"
+msgstr "Best-selling product"
 
 #: templates/core/search.html:10 templates/partials/header.html:102
 msgid "Produit, marché, actualité, document…"
@@ -2064,9 +2317,13 @@ msgstr "Product, market, news, document…"
 msgid "Produits"
 msgstr "Products"
 
-#: produits/models.py:52 produits/models.py:120
+#: produits/models.py:62 produits/models.py:130
 msgid "produits"
 msgstr "products"
+
+#: templates/admin/produits/sale/_filters.html:32
+msgid "Produits comparés"
+msgstr "Compared products"
 
 #: templates/partenaires/conditions.html:12
 msgid "Produits conformes aux normes de qualité et d'hygiène."
@@ -2088,7 +2345,7 @@ msgstr "Available products and prices"
 msgid "Produits du terroir"
 msgstr "Local products"
 
-#: produits/models.py:151
+#: produits/models.py:161
 msgid "produits du terroir"
 msgstr "local products"
 
@@ -2103,6 +2360,14 @@ msgstr "Products and prices"
 #: partenaires/models.py:32
 msgid "produits fournis"
 msgstr "products supplied"
+
+#: templates/admin/produits/sale/stats.html:66
+msgid "Produits les plus vendus"
+msgstr "Best-selling products"
+
+#: templates/admin/produits/sale/_detail.html:13
+msgid "Produits les plus vendus sur cette période"
+msgstr "Best-selling products in this period"
 
 #: templates/partenaires/index.html:10
 msgid "Produits locaux et portraits de producteurs"
@@ -2128,7 +2393,7 @@ msgstr "Previous"
 msgid "Préparation"
 msgstr "Method"
 
-#: produits/models.py:150
+#: produits/models.py:160
 msgid "préparation"
 msgstr "method"
 
@@ -2140,7 +2405,7 @@ msgstr "Overview"
 msgid "présentation"
 msgstr "overview"
 
-#: produits/models.py:119
+#: produits/models.py:129
 msgid "Présentation : activité, histoire, savoir-faire, zone de production…"
 msgstr "Description: activity, history, know-how, production area…"
 
@@ -2164,9 +2429,29 @@ msgstr "Published"
 msgid "publié le"
 msgstr "published on"
 
-#: templates/partials/market_filters.html:19
+#: templates/admin/produits/sale/_filters.html:4 templates/admin/produits/sale/stats.html:29 templates/admin/produits/sale/stats.html:53
 msgid "Période"
 msgstr "Period"
+
+#: core/models.py:263
+msgid "période"
+msgstr "period"
+
+#: templates/admin/produits/sale/stats.html:25 templates/admin/produits/sale/stats.html:49 templates/admin/produits/sale/stats_product.html:26
+msgid "Période en cours : les ventes ne sont pas encore complètes (point creux)."
+msgstr "Current period: sales are not yet complete (hollow point)."
+
+#: templates/admin/produits/sale/_i18n.html:2
+msgid "période en cours, incomplète"
+msgstr "current period, incomplete"
+
+#: produits/stats.py:37
+msgid "Période personnalisée"
+msgstr "Custom period"
+
+#: core/models.py:264
+msgid "Période prise en compte pour un chiffre calculé (sans effet en saisie manuelle)."
+msgstr "Period used for a calculated figure (no effect for manual entry)."
 
 #: templates/partials/market_card.html:9
 msgid "QR code"
@@ -2175,6 +2460,18 @@ msgstr "QR code"
 #: templates/partials/market_card.html:9
 msgid "QR code de la fiche (affiches)"
 msgstr "QR code of this page (for posters)"
+
+#: templates/admin/produits/sale/_sales_table.html:4 produits/stats.py:27
+msgid "Quantité"
+msgstr "Quantity"
+
+#: produits/models.py:203
+msgid "quantité vendue"
+msgstr "quantity sold"
+
+#: produits/stats.py:27
+msgid "Quantité vendue"
+msgstr "Quantity sold"
 
 #: templates/marches/detail.html:26
 msgid "Quartier"
@@ -2188,11 +2485,11 @@ msgstr "neighbourhood"
 msgid "Quatre types de marchés pour acheter les produits de grande consommation au meilleur prix."
 msgstr "Four types of markets to buy essential consumer goods at the best price."
 
-#: core/models.py:335
+#: core/models.py:399
 msgid "question"
 msgstr "question"
 
-#: core/models.py:341
+#: core/models.py:405
 msgid "question fréquente"
 msgstr "frequently asked question"
 
@@ -2200,7 +2497,7 @@ msgstr "frequently asked question"
 msgid "Questions fréquentes"
 msgstr "Frequently asked questions"
 
-#: core/models.py:342
+#: core/models.py:406
 msgid "questions fréquentes"
 msgstr "frequently asked questions"
 
@@ -2212,11 +2509,11 @@ msgstr "faq/"
 msgid "Rapport d'activité"
 msgstr "Activity report"
 
-#: produits/models.py:155
+#: produits/models.py:165
 msgid "recette"
 msgstr "recipe"
 
-#: produits/models.py:156
+#: produits/models.py:166
 msgid "recettes"
 msgstr "recipes"
 
@@ -2256,11 +2553,15 @@ msgstr "Rejected"
 msgid "Refusée"
 msgstr "Rejected"
 
+#: templates/admin/produits/sale/_filters.html:15
+msgid "Regrouper par"
+msgstr "Group by"
+
 #: templates/partenaires/portrait_detail.html:28
 msgid "Rejoignez les partenaires de la MIRAP."
 msgstr "Join MIRAP's partners."
 
-#: produits/models.py:93
+#: produits/models.py:103 produits/models.py:211
 msgid "remarque"
 msgstr "note"
 
@@ -2271,6 +2572,14 @@ msgstr "Scroll back to the top of the page"
 #: templates/partenaires/conditions.html:17
 msgid "Remplir la fiche d'inscription"
 msgstr "Fill in the application form"
+
+#: produits/models.py:200
+msgid "Renseigné automatiquement à partir du marché."
+msgstr "Filled in automatically from the market."
+
+#: produits/models.py:196
+msgid "Renseignée automatiquement à partir du marché."
+msgstr "Filled in automatically from the market."
 
 #: templates/partenaires/conditions.html:14
 msgid "Respect des prix et conditions négociés et du calendrier des marchés."
@@ -2284,6 +2593,10 @@ msgstr "Back to home page"
 msgid "Retour à l'espace partenaires"
 msgstr "Back to the partners area"
 
+#: templates/admin/produits/sale/stats_product.html:13
+msgid "Retour à la vue d’ensemble"
+msgstr "Back to the overview"
+
 #: templates/core/home.html:23
 msgid "Retrouvez les marchés MIRAP, les produits disponibles et les prix pratiqués."
 msgstr "Find MIRAP markets, available products and prices."
@@ -2292,7 +2605,7 @@ msgstr "Find MIRAP markets, available products and prices."
 msgid "Reçue"
 msgstr "Received"
 
-#: core/models.py:265
+#: core/models.py:329
 msgid "rubrique"
 msgstr "section"
 
@@ -2316,7 +2629,7 @@ msgstr "reference"
 msgid "Région"
 msgstr "Region"
 
-#: marches/models.py:26 produits/models.py:116 partenaires/models.py:30
+#: marches/models.py:26 produits/models.py:126 partenaires/models.py:30
 msgid "région"
 msgstr "region"
 
@@ -2324,11 +2637,15 @@ msgstr "region"
 msgid "Région d'origine"
 msgstr "Region of origin"
 
-#: produits/models.py:45
+#: produits/models.py:55
 msgid "région d'origine"
 msgstr "region of origin"
 
-#: core/models.py:336
+#: templates/admin/produits/sale/_filters.html:44
+msgid "Réinitialiser"
+msgstr "Reset"
+
+#: core/models.py:400
 msgid "réponse"
 msgstr "answer"
 
@@ -2344,20 +2661,32 @@ msgstr "Results"
 msgid "résumé"
 msgstr "summary"
 
-#: core/models.py:332
+#: core/models.py:396
 msgid "Rôle de la MIRAP"
 msgstr "MIRAP's role"
+
+#: produits/stats.py:185
+msgid "S"
+msgstr "W"
 
 #: templates/partials/mini_calendar.html:12
 msgctxt "samedi"
 msgid "S"
 msgstr "S"
 
+#: core/admin.py:91
+msgid "saisi"
+msgstr "entered"
+
+#: core/models.py:242
+msgid "Saisie manuelle (champ « valeur »)"
+msgstr "Manual entry (“value” field)"
+
 #: templates/produits/terroir.html:16
 msgid "Saisonnalité"
 msgstr "Seasonality"
 
-#: produits/models.py:46 partenaires/models.py:94
+#: produits/models.py:56 partenaires/models.py:94
 msgid "saisonnalité"
 msgstr "seasonality"
 
@@ -2377,6 +2706,10 @@ msgstr "Scan for today's prices"
 msgid "Script Matomo ou Google Analytics inséré sur toutes les pages."
 msgstr "Matomo or Google Analytics script inserted on every page."
 
+#: produits/stats.py:22 produits/stats.py:185
+msgid "Semaine"
+msgstr "Week"
+
 #: templates/partials/footer.html:20
 msgid "Services"
 msgstr "Services"
@@ -2393,7 +2726,7 @@ msgstr "Only an approver can reject."
 msgid "Seuls les fichiers PDF sont acceptés."
 msgstr "Only PDF files are accepted."
 
-#: core/models.py:356
+#: core/models.py:420
 msgid "Signalement (pénurie, hausse anormale de prix)"
 msgstr "Report (shortage, abnormal price increase)"
 
@@ -2433,9 +2766,26 @@ msgstr "Submit for approval"
 msgid "soumis le"
 msgstr "submitted on"
 
+#: core/models.py:261
+msgid "source"
+msgstr "source"
+
+#: templates/admin/produits/sale/stats.html:7 templates/admin/produits/sale/stats_product.html:8
+msgid "Statistiques"
+msgstr "Statistics"
+
 #: core/admin.py:22
 msgid "Statistiques (F05)"
 msgstr "Analytics (F05)"
+
+#: produits/admin_views.py:150
+#, python-format
+msgid "Statistiques : %(name)s"
+msgstr "Statistics: %(name)s"
+
+#: templates/admin/index.html:7 templates/admin/produits/sale/change_list.html:4 produits/admin_views.py:115
+msgid "Statistiques des ventes"
+msgstr "Sales statistics"
 
 #: templates/core/institution/presentation.html:14 templates/marches/calendar.html:63 templates/marches/detail.html:32
 msgid "Statut"
@@ -2445,7 +2795,7 @@ msgstr "Status"
 msgid "statut"
 msgstr "status"
 
-#: marches/admin.py:37
+#: marches/admin.py:51
 msgid "statut automatique"
 msgstr "automatic status"
 
@@ -2460,6 +2810,10 @@ msgstr "A body for monitoring, purchasing, importing and storing essential consu
 #: templates/partials/pagination.html:6
 msgid "Suivant"
 msgstr "Next"
+
+#: templates/admin/produits/sale/_i18n.html:2
+msgid "t"
+msgstr "t"
 
 #: actualites/admin.py:60
 msgid "Taille"
@@ -2489,15 +2843,27 @@ msgstr "Founding text"
 msgid "Texte de création, plaquette de présentation, communiqués et rapports d'activité de la MIRAP à consulter et télécharger."
 msgstr "MIRAP's founding text, presentation brochure, press releases and activity reports to view and download."
 
-#: core/models.py:334
+#: core/models.py:398
 msgid "thème"
 msgstr "theme"
 
-#: core/models.py:273 core/models.py:291 marches/models.py:118
+#: core/models.py:337 core/models.py:355 marches/models.py:118
 msgid "titre"
 msgstr "title"
 
-#: templates/partenaires/directory.html:13 templates/partenaires/tender_list.html:8 templates/produits/price_list.html:14
+#: produits/stats.py:29
+msgid "Tonnage"
+msgstr "Tonnage"
+
+#: produits/stats.py:29
+msgid "Tonnage vendu"
+msgstr "Tonnage sold"
+
+#: produits/stats.py:29
+msgid "tonnes"
+msgstr "tonnes"
+
+#: templates/admin/produits/sale/_filters.html:25 templates/partenaires/directory.html:13 templates/partenaires/tender_list.html:8
 msgid "Tous"
 msgstr "All"
 
@@ -2517,6 +2883,10 @@ msgstr "All markets"
 msgid "Tous les types"
 msgstr "All types"
 
+#: produits/stats.py:36
+msgid "Toute la période"
+msgstr "All time"
+
 #: templates/actualites/documents.html:10 templates/actualites/documents.html:12 templates/actualites/list.html:9
 msgid "Toutes"
 msgstr "All"
@@ -2533,11 +2903,11 @@ msgstr "All cities"
 msgid "Toutes les vérifications"
 msgstr "All fact-checks"
 
-#: templates/produits/product_detail.html:18
+#: templates/produits/product_detail.html:18 templates/produits/product_detail.html:36
 msgid "Toutes villes"
 msgstr "All cities"
 
-#: core/models.py:376
+#: core/models.py:440
 msgid "traitement"
 msgstr "processing"
 
@@ -2545,7 +2915,7 @@ msgstr "processing"
 msgid "Traitement"
 msgstr "Processing"
 
-#: core/models.py:362
+#: core/models.py:426
 msgid "Traité"
 msgstr "Processed"
 
@@ -2581,11 +2951,11 @@ msgstr "Find the MIRAP market or reference store nearest to you."
 msgid "Type"
 msgstr "Type"
 
-#: templates/core/home.html:64 templates/marches/map.html:13 templates/partials/market_filters.html:5
+#: templates/admin/produits/sale/_filters.html:24 templates/core/home.html:64 templates/marches/map.html:13
 msgid "Type de marché"
 msgstr "Market type"
 
-#: marches/models.py:65 marches/models.py:121 produits/models.py:86
+#: marches/models.py:65 marches/models.py:121 produits/models.py:96
 msgid "type de marché"
 msgstr "market type"
 
@@ -2614,7 +2984,7 @@ msgstr "Download the document (PDF)"
 msgid "Télécharger le document « %(title)s »"
 msgstr "Download the document “%(title)s”"
 
-#: core/models.py:108 core/models.py:158 core/models.py:367
+#: core/models.py:108 core/models.py:158 core/models.py:431
 msgid "téléphone"
 msgstr "phone"
 
@@ -2634,13 +3004,21 @@ msgstr "An acknowledgement has been sent to you by email. Our team will reply as
 msgid "Un accusé de réception vous a été envoyé par e-mail. Vous serez informé(e) de la décision de la MIRAP."
 msgstr "An acknowledgement has been sent to you by email. You will be informed of MIRAP's decision."
 
-#: produits/models.py:149
+#: produits/models.py:159
 msgid "Un ingrédient par ligne."
 msgstr "One ingredient per line."
 
-#: core/models.py:240
+#: templates/produits/product_detail.html:26
+msgid "Un prix reste en vigueur jusqu’à sa mise à jour suivante."
+msgstr "A price remains in force until its next update."
+
+#: core/models.py:270
 msgid "unité"
 msgstr "unit"
+
+#: produits/stats.py:27
+msgid "unités"
+msgstr "units"
 
 #: core/models.py:194
 msgid "Urgent"
@@ -2655,11 +3033,15 @@ msgctxt "vendredi"
 msgid "V"
 msgstr "F"
 
-#: core/models.py:239
+#: core/admin.py:78
+msgid "Valeur"
+msgstr "Value"
+
+#: core/models.py:267
 msgid "valeur"
 msgstr "value"
 
-#: marches/admin.py:68 produits/admin.py:64 actualites/admin.py:48
+#: marches/admin.py:82 produits/admin.py:64 actualites/admin.py:48
 msgid "Validation"
 msgstr "Approval"
 
@@ -2678,6 +3060,46 @@ msgstr "Fri"
 #: templates/partials/mini_calendar.html:12
 msgid "Vendredi"
 msgstr "Friday"
+
+#: marches/admin.py:45 produits/models.py:218
+msgid "vente"
+msgstr "sale"
+
+#: templates/admin/produits/sale/stats.html:7 templates/admin/produits/sale/stats_product.html:7
+msgid "Ventes"
+msgstr "Sales"
+
+#: produits/models.py:219
+msgid "ventes"
+msgstr "sales"
+
+#: core/models.py:245
+msgid "Ventes : chiffre d'affaires (FCFA)"
+msgstr "Sales: revenue (FCFA)"
+
+#: core/models.py:246
+msgid "Ventes : points de vente actifs"
+msgstr "Sales: active sales points"
+
+#: core/models.py:244
+msgid "Ventes : quantité vendue (unités)"
+msgstr "Sales: quantity sold (units)"
+
+#: core/models.py:243
+msgid "Ventes : tonnes vendues"
+msgstr "Sales: tonnes sold"
+
+#: templates/admin/produits/sale/_detail.html:16
+msgid "Ventes de la période"
+msgstr "Sales in the period"
+
+#: templates/admin/produits/sale/_kpi.html:14
+msgid "Ventes enregistrées"
+msgstr "Recorded sales"
+
+#: marches/admin.py:46
+msgid "ventes réalisées sur ce marché"
+msgstr "sales made at this market"
 
 #: actualites/models.py:174
 msgid "verdict"
@@ -2707,11 +3129,11 @@ msgstr "Videos"
 msgid "vidéos"
 msgstr "videos"
 
-#: templates/core/home.html:70 templates/marches/detail.html:25 templates/partials/market_filters.html:12
+#: templates/admin/produits/sale/_filters.html:21 templates/admin/produits/sale/_sales_table.html:4 templates/core/home.html:70
 msgid "Ville"
 msgstr "City"
 
-#: core/models.py:156 core/models.py:371 marches/models.py:24
+#: core/models.py:156 core/models.py:435 marches/models.py:24
 msgid "ville"
 msgstr "city"
 
@@ -2723,7 +3145,11 @@ msgstr "City or neighbourhood"
 msgid "villes"
 msgstr "cities"
 
-#: core/models.py:242
+#: core/models.py:248
+msgid "Villes couvertes par les marchés"
+msgstr "Cities covered by markets"
+
+#: core/models.py:272
 msgid "visible"
 msgstr "visible"
 
@@ -2751,6 +3177,14 @@ msgstr "View the document “%(title)s” (new tab)"
 #: templates/partenaires/directory.html:24
 msgid "Voir le portrait"
 msgstr "View profile"
+
+#: templates/admin/produits/sale/stats.html:27 templates/admin/produits/sale/stats.html:51 templates/admin/produits/sale/stats_product.html:28
+msgid "Voir les données sous forme de tableau"
+msgstr "View the data as a table"
+
+#: templates/produits/product_detail.html:33
+msgid "Voir l’historique sous forme de tableau"
+msgstr "View the history as a table"
 
 #: templates/marches/calendar.html:63 templates/marches/detail.html:61
 msgid "Voir sur la carte"
@@ -2829,6 +3263,10 @@ msgstr "checked on"
 msgid "Vérifié par la MIRAP le %(d)s à %(h)s"
 msgstr "Checked by MIRAP on %(d)s at %(h)s"
 
+#: core/models.py:259
+msgid "« {annee} » est remplacé par l'année concernée. Ex. : marchés organisés en {annee}"
+msgstr "“{annee}” is replaced by the year concerned. E.g.: markets held in {annee}"
+
 #: templates/actualites/detail.html:24
 msgid "À lire aussi"
 msgstr "Read also"
@@ -2845,6 +3283,19 @@ msgstr "Upcoming and ongoing"
 msgid "Établissement public de type particulier, doté de la personnalité juridique et de l'autonomie financière"
 msgstr "Special public body with legal personality and financial autonomy"
 
-#: marches/admin.py:71
+#: marches/admin.py:85
 msgid "État"
 msgstr "State"
+
+#: templates/admin/index.html:8
+msgid "Évolution des ventes, produits les plus vendus par semaine, mois et année"
+msgstr "Sales trends, best-selling products by week, month and year"
+
+#: templates/admin/produits/sale/stats.html:42
+msgid "Évolution par produit"
+msgstr "Trend by product"
+
+#: templates/admin/produits/sale/stats.html:20
+#, python-format
+msgid "Évolution — %(m)s par %(grain)s"
+msgstr "Trend — %(m)s per %(grain)s"

@@ -21,10 +21,23 @@
           {% endfor %}
         </tbody>
       </table>
-      {% if history_series %}
+      {% if history_chart %}
         <h2>{% trans "Historique des prix" %}</h2>
-        <div class="chart-box"><canvas id="price-chart" aria-label="{% trans 'Courbe d’évolution des prix' %}" role="img"></canvas></div>
-        {{ history_series|json_script:"price-history" }}
+        <p class="muted small">{% trans "Un prix reste en vigueur jusqu’à sa mise à jour suivante." %}</p>
+        {% if history_chart.series|length > 1 %}
+          <ul class="viz-legend">{% for s in history_chart.series %}<li><span class="viz-key viz-key--{{ forloop.counter }}" aria-hidden="true"></span>{{ s.name }}</li>{% endfor %}</ul>
+        {% endif %}
+        <div class="viz-chart" id="price-chart" aria-label="{% trans 'Courbe d’évolution des prix' %}"></div>
+        {% if history_hidden %}<p class="muted small">{% blocktrans count n=history_hidden %}{{ n }} autre série de prix figure dans le tableau ci-dessous.{% plural %}{{ n }} autres séries de prix figurent dans le tableau ci-dessous.{% endblocktrans %}</p>{% endif %}
+        <details class="viz-tableview">
+          <summary>{% trans "Voir l’historique sous forme de tableau" %}</summary>
+          <table class="table">
+            <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Type de marché" %}</th><th>{% trans "Ville" %}</th><th>{% trans "Prix MIRAP" %}</th></tr></thead>
+            <tbody>{% for p in history_rows %}<tr><td>{{ p.effective_date|date:"d/m/Y" }}</td><td>{{ p.market_type.name }}</td><td>{{ p.city.name|default:_("Toutes villes") }}</td><td>{{ p.amount|fcfa }}</td></tr>{% endfor %}</tbody>
+          </table>
+        </details>
+        {{ history_chart|json_script:"price-history" }}
+        <script id="price-i18n" type="application/json">{"locale": "{% if LANGUAGE_CODE == 'en' %}en-GB{% else %}fr-FR{% endif %}", "today": "{% trans 'aujourd’hui' %}"}</script>
       {% endif %}
     </div>
     <aside class="detail-aside">
@@ -37,8 +50,5 @@
 </section>
 {% endblock %}
 {% block extra_js %}
-{% if history_series %}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
-<script src="{% static 'js/price-chart.js' %}" defer></script>
-{% endif %}
+{% if history_chart %}<script src="{% static 'js/price-chart.js' %}" defer></script>{% endif %}
 {% endblock %}

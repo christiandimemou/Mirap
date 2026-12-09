@@ -1,0 +1,15 @@
+{% load mirap_tags %}
+{# Barres horizontales classées (une seule couleur) : chaque ligne est un lien vers le détail du produit #}
+<ol class="rank-bars">
+  {% for r in rows %}
+    <li class="rank-bars__row">
+      <a class="rank-bars__name" href="{% if r.url %}{{ r.url }}{% else %}{% url 'admin:produits_sale_stats_product' r.product.pk %}?{{ f.params }}{% if link_detail %}&amp;detail={{ detail.start|date:'Y-m-d' }}#detail{% endif %}{% endif %}">{% if r.product %}{{ r.product }}{% else %}{{ r.label }}{% endif %}</a>
+      <span class="rank-bars__track">
+        <span class="rank-bars__bar" style="width: calc({{ r.pct|default:0|stringformat:'s' }}% * .78)"></span>
+        <span class="rank-bars__value">{{ r.value|stat:f.metric }}</span>
+      </span>
+    </li>
+  {% empty %}
+    <li class="stats-empty">—</li>
+  {% endfor %}
+</ol>

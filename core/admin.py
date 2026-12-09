@@ -67,8 +67,29 @@ class AlertAdmin(TranslationAdmin):
 
 @admin.register(KeyFigure)
 class KeyFigureAdmin(TranslationAdmin):
-    list_display = ("label", "value", "unit", "order", "is_visible")
-    list_editable = ("value", "order", "is_visible")
+    """Chiffres clés : valeur saisie à la main ou calculée à partir des ventes / marchés."""
+
+    list_display = ("label", "source", "period", "value", "shown_value", "order", "is_visible")
+    list_editable = ("order", "is_visible")
+    list_filter = ("source", "is_visible")
+    readonly_fields = ("shown_value",)
+    fieldsets = (
+        (None, {"fields": ("label", "unit", "order", "is_visible")}),
+        (_("Valeur"), {
+            "fields": ("source", "period", "value", "shown_value"),
+            "description": _("Choisissez « Saisie manuelle » et indiquez la valeur, ou une source automatique : "
+                             "le chiffre se met alors à jour seul (toutes les 10 minutes). "
+                             "Une valeur saisie remplace toujours le calcul."),
+        }),
+    )
+
+    @admin.display(description=_("Affiché sur le site"))
+    def shown_value(self, obj):
+        if not obj.pk:
+            return "—"
+        suffix = f" {obj.unit}" if obj.unit else ""
+        origin = _("calculé") if obj.is_automatic else _("saisi")
+        return f"{obj.display_value}{suffix} ({origin})"
 
 
 @admin.register(Page)

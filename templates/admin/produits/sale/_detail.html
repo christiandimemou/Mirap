@@ -1,0 +1,19 @@
+{% load i18n mirap_tags %}
+{# Détail de la période cliquée sur la courbe #}
+{% if detail %}
+<section class="stats-card stats-detail" id="detail" tabindex="-1">
+  <div class="stats-card__head">
+    <div>
+      <h2>{% blocktrans with label=detail.label %}Détail : {{ label }}{% endblocktrans %}</h2>
+      <p class="stats-hint">{{ detail.start|date:"j F Y" }} – {{ detail.end|date:"j F Y" }} · {{ detail.totals.value|stat:f.metric }} · {% blocktrans count n=detail.totals.sales %}{{ n }} vente{% plural %}{{ n }} ventes{% endblocktrans %}</p>
+    </div>
+    <a class="button" href="?{{ f.params }}">{% trans "Fermer le détail" %}</a>
+  </div>
+  {% if detail.ranking %}
+    <h3>{% trans "Produits les plus vendus sur cette période" %}</h3>
+    {% include "admin/produits/sale/_bars.html" with rows=detail.ranking link_detail=True %}
+  {% endif %}
+  <h3>{% trans "Ventes de la période" %}</h3>
+  {% include "admin/produits/sale/_sales_table.html" with sales=detail.sales %}
+</section>
+{% endif %}

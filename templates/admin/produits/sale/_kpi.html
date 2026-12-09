@@ -1,0 +1,28 @@
+{% load i18n mirap_tags %}
+<div class="stats-kpis">
+  <div class="stat-tile">
+    <p class="stat-tile__label">{{ metric.label }}</p>
+    <p class="stat-tile__value">{{ kpi.value|stat:f.metric }}</p>
+    {% if kpi.delta is not None %}
+      <p class="stat-tile__delta {% if kpi.delta >= 0 %}is-up{% else %}is-down{% endif %}">
+        <span aria-hidden="true">{% if kpi.delta >= 0 %}▲{% else %}▼{% endif %}</span>
+        {% if kpi.delta >= 0 %}+{% endif %}{{ kpi.delta }} % <span class="stat-tile__vs">{% trans "par rapport à la période précédente" %}</span>
+      </p>
+    {% else %}<p class="stat-tile__delta">{% trans "Pas de données sur la période précédente" %}</p>{% endif %}
+  </div>
+  <div class="stat-tile">
+    <p class="stat-tile__label">{% trans "Ventes enregistrées" %}</p>
+    <p class="stat-tile__value">{{ kpi.sales }}</p>
+  </div>
+  <div class="stat-tile">
+    <p class="stat-tile__label">{% trans "Points de vente concernés" %}</p>
+    <p class="stat-tile__value">{{ kpi.markets }}</p>
+  </div>
+  {% if top_product %}
+  <div class="stat-tile">
+    <p class="stat-tile__label">{% trans "Produit le plus vendu" %}</p>
+    <p class="stat-tile__value stat-tile__value--text"><a href="{{ top_product.url }}">{{ top_product.product }}</a></p>
+    <p class="stat-tile__delta">{{ top_product.value|stat:f.metric }}</p>
+  </div>
+  {% endif %}
+</div>

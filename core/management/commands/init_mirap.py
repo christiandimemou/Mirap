@@ -63,6 +63,10 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--demo", action="store_true", help="Ajoute des données de démonstration.")
+        parser.add_argument("--demo-ventes", action="store_true",
+                            help="Génère 18 mois de ventes fictives (remarque « démo ») pour tester les statistiques.")
+        parser.add_argument("--supprimer-demo-ventes", action="store_true",
+                            help="Supprime toutes les ventes fictives (remarque « démo »).")
         parser.add_argument("--legal", action="store_true",
                             help="Remplace le texte des pages réglementaires par celui des maquettes (core/legal_content.py).")
 
@@ -74,6 +78,12 @@ class Command(BaseCommand):
             self.create_demo()
         fill_english()
         self.stdout.write("  Versions anglaises : OK")
+        if opts["supprimer_demo_ventes"]:
+            from produits.models import Sale
+            n, _ = Sale.objects.filter(note=DEMO_SALE_NOTE).delete()
+            self.stdout.write(f"  Ventes de démonstration supprimées : {n}")
+        if opts["demo_ventes"]:
+            self.stdout.write(f"  Ventes de démonstration créées : {create_demo_sales()}")
         apply_legal_content(overwrite=opts["legal"])
         self.stdout.write("  Pages réglementaires : OK" + (" (textes remplacés)" if opts["legal"] else ""))
         self.stdout.write(self.style.SUCCESS("Initialisation MIRAP terminée."))
@@ -117,8 +127,17 @@ class Command(BaseCommand):
         GovernanceMember.objects.get_or_create(name="M. Séraphin Magloire FOUDA", defaults={"position_fr": "Président du Comité de gestion", "since": "2011", "order": 1})
         Office.objects.get_or_create(city="Yaoundé", defaults={"name_fr": "Siège — Yaoundé", "is_headquarters": True})
         Office.objects.get_or_create(city="Douala", defaults={"name_fr": "Implantation de Douala", "order": 1})
-        for i, label in enumerate(["marchés organisés en 2026", "villes couvertes", "tonnes de produits vendues", "partenaires producteurs"]):
-            KeyFigure.objects.get_or_create(order=i, defaults={"label_fr": label, "value": "000"})
+        # Chiffres clés calculés automatiquement (modifiables dans l'admin)
+        for i, (label, source, period) in enumerate([
+            ("marchés organisés en {annee}", "marches_organises", "annee"),
+            ("villes couvertes", "villes_couvertes", "annee"),
+            ("tonnes de produits vendues en {annee}", "ventes_tonnes", "annee"),
+            ("partenaires producteurs", "partenaires", "tout"),
+        ]):
+            fig, created = KeyFigure.objects.get_or_create(order=i, defaults={"label_fr": label, "source": source, "period": period})
+            if not created and fig.source == KeyFigure.Source.MANUAL and fig.value in ("", "000"):
+                fig.label_fr, fig.source, fig.period, fig.value = label, source, period, ""
+                fig.save()
         for theme, q, a in FAQS:
             FAQ.objects.get_or_create(question_fr=q, defaults={"theme": theme, "answer_fr": a, "status": FAQ.Status.PUBLISHED})
         for slug, kind, title, body in PAGES:
@@ -212,7 +231,7 @@ EN_PAGES = {
     "conditions-utilisation": ("Terms of use", "Website terms of use: to be completed."),
     "confidentialite": ("Privacy and cookie policy", "Data collected, purposes, retention periods and individuals' rights: to be completed."),
 }
-EN_KEY_FIGURES = ["markets held in 2026", "cities covered", "tonnes of goods sold", "partner producers"]
+EN_KEY_FIGURES = ["markets held in {annee}", "cities covered", "tonnes of goods sold in {annee}", "partner producers"]
 EN_DEMO = {
     "categories": {"Produits alimentaires": "Food products", "Hygiène": "Hygiene"},
     "products": {
@@ -301,3 +320,51 @@ def apply_legal_content(overwrite=False):
                 setattr(page, field, value.strip())
             page.kind = Page.Kind.LEGAL
             page.save()
+
+
+DEMO_SALE_NOTE = "démo"
+DEMO_WEIGHTS = {"Riz": 25, "Huile végétale": 4.6, "Sucre": 5, "Farine": 25, "Poisson": 10, "Savon": 4}
+DEMO_VOLUME = {"Riz": 180, "Huile végétale": 140, "Sucre": 110, "Farine": 70, "Poisson": 55, "Savon": 45}
+
+
+def create_demo_sales(months=18):
+    """Ventes fictives réalistes : une vente par semaine, par produit et par point de vente,
+    avec pics en fin d'année, à la rentrée et en fin de mois. Remarque « démo » pour les retrouver."""
+    import calendar as cal
+    import random
+    from datetime import timedelta
+    from decimal import Decimal
+
+    from marches.models import Market
+    from produits.models import Product, Sale
+
+    if Sale.objects.filter(note=DEMO_SALE_NOTE).exists():
+        return 0
+    rng = random.Random(2026)
+    markets = list(Market.objects.select_related("city", "market_type"))
+    products = list(Product.objects.filter(name_fr__in=DEMO_VOLUME))
+    if not markets or not products:
+        return 0
+    for p in products:
+        if p.weight_kg is None:
+            p.weight_kg = Decimal(str(DEMO_WEIGHTS[p.name_fr]))
+            p.save(update_fields=["weight_kg"])
+    today = timezone.localdate()
+    start = today - timedelta(days=months * 30)
+    start -= timedelta(days=start.weekday())
+    season = {1: .9, 2: .85, 3: .9, 4: 1.0, 5: .95, 6: .9, 7: .95, 8: 1.05, 9: 1.3, 10: 1.0, 11: 1.05, 12: 1.6}
+    rows, day = [], start
+    while day <= today:
+        last_week = day.day > cal.monthrange(day.year, day.month)[1] - 7
+        growth = 1 + (day - start).days / 365 * 0.12
+        for m in markets:
+            for p in products:
+                base = DEMO_VOLUME[p.name_fr] * season[day.month] * growth * (1.35 if last_week else 1)
+                qty = max(1, int(rng.gauss(base, base * .18)))
+                rows.append(Sale(date=day + timedelta(days=rng.randint(0, 5)), product=p, market=m,
+                                 quantity=Decimal(qty), note=DEMO_SALE_NOTE))
+        day += timedelta(days=7)
+    for sale in rows:  # save() calcule ville, type, prix et montant
+        if sale.date <= today:
+            sale.save()
+    return Sale.objects.filter(note=DEMO_SALE_NOTE).count()

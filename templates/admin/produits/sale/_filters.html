@@ -1,0 +1,47 @@
+{% load i18n %}
+{# Filtres : une seule ligne au-dessus de tout ce qu'ils filtrent (période d'abord) #}
+<form class="stats-filters" method="get" id="stats-filters">
+  <label>{% trans "Période" %}
+    <select name="periode" data-period>
+      {% for v, l in periods %}<option value="{{ v }}"{% if f.period == v %} selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="stats-filters__custom" data-custom-range{% if f.period != 'perso' %} hidden{% endif %}>{% trans "Du" %}
+    <input type="date" name="du" value="{{ f.start|date:'Y-m-d' }}">
+  </label>
+  <label class="stats-filters__custom" data-custom-range{% if f.period != 'perso' %} hidden{% endif %}>{% trans "Au" %}
+    <input type="date" name="au" value="{{ f.end|date:'Y-m-d' }}">
+  </label>
+  <label>{% trans "Regrouper par" %}
+    <select name="grain">{% for v, l in grains %}<option value="{{ v }}"{% if f.grain == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  </label>
+  <label>{% trans "Indicateur" %}
+    <select name="indicateur">{% for v, l in metrics %}<option value="{{ v }}"{% if f.metric == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  </label>
+  <label>{% trans "Ville" %}
+    <select name="ville"><option value="">{% trans "Toutes" %}</option>{% for c in cities %}<option value="{{ c.slug }}"{% if f.city == c.slug %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+  </label>
+  <label>{% trans "Type de marché" %}
+    <select name="type"><option value="">{% trans "Tous" %}</option>{% for t in types %}<option value="{{ t.slug }}"{% if f.market_type == t.slug %} selected{% endif %}>{{ t.name }}</option>{% endfor %}</select>
+  </label>
+  {% if not product %}
+  <label>{% trans "Catégorie" %}
+    <select name="categorie"><option value="">{% trans "Toutes" %}</option>{% for c in categories %}<option value="{{ c.slug }}"{% if f.category == c.slug %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+  </label>
+  <details class="stats-filters__products">
+    <summary>{% trans "Produits comparés" %} ({{ compared|length }}/4)</summary>
+    <div class="stats-filters__menu">
+      <p class="stats-hint">{% trans "4 produits au maximum. Sans choix : les 4 plus vendus." %}</p>
+      {% for p in all_products %}
+        <label class="stats-check"><input type="checkbox" name="produits" value="{{ p.pk }}" data-max4{% if p.pk in f.products %} checked{% endif %}> {{ p }}</label>
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+  {% for p in f.products %}{% if product %}<input type="hidden" name="produits" value="{{ p }}">{% endif %}{% endfor %}
+  <div class="stats-filters__actions">
+    <button type="submit" class="button default">{% trans "Appliquer" %}</button>
+    <a class="button" href="{{ reset_url }}">{% trans "Réinitialiser" %}</a>
+  </div>
+</form>
+<p class="stats-range">{% blocktrans with start=f.start|date:"j F Y" end=f.end|date:"j F Y" grain=f.grain_label|lower %}Du {{ start }} au {{ end }} · regroupé par {{ grain }}{% endblocktrans %}</p>

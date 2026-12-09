@@ -389,6 +389,34 @@ textarea { min-height: 120px; }
 .faq-item .prose { padding: 0 16px 12px; }
 .doc-list, .release-list, .results { list-style: none; padding: 0; }
 .doc-list li, .release-list li, .results li { padding: 12px 0; border-bottom: 1px solid var(--ligne); }
+/* Graphiques du site public (historique des prix) : SVG sans bibliothèque externe.
+   Série unique : vert profond de la charte ; plusieurs séries : palette catégorielle validée
+   (daltonisme et contraste) ; légende + tableau pour l'accessibilité. */
+.viz-chart, .viz-legend, .viz-tooltip {
+  --viz-surface: #ffffff; --viz-text: #2B2B2B; --viz-text-2: #666666; --viz-grid: #e7e7e7; --viz-axis: #c2c2c2;
+  --viz-accent: #17602A;
+  --viz-series-1: #257de0; --viz-series-2: #f47230; --viz-series-3: #00b894; --viz-series-4: #f2a600;
+}
+.viz-chart { position: relative; height: 300px; background: var(--viz-surface); border: 1px solid var(--ligne); border-radius: var(--radius); padding: 8px 4px 4px; }
+.viz-chart svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+.viz-chart:focus-within { outline: 2px solid var(--vert-profond); outline-offset: 3px; }
+.viz-legend { list-style: none; margin: 8px 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .8125rem; color: var(--viz-text); }
+.viz-legend li { display: flex; align-items: center; gap: 6px; }
+.viz-key { display: inline-block; width: 16px; height: 2px; border-radius: 1px; flex: none; }
+.viz-key--1 { background: var(--viz-series-1); } .viz-key--2 { background: var(--viz-series-2); }
+.viz-key--3 { background: var(--viz-series-3); } .viz-key--4 { background: var(--viz-series-4); }
+.viz-tooltip { position: absolute; z-index: 30; pointer-events: none; opacity: 0; transition: opacity .12s; min-width: 160px;
+  background: var(--viz-surface); color: var(--viz-text); border: 1px solid var(--ligne); border-radius: 8px; padding: 8px 10px;
+  font-size: .8125rem; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.viz-tooltip__title { margin: 0 0 6px; color: var(--viz-text-2); font-size: .75rem; }
+.viz-tooltip__row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.viz-tooltip__row strong { font-variant-numeric: tabular-nums; }
+.viz-tooltip__name { color: var(--viz-text-2); }
+.viz-tableview { margin-top: 12px; }
+.viz-tableview summary { cursor: pointer; font-size: .875rem; color: var(--vert-profond); font-weight: 600; }
+.viz-tableview table { margin-top: 8px; font-size: .875rem; }
+.is-lite .viz-chart { display: none; }
+
 /* Pages réglementaires (P15) : en-tête crème, sommaire, sections numérotées */
 .legal-header { background: var(--creme); border-bottom: 1px solid var(--ligne); padding: 24px 0 28px; }
 .legal-header h1 { margin: 14px 0 10px; }
@@ -433,7 +461,6 @@ textarea { min-height: 120px; }
   .doc-card { grid-template-columns: auto 1fr auto; align-items: center; }
   .doc-card__actions { grid-column: auto; justify-content: flex-end; }
 }
-.chart-box { background: var(--blanc); border: 1px solid var(--ligne); border-radius: var(--radius); padding: 12px; height: 320px; }
 .word { display: grid; gap: 24px; }
 .word__photo { margin: 0; }
 .word__photo img { border-radius: var(--radius); }

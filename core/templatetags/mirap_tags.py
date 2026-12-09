@@ -69,3 +69,26 @@ def fcfa(value):
         return f"{int(value):,}".replace(",", " ") + " FCFA"
     except (TypeError, ValueError):
         return value
+
+
+@register.filter
+def stat(value, metric):
+    """Valeur statistique formatée selon l'indicateur : FCFA, tonnes ou unités."""
+    from django.utils.formats import number_format
+
+    if value is None:
+        return "—"
+    if metric == "montant":
+        return fcfa(value)
+    if metric == "tonnage":
+        return f"{number_format(value, decimal_pos=1, force_grouping=True)} t"
+    decimals = 0 if float(value).is_integer() else 1
+    return number_format(value, decimal_pos=decimals, force_grouping=True)
+
+
+@register.filter
+def index(sequence, i):
+    try:
+        return sequence[int(i)]
+    except (IndexError, TypeError, ValueError):
+        return None

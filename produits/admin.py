@@ -35,7 +35,7 @@ class ProductAdmin(TranslationAdmin):
     search_fields = ("name",)
     inlines = [PriceInline]
     fieldsets = (
-        (None, {"fields": ("name", "category", "packaging", "image", "description", "is_active", "order")}),
+        (None, {"fields": ("name", "category", "packaging", "weight_kg", "image", "description", "is_active", "order")}),
         (_("Produit du terroir (P07)"), {"fields": ("is_local", "origin_region", "seasonality", "sales_points")}),
     )
 
@@ -69,3 +69,40 @@ class ProducerProfileAdmin(WorkflowAdminMixin, TranslationAdmin):
 class RecipeAdmin(WorkflowAdminMixin, TranslationAdmin):
     list_display = ("title",)
     filter_horizontal = ("products",)
+
+
+# ---------------------------------------------------------------------------
+# Ventes et statistiques
+# ---------------------------------------------------------------------------
+from django.urls import path  # noqa: E402
+
+from .admin_views import product_stats, sales_dashboard  # noqa: E402
+from .models import Sale  # noqa: E402
+
+
+@admin.register(Sale)
+class SaleAdmin(admin.ModelAdmin):
+    """Saisie des ventes (aussi possible depuis la fiche d'un marché) + tableau de bord."""
+
+    change_list_template = "admin/produits/sale/change_list.html"
+    list_display = ("date", "product", "market", "city", "quantity", "unit_price", "amount")
+    list_filter = ("product__category", "market_type", "city", "product")
+    search_fields = ("product__name", "market__title", "note")
+    date_hierarchy = "date"
+    autocomplete_fields = ("product", "market")
+    readonly_fields = ("amount", "created_by")
+    fields = ("date", "product", "market", "city", "market_type", "quantity", "unit_price", "amount", "note", "created_by")
+    list_per_page = 50
+
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.created_by = request.user
+        super().save_model(request, obj, form, change)
+
+    def get_urls(self):
+        extra = [
+            path("statistiques/", self.admin_site.admin_view(lambda r: sales_dashboard(r, self)), name="produits_sale_stats"),
+            path("statistiques/produit/<int:pk>/", self.admin_site.admin_view(lambda r, pk: product_stats(r, self, pk)),
+                 name="produits_sale_stats_product"),
+        ]
+        return extra + super().get_urls()

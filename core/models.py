@@ -235,11 +235,42 @@ class Alert(TimeStampedModel):
 # F07 — Chiffres clés
 # ---------------------------------------------------------------------------
 class KeyFigure(models.Model):
-    label = models.CharField(_("libellé"), max_length=100)
-    value = models.CharField(_("valeur"), max_length=30, help_text=_("Ex. : 120, 15 000, 8+"))
+    """Chiffre clé affiché sur l'accueil et la page « La MIRAP » : saisi à la main
+    ou calculé automatiquement à partir des données du site."""
+
+    class Source(models.TextChoices):
+        MANUAL = "manuel", _("Saisie manuelle (champ « valeur »)")
+        TONNES = "ventes_tonnes", _("Ventes : tonnes vendues")
+        QUANTITY = "ventes_quantite", _("Ventes : quantité vendue (unités)")
+        REVENUE = "ventes_montant", _("Ventes : chiffre d'affaires (FCFA)")
+        SALES_POINTS = "ventes_points", _("Ventes : points de vente actifs")
+        MARKETS = "marches_organises", _("Marchés organisés (publiés)")
+        CITIES = "villes_couvertes", _("Villes couvertes par les marchés")
+        PARTNERS = "partenaires", _("Partenaires publiés dans l'annuaire")
+
+    class Period(models.TextChoices):
+        YEAR = "annee", _("Année en cours")
+        LAST_12 = "12m", _("12 derniers mois")
+        LAST_YEAR = "annee-1", _("Année dernière")
+        ALL = "tout", _("Depuis le début")
+
+    label = models.CharField(
+        _("libellé"), max_length=100,
+        help_text=_("« {annee} » est remplacé par l'année concernée. Ex. : marchés organisés en {annee}"),
+    )
+    source = models.CharField(_("source"), max_length=20, choices=Source.choices, default=Source.MANUAL)
+    period = models.CharField(
+        _("période"), max_length=10, choices=Period.choices, default=Period.YEAR,
+        help_text=_("Période prise en compte pour un chiffre calculé (sans effet en saisie manuelle)."),
+    )
+    value = models.CharField(
+        _("valeur"), max_length=30, blank=True,
+        help_text=_("Pour la saisie manuelle. Ex. : 120, 15 000, 8+. Si renseignée, elle remplace aussi un chiffre calculé."),
+    )
     unit = models.CharField(_("unité"), max_length=30, blank=True, help_text=_("Ex. : tonnes"))
     order = models.PositiveSmallIntegerField(_("ordre"), default=0)
     is_visible = models.BooleanField(_("visible"), default=True)
+    updated_at = models.DateTimeField(_("modifié le"), auto_now=True)
 
     class Meta:
         ordering = ["order"]
@@ -247,7 +278,40 @@ class KeyFigure(models.Model):
         verbose_name_plural = _("chiffres clés")
 
     def __str__(self):
-        return f"{self.value} {self.label}"
+        return f"{self.display_value} {self.display_label}"
+
+    def clean(self):
+        if self.source == self.Source.MANUAL and not self.value:
+            raise ValidationError({"value": _("Indiquez la valeur, ou choisissez une source automatique.")})
+
+    @property
+    def is_automatic(self):
+        return self.source != self.Source.MANUAL and not self.value
+
+    @property
+    def updated_marker(self):
+        return int(self.updated_at.timestamp()) if self.updated_at else 0
+
+    @property
+    def computed_value(self):
+        from .key_figures import cached_value
+
+        return cached_value(self) if self.source != self.Source.MANUAL else None
+
+    @property
+    def display_value(self):
+        """Valeur affichée : la saisie manuelle prime, sinon le calcul automatique."""
+        if self.value or self.source == self.Source.MANUAL:
+            return self.value
+        from .key_figures import format_number
+
+        return format_number(self.computed_value, self.source)
+
+    @property
+    def display_label(self):
+        from .key_figures import period_year
+
+        return (self.label or "").replace("{annee}", str(period_year(self.period)))
 
 
 # ---------------------------------------------------------------------------

@@ -4,6 +4,7 @@ from django.utils.translation import gettext_lazy as _
 from modeltranslation.admin import TranslationAdmin, TranslationTabularInline
 
 from core.admin_mixins import WorkflowAdminMixin
+from produits.models import Sale
 
 from .models import City, Market, MarketPhoto, MarketType
 
@@ -33,6 +34,19 @@ class MarketPhotoInline(TranslationTabularInline):
     extra = 1
 
 
+class SaleInline(admin.TabularInline):
+    """Ventes du marché : un produit par ligne (quantité de la journée)."""
+
+    model = Sale
+    extra = 1
+    fields = ("date", "product", "quantity", "unit_price", "amount", "note")
+    readonly_fields = ("amount",)
+    autocomplete_fields = ("product",)
+    verbose_name = _("vente")
+    verbose_name_plural = _("ventes réalisées sur ce marché")
+    classes = ("collapse",)
+
+
 class StateFilter(admin.SimpleListFilter):
     title = _("statut automatique")
     parameter_name = "etat"
@@ -58,7 +72,7 @@ class MarketAdmin(WorkflowAdminMixin, TranslationAdmin):
     date_hierarchy = "start_date"
     filter_horizontal = ("products",)
     autocomplete_fields = ("city",)
-    inlines = [MarketPhotoInline]
+    inlines = [MarketPhotoInline, SaleInline]
     save_as = True  # « Enregistrer en tant que nouveau » : duplique un marché récurrent
     fieldsets = (
         (None, {"fields": ("title", "market_type", "is_featured")}),
