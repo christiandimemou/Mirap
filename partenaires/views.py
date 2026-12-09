@@ -18,7 +18,7 @@ from .models import ApplicationAttachment, Partner, PartnerCategory, Tender
 def partners_home(request):
     return render(request, "partenaires/index.html", {
         "portraits": ProducerProfile.objects.published().select_related("partner")[:6],
-        "partners": Partner.directory().filter(show_on_home=True)[:12],
+        "partners": Partner.directory().filter(show_on_home=True).prefetch_related("profiles")[:12],
         "partners_count": Partner.directory().count(),
         "tenders": Tender.objects.published()[:3],
     })
@@ -87,6 +87,12 @@ def apply_done(request):
     return render(request, "partenaires/apply_done.html", {
         "reference": request.session.pop("application_ref", None),
     })
+
+
+def portraits(request):
+    items = ProducerProfile.objects.published().select_related("partner").prefetch_related("products")
+    page = Paginator(items, 12).get_page(request.GET.get("page"))
+    return render(request, "partenaires/portraits.html", {"page_obj": page})
 
 
 def portrait_detail(request, slug):

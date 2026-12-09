@@ -161,7 +161,7 @@ msgstr "news item / press release"
 msgid "Actualités"
 msgstr "News"
 
-#: templates/actualites/list.html:3 templates/actualites/list.html:5 templates/partials/header.html:80
+#: templates/actualites/list.html:3 templates/actualites/list.html:5 templates/partials/header.html:81
 msgid "Actualités et communiqués"
 msgstr "News and press releases"
 
@@ -269,11 +269,11 @@ msgstr "Tenders and notices"
 msgid "appels d'offres et avis"
 msgstr "tenders and notices"
 
-#: partenaires/urls.py:15
+#: partenaires/urls.py:16
 msgid "appels-d-offres/"
 msgstr "tenders/"
 
-#: partenaires/urls.py:16
+#: partenaires/urls.py:17
 msgid "appels-d-offres/<slug:slug>/"
 msgstr "tenders/<slug:slug>/"
 
@@ -357,6 +357,10 @@ msgstr "No partner matches these criteria."
 #: templates/marches/map.html:39
 msgid "Aucun point de vente trouvé."
 msgstr "No sales point found."
+
+#: templates/partenaires/portraits.html:10
+msgid "Aucun portrait publié pour le moment."
+msgstr "No profile published yet."
 
 #: templates/core/home.html:84 templates/produits/price_list.html:22
 msgid "Aucun prix publié pour ces critères."
@@ -537,7 +541,7 @@ msgstr "product category"
 msgid "catégories de produits"
 msgstr "product categories"
 
-#: core/forms.py:104
+#: core/forms.py:106
 msgid "Ce champ est requis pour un signalement."
 msgstr "This field is required for a report."
 
@@ -553,7 +557,7 @@ msgstr "This year"
 msgid "chapeau"
 msgstr "lead paragraph"
 
-#: templates/core/contact.html:48 templates/partials/footer.html:38
+#: templates/core/contact.html:48 templates/partials/footer.html:39
 msgid "Chaîne WhatsApp"
 msgstr "WhatsApp channel"
 
@@ -657,7 +661,7 @@ msgstr "Packaging"
 msgid "conditionnement"
 msgstr "packaging"
 
-#: templates/partials/footer.html:48
+#: templates/partials/footer.html:49
 msgid "Conditions d'utilisation"
 msgstr "Terms of use"
 
@@ -665,7 +669,7 @@ msgstr "Terms of use"
 msgid "Conditions à remplir"
 msgstr "Requirements"
 
-#: templates/core/sitemap.html:31 templates/partials/footer.html:47
+#: templates/core/sitemap.html:31 templates/partials/footer.html:48
 msgid "Confidentialité et cookies"
 msgstr "Privacy and cookies"
 
@@ -689,7 +693,7 @@ msgstr "Buy local: discover MIRAP's partner products and producers."
 msgid "Consultez et téléchargez les documents publics de la MIRAP."
 msgstr "View and download MIRAP's public documents."
 
-#: templates/partials/header.html:87 templates/partials/header.html:94
+#: templates/partials/header.html:93 templates/partials/header.html:104
 msgid "Contact"
 msgstr "Contact"
 
@@ -854,7 +858,7 @@ msgstr "since"
 msgid "Depuis le début"
 msgstr "Since the beginning"
 
-#: templates/partenaires/index.html:29
+#: templates/partenaires/index.html:30
 msgid "Derniers avis"
 msgstr "Latest notices"
 
@@ -984,6 +988,10 @@ msgstr "display start"
 msgid "décision notifiée le"
 msgstr "decision notified on"
 
+#: templates/partenaires/portraits.html:4
+msgid "Découvrez les producteurs, coopératives et opérateurs partenaires de la MIRAP."
+msgstr "Discover MIRAP's partner producers, cooperatives and businesses."
+
 #: templates/core/institution/presentation.html:13
 msgid "Dénomination"
 msgstr "Name"
@@ -1096,6 +1104,10 @@ msgstr "E.g.: tonnes"
 #: actualites/models.py:175
 msgid "explication"
 msgstr "explanation"
+
+#: templates/partials/footer.html:28
+msgid "FAQ"
+msgstr "FAQ"
 
 #: actualites/models.py:170
 msgid "Faux"
@@ -1261,11 +1273,15 @@ msgstr "Recipe ideas"
 msgid "illustration"
 msgstr "illustration"
 
+#: templates/partenaires/portraits.html:6
+msgid "Ils font vivre les marchés MIRAP : producteurs, coopératives et opérateurs partenaires."
+msgstr "They bring MIRAP markets to life: partner producers, cooperatives and businesses."
+
 #: templates/partenaires/index.html:16
 msgid "Ils font vivre nos marchés"
 msgstr "They bring our markets to life"
 
-#: templates/core/home.html:155 templates/partenaires/index.html:23
+#: templates/core/home.html:155 templates/partenaires/index.html:24
 msgid "Ils travaillent avec la MIRAP"
 msgstr "They work with MIRAP"
 
@@ -1305,7 +1321,7 @@ msgstr "Enter the value, or choose an automatic source."
 msgid "Information"
 msgstr "Information"
 
-#: templates/partials/footer.html:45
+#: templates/partials/footer.html:46
 msgid "Informations légales"
 msgstr "Legal information"
 
@@ -1703,11 +1719,11 @@ msgstr "media-library/<slug:slug>/"
 msgid "membre de la gouvernance"
 msgstr "governance member"
 
-#: templates/core/sitemap.html:30 templates/partials/footer.html:46
+#: templates/core/sitemap.html:30 templates/partials/footer.html:47
 msgid "Mentions légales"
 msgstr "Legal notice"
 
-#: templates/partials/header.html:95
+#: templates/partials/header.html:105
 msgid "Menu"
 msgstr "Menu"
 
@@ -1893,7 +1909,7 @@ msgstr "We acknowledge receipt of your message to MIRAP."
 msgid "Nous avons le plaisir de vous informer que votre candidature de partenariat (%(ref)s) a été acceptée. Nos services vous contacteront pour la suite."
 msgstr "We are pleased to inform you that your partnership application (%(ref)s) has been accepted. Our team will contact you about the next steps."
 
-#: templates/partials/footer.html:31
+#: templates/partials/footer.html:32
 msgid "Nous contacter"
 msgstr "Contact us"
 
@@ -2114,7 +2130,7 @@ msgstr "How to get there"
 msgid "plan d'accès / indications"
 msgstr "access map / directions"
 
-#: templates/core/sitemap.html:3 templates/core/sitemap.html:5 templates/partials/footer.html:49
+#: templates/core/sitemap.html:3 templates/core/sitemap.html:5 templates/partials/footer.html:50
 msgid "Plan du site"
 msgstr "Sitemap"
 
@@ -2170,7 +2186,7 @@ msgstr "Profile on the website"
 msgid "Portraits de nos partenaires"
 msgstr "Our partners' profiles"
 
-#: templates/produits/terroir.html:25
+#: templates/partenaires/portraits.html:3 templates/partenaires/portraits.html:6 templates/partials/footer.html:26
 msgid "Portraits de producteurs"
 msgstr "Producer profiles"
 
@@ -2179,6 +2195,10 @@ msgid "portraits de producteurs"
 msgstr "producer profiles"
 
 #: partenaires/urls.py:14
+msgid "portraits/"
+msgstr "profiles/"
+
+#: partenaires/urls.py:15
 msgid "portraits/<slug:slug>/"
 msgstr "profiles/<slug:slug>/"
 
@@ -2309,7 +2329,7 @@ msgstr "Local product (P07)"
 msgid "Produit le plus vendu"
 msgstr "Best-selling product"
 
-#: templates/core/search.html:10 templates/partials/header.html:102
+#: templates/core/search.html:10 templates/partials/header.html:112
 msgid "Produit, marché, actualité, document…"
 msgstr "Product, market, news, document…"
 
@@ -2533,7 +2553,7 @@ msgstr "search/"
 msgid "Rechercher"
 msgstr "Search"
 
-#: templates/partials/header.html:101
+#: templates/partials/header.html:111
 msgid "Rechercher sur le site"
 msgstr "Search the website"
 
@@ -2770,7 +2790,7 @@ msgstr "submitted on"
 msgid "source"
 msgstr "source"
 
-#: templates/admin/produits/sale/stats.html:7 templates/admin/produits/sale/stats_product.html:8
+#: templates/admin/produits/sale/stats.html:7 templates/admin/produits/sale/stats_product.html:8 templates/partials/header.html:89
 msgid "Statistiques"
 msgstr "Statistics"
 
@@ -2786,6 +2806,10 @@ msgstr "Statistics: %(name)s"
 #: templates/admin/index.html:7 templates/admin/produits/sale/change_list.html:4 produits/admin_views.py:115
 msgid "Statistiques des ventes"
 msgstr "Sales statistics"
+
+#: templates/partials/header.html:101
+msgid "Statistiques des ventes (équipe MIRAP)"
+msgstr "Sales statistics (MIRAP staff)"
 
 #: templates/core/institution/presentation.html:14 templates/marches/calendar.html:63 templates/marches/detail.html:32
 msgid "Statut"
@@ -2867,7 +2891,7 @@ msgstr "tonnes"
 msgid "Tous"
 msgstr "All"
 
-#: templates/partials/footer.html:44
+#: templates/partials/footer.html:45
 msgid "Tous droits réservés"
 msgstr "All rights reserved"
 
@@ -2878,6 +2902,10 @@ msgstr "Every day"
 #: templates/core/home.html:66
 msgid "Tous les marchés"
 msgstr "All markets"
+
+#: templates/partenaires/index.html:17
+msgid "Tous les portraits"
+msgstr "All profiles"
 
 #: templates/marches/map.html:14 templates/partials/market_filters.html:7
 msgid "Tous les types"
@@ -3177,6 +3205,11 @@ msgstr "View the document “%(title)s” (new tab)"
 #: templates/partenaires/directory.html:24
 msgid "Voir le portrait"
 msgstr "View profile"
+
+#: templates/partials/partner_logo.html:5
+#, python-format
+msgid "Voir le portrait de %(name)s"
+msgstr "View %(name)s's profile"
 
 #: templates/admin/produits/sale/stats.html:27 templates/admin/produits/sale/stats.html:51 templates/admin/produits/sale/stats_product.html:28
 msgid "Voir les données sous forme de tableau"

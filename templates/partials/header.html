@@ -70,6 +70,7 @@
           <ul class="submenu">
             <li><a href="{% url 'produits:terroir' %}">{% trans "Produits du terroir" %}</a></li>
             <li><a href="{% url 'partenaires:directory' %}">{% trans "Liste des partenaires" %}</a></li>
+            <li><a href="{% url 'partenaires:portraits' %}">{% trans "Portraits de producteurs" %}</a></li>
             <li><a href="{% url 'partenaires:conditions' %}">{% trans "Devenir partenaire" %}</a></li>
             <li><a href="{% url 'partenaires:tenders' %}">{% trans "Appels d'offres et avis" %}</a></li>
           </ul>
@@ -83,6 +84,11 @@
             <li><a href="{% url 'actualites:documents' %}">{% trans "Documents officiels" %}</a></li>
           </ul>
         </li>
+        {% if user.is_staff and perms.produits.view_sale %}
+        <li class="main-nav__item main-nav__item--contact">
+          <a class="btn btn--stats" href="{% url 'admin:produits_sale_stats' %}">{% include "partials/icon.html" with name="chart" %}{% trans "Statistiques" %}</a>
+        </li>
+        {% endif %}
         <li class="main-nav__item main-nav__item--contact">
           <a class="btn btn--primary" href="{% url 'core:contact' %}">{% trans "Contact" %}</a>
         </li>
@@ -91,6 +97,10 @@
 
     <div class="site-header__tools">
       <button class="icon-btn icon-btn--round" type="button" data-toggle="search" aria-label="{% trans 'Rechercher' %}" aria-expanded="false" aria-controls="header-search">{% include "partials/icon.html" with name="search" %}</button>
+      {% if user.is_staff and perms.produits.view_sale %}
+        <a class="btn btn--stats site-header__stats" href="{% url 'admin:produits_sale_stats' %}" title="{% trans 'Statistiques des ventes (équipe MIRAP)' %}">
+          {% include "partials/icon.html" with name="chart" %}<span>{% trans "Statistiques" %}</span></a>
+      {% endif %}
       <a class="btn btn--primary site-header__contact{% if url_name == 'contact' %} is-active{% endif %}" href="{% url 'core:contact' %}">{% trans "Contact" %}</a>
       <button class="icon-btn nav-toggle" type="button" data-toggle="nav" aria-label="{% trans 'Menu' %}" aria-expanded="false" aria-controls="main-nav">{% include "partials/icon.html" with name="menu" %}</button>
     </div>

@@ -96,12 +96,19 @@ class ContactForm(AntiSpamMixin, forms.ModelForm):
             validate_upload(photo, {k: v for k, v in ALLOWED_UPLOAD_TYPES.items() if k != ".pdf"})
         return photo
 
+    REPORT_FIELDS = ("report_product", "report_city", "report_place", "report_date", "report_photo")
+
     def clean(self):
         cleaned = super().clean()
         if cleaned.get("subject") == ContactMessage.Subject.REPORT:
             for field in ("report_product", "report_city"):
                 if not cleaned.get(field):
                     self.add_error(field, _("Ce champ est requis pour un signalement."))
+        else:
+            # Détails du signalement : uniquement pour l'objet « Signalement »
+            for field in self.REPORT_FIELDS:
+                cleaned[field] = None if field in ("report_date", "report_photo") else ""
+                self.errors.pop(field, None)
         return cleaned
 
 

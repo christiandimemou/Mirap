@@ -11,6 +11,7 @@ urlpatterns = [
     path(_("devenir-partenaire/"), views.conditions, name="conditions"),
     path(_("devenir-partenaire/inscription/"), views.apply, name="apply"),
     path(_("devenir-partenaire/merci/"), views.apply_done, name="apply_done"),
+    path(_("portraits/"), views.portraits, name="portraits"),
     path(_("portraits/<slug:slug>/"), views.portrait_detail, name="portrait"),
     path(_("appels-d-offres/"), views.tender_list, name="tenders"),
     path(_("appels-d-offres/<slug:slug>/"), views.tender_detail, name="tender_detail"),

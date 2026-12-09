@@ -15,7 +15,7 @@
         {% include "partials/form_field.html" with field=form.email %}
       </div>
       {% include "partials/form_field.html" with field=form.phone %}
-      <fieldset class="report-fields" data-show-when="subject=signalement">
+      <fieldset class="report-fields" id="report-fields" data-show-when="subject=signalement" aria-live="polite">
         <legend>{% trans "Détails du signalement" %}</legend>
         <div class="form-row">
           {% include "partials/form_field.html" with field=form.report_product %}

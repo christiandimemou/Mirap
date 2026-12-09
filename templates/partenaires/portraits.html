@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Portraits de producteurs" %}{% endblock %}
+{% block meta_description %}{% trans "Découvrez les producteurs, coopératives et opérateurs partenaires de la MIRAP." %}{% endblock %}
+{% block content %}
+{% trans "Portraits de producteurs" as t %}{% trans "Ils font vivre les marchés MIRAP : producteurs, coopératives et opérateurs partenaires." as i %}{% trans "Espace partenaires" as p %}{% url 'partenaires:index' as pu %}
+{% include "partials/page_header.html" with title=t intro=i parent_label=p parent_url=pu %}
+<section class="section"><div class="container">
+  <div class="grid grid--3">
+    {% for pr in page_obj %}{% include "partials/portrait_card.html" %}{% empty %}<p class="empty">{% trans "Aucun portrait publié pour le moment." %}</p>{% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</div></section>
+{% endblock %}

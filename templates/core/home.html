@@ -157,7 +157,7 @@
         <a class="btn btn--primary" href="{% url 'partenaires:conditions' %}">{% trans "Devenir partenaire" %}</a>
       </div>
       <ul class="logo-strip">
-        {% for p in partners %}<li><img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy" height="44"></li>
+        {% for p in partners %}<li>{% include "partials/partner_logo.html" %}</li>
         {% empty %}{% for i in "1234" %}<li aria-hidden="true">{% trans "Logo" %}</li>{% endfor %}{% endfor %}
       </ul>
     </div>
