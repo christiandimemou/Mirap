@@ -1,19 +1,55 @@
 {% extends "admin/base.html" %}
-{% load static %}
+{% load i18n static mirap_tags %}
+{# ===== Cadre de l'administration MIRAP : en-tête, liens, pied de page (charte graphique) ===== #}
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
-{% block extrahead %}{{ block.super }}<link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png">{% endblock %}
-{% block extrastyle %}{{ block.super }}
-<style>
-  :root { --primary: #17602A; --secondary: #17602A; --header-bg: #17602A; --header-link-color: #fff; --breadcrumbs-bg: #2CA241;
-          --link-fg: #17602A; --link-hover-color: #2CA241; --button-bg: #17602A; --button-hover-bg: #2CA241;
-          --default-button-bg: #2CA241; --default-button-hover-bg: #17602A; --selected-row: #FEF6D3; }
-  #header { border-bottom: 4px solid #FBD53A; }
-  #branding h1 { display: flex; align-items: center; gap: 12px; }
-  #branding img { background: #fff; border-radius: 8px; padding: 3px 6px; height: 44px; width: auto; }
-</style>{% endblock %}
+
+{% block extrahead %}{{ block.super }}
+<link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png">
+<meta name="theme-color" content="#17602A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital@1&family=Poppins:wght@400;500;600;700&display=swap">
+{% endblock %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% asset 'css/admin.css' %}">{% endblock %}
+
 {% block branding %}
-<div id="site-name"><a href="{% url 'admin:index' %}" style="display:flex;align-items:center;gap:12px">
-  <img src="{% static 'img/logo-mirap.png' %}" alt="" height="44" style="background:#fff;border-radius:8px;padding:3px 6px">{{ site_header|default:_('Django administration') }}</a></div>
+<a class="mirap-brand" href="{% url 'admin:index' %}">
+  <span class="mirap-brand__logo"><img src="{% static 'img/logo-mirap.png' %}" alt="" width="64" height="38"></span>
+  <span class="mirap-brand__text">
+    <span id="site-name" class="mirap-brand__title">MIRAP</span>
+    <span class="mirap-brand__subtitle">{% trans "Administration du site" %}</span>
+  </span>
+</a>
 {% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
 {% endblock %}
+
+{% block welcome-msg %}
+  <span class="mirap-user">
+    <span class="mirap-user__avatar" aria-hidden="true">{% firstof user.first_name|first user.get_username|first %}</span>
+    <span class="mirap-user__name">{% firstof user.get_full_name user.get_username %}</span>
+  </span>
+{% endblock %}
+
+{% block userlinks %}
+  {% if site_url %}<a class="mirap-userlink" href="{{ site_url }}" target="_blank" rel="noopener">{% include "partials/icon.html" with name="external" %}{% trans "Voir le site" %}</a>{% endif %}
+  {% if perms.produits.view_sale %}<a class="mirap-userlink" href="{% url 'admin:produits_sale_stats' %}">{% include "partials/icon.html" with name="chart" %}{% trans "Stats" %}</a>{% endif %}
+  {% if user.has_usable_password %}<a class="mirap-userlink" href="{% url 'admin:password_change' %}">{% include "partials/icon.html" with name="key" %}{% translate 'Change password' %}</a>{% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="mirap-userlink">{% include "partials/icon.html" with name="logout" %}{% translate 'Log out' %}</button>
+  </form>
+  {% include "admin/color_theme_toggle.html" %}
+{% endblock %}
+
 {% block nav-global %}{% endblock %}
+
+{% block footer %}
+<div class="mirap-footer">
+  <span>© {% now "Y" %} MIRAP — {% trans "Mission de Régulation des Approvisionnements des Produits de Grande Consommation" %}</span>
+  <span class="mirap-footer__links">
+    {% if site_url %}<a href="{{ site_url }}" target="_blank" rel="noopener">{% trans "Site public" %}</a>{% endif %}
+    {% if user.is_authenticated and user.is_staff %}<a href="{% url 'admin:index' %}">{% trans "Tableau de bord" %}</a>{% endif %}
+  </span>
+</div>
+{% endblock %}

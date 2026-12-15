@@ -1,0 +1,16 @@
+{% extends "admin/login.html" %}
+{% load i18n static %}
+{# Page de connexion MIRAP : carte centrée sur fond vert profond, logo officiel, filet tricolore #}
+{% block bodyclass %}{{ block.super }} mirap-login{% endblock %}
+{% block branding %}
+<div class="mirap-login__brand">
+  <span class="mirap-login__logo"><img src="{% static 'img/logo-mirap-full.png' %}" alt="MIRAP" width="150" height="100"></span>
+  <h1 id="site-name">{% trans "Espace d’administration" %}</h1>
+  <p class="mirap-login__tagline">{% trans "Réservé aux agents habilités de la MIRAP" %}</p>
+</div>
+{% endblock %}
+{% block content %}
+{{ block.super }}
+<p class="mirap-login__help">{% trans "Mot de passe oublié ? Contactez l’administrateur technique du site." %}</p>
+{% endblock %}
+{% block footer %}<div class="mirap-login__footer"><a href="/">← {% trans "Retour au site public" %}</a></div>{% endblock %}

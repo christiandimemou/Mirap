@@ -1,13 +1,120 @@
 {% extends "admin/index.html" %}
-{% load i18n %}
-{% block content %}
-{% if perms.produits.view_sale %}
-<div class="module" style="margin-bottom:20px">
-  <table style="width:100%"><caption>{% trans "Pilotage" %}</caption>
-    <tr><th scope="row"><a href="{% url 'admin:produits_sale_stats' %}">{% trans "Statistiques des ventes" %}</a></th>
-        <td style="color:var(--body-quiet-color)">{% trans "Évolution des ventes, produits les plus vendus par semaine, mois et année" %}</td></tr>
-  </table>
+{% load i18n mirap_tags %}
+{# ===== Tableau de bord MIRAP : indicateurs, actions rapides, validations, activité, rubriques ===== #}
+{% block bodyclass %}{{ block.super }} mirap-dashboard{% endblock %}
+{% block coltype %}colM{% endblock %}
+
+{% block content_title %}
+<div class="dash-hello">
+  <div>
+    <p class="dash-hello__date">{{ dash_today|date:"l j F Y"|capfirst }}</p>
+    <h1>{% blocktrans with name=user.first_name|default:user.get_username %}Bonjour {{ name }}{% endblocktrans %}</h1>
+    <p class="dash-hello__intro">{% trans "Voici l’essentiel du site de la MIRAP aujourd’hui." %}</p>
+  </div>
+  {% if dash_stats_url %}<a class="dash-btn dash-btn--accent" href="{{ dash_stats_url }}">{% include "partials/icon.html" with name="chart" %}{% trans "Statistiques des ventes" %}</a>{% endif %}
 </div>
-{% endif %}
-{{ block.super }}
 {% endblock %}
+
+{% block content %}
+<div class="dash">
+
+  {# Alerte affichée sur le site #}
+  {% if dash_alert %}
+    <a class="dash-alert" href="{% url 'admin:core_alert_change' dash_alert.pk %}">
+      {% include "partials/icon.html" with name="alert" %}
+      <span><strong>{% trans "Alerte en ligne sur le site :" %}</strong> {{ dash_alert.message }}</span>
+      <span class="dash-alert__more">{% trans "Gérer" %} →</span>
+    </a>
+  {% endif %}
+
+  {# Indicateurs #}
+  <section class="dash-kpis" aria-label="{% trans 'Indicateurs' %}">
+    {% for c in dash_cards %}
+      {% if c.url %}<a class="dash-kpi dash-kpi--{{ c.tone }}" href="{{ c.url }}">{% else %}<div class="dash-kpi dash-kpi--{{ c.tone }}">{% endif %}
+        <span class="dash-kpi__icon" aria-hidden="true">{% include "partials/icon.html" with name=c.icon %}</span>
+        <span class="dash-kpi__body">
+          <span class="dash-kpi__label">{{ c.label }}</span>
+          <span class="dash-kpi__value" title="{% if c.money %}{{ c.value|fcfa }}{% endif %}">{% if c.money %}{{ c.value|compact }}<span class="dash-kpi__unit">FCFA</span>{% else %}{{ c.value }}{% endif %}</span>
+          <span class="dash-kpi__hint">{{ c.hint }}</span>
+        </span>
+      {% if c.url %}</a>{% else %}</div>{% endif %}
+    {% endfor %}
+  </section>
+
+  {# Actions rapides #}
+  {% if dash_actions %}
+  <section class="dash-section" aria-labelledby="dash-actions-title">
+    <h2 id="dash-actions-title" class="dash-title">{% trans "Actions rapides" %}</h2>
+    <div class="dash-actions">
+      {% for a in dash_actions %}
+        <a class="dash-action" href="{{ a.url }}">
+          <span class="dash-action__icon" aria-hidden="true">{% include "partials/icon.html" with name=a.icon %}</span>{{ a.label }}
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="dash-panels">
+    {# Contenus en attente de validation #}
+    <section class="dash-panel" id="a-valider" aria-labelledby="dash-pending-title">
+      <div class="dash-panel__head">
+        <h2 id="dash-pending-title" class="dash-title">{% trans "En attente de validation" %}</h2>
+        {% if dash_pending_total %}<span class="dash-count">{{ dash_pending_total }}</span>{% endif %}
+      </div>
+      {% if dash_pending %}
+        <ul class="dash-list">
+          {% for p in dash_pending %}
+            <li>
+              <a href="{{ p.url }}">
+                <span class="dash-list__main">{{ p.obj }}</span>
+                <span class="dash-list__meta">{{ p.type|capfirst }}{% if p.author %} · {{ p.author.get_full_name|default:p.author.get_username }}{% endif %} · {{ p.date|date:"d/m/Y H:i" }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="dash-empty">{% include "partials/icon.html" with name="check" %}{% trans "Aucun contenu en attente : tout est à jour." %}</p>
+      {% endif %}
+    </section>
+
+    {# Activité récente (journal des modifications) #}
+    <section class="dash-panel" aria-labelledby="dash-activity-title">
+      <div class="dash-panel__head">
+        <h2 id="dash-activity-title" class="dash-title">{% if dash_activity_all %}{% trans "Activité récente de l’équipe" %}{% else %}{% trans "Mes dernières actions" %}{% endif %}</h2>
+        {% if dash_activity_all and perms.admin.view_logentry %}<a class="dash-link" href="{% url 'admin:admin_logentry_changelist' %}">{% trans "Tout le journal" %} →</a>{% endif %}
+      </div>
+      {% if dash_activity %}
+        <ul class="dash-list dash-list--log">
+          {% for e in dash_activity %}
+            <li>
+              <span class="dash-log__flag dash-log__flag--{{ e.action_flag }}" aria-hidden="true"></span>
+              <span>
+                <span class="dash-list__main">{% if e.is_deletion or not e.get_admin_url %}{{ e.object_repr }}{% else %}<a href="{{ e.get_admin_url }}">{{ e.object_repr }}</a>{% endif %}</span>
+                <span class="dash-list__meta">
+                  {% if e.is_addition %}{% trans "Ajout" %}{% elif e.is_change %}{% trans "Modification" %}{% else %}{% trans "Suppression" %}{% endif %}
+                  · {% if e.content_type %}{{ e.content_type.name|capfirst }}{% endif %}
+                  {% if dash_activity_all %} · {{ e.user.get_full_name|default:e.user.get_username }}{% endif %}
+                  · {{ e.action_time|timesince }}
+                </span>
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="dash-empty">{% trans "Aucune activité pour le moment." %}</p>
+      {% endif %}
+    </section>
+  </div>
+
+  {# Rubriques #}
+  <section class="dash-section" aria-labelledby="dash-apps-title">
+    <h2 id="dash-apps-title" class="dash-title">{% trans "Rubriques" %}</h2>
+    <div class="dash-apps">
+      {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

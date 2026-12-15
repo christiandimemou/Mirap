@@ -21,7 +21,7 @@ CSRF_TRUSTED_ORIGINS = config("CSRF_TRUSTED_ORIGINS", default="", cast=Csv())
 # ---------------------------------------------------------------------------
 INSTALLED_APPS = [
     "modeltranslation",  # doit précéder django.contrib.admin (F02 bilinguisme)
-    "django.contrib.admin",
+    "core.admin_config.MirapAdminConfig",  # administration MIRAP (remplace django.contrib.admin)
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",

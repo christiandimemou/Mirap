@@ -8,9 +8,7 @@ from .admin_mixins import WorkflowAdminMixin
 from .models import FAQ, Alert, ContactMessage, GovernanceMember, KeyFigure, Mission, Office, Page, SiteSettings
 from .notifications import notify_validators
 
-admin.site.site_header = _("Administration MIRAP")
-admin.site.site_title = _("MIRAP Admin")
-admin.site.index_title = _("Gestion du site institutionnel")
+# Titres, menu et tableau de bord : voir core/admin_site.py (MirapAdminSite)
 
 
 @admin.register(SiteSettings)

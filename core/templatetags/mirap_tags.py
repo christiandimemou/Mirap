@@ -112,3 +112,14 @@ def asset(path):
         if found:
             url += f"?v={int(os.path.getmtime(found))}"
     return url
+
+
+@register.filter
+def compact(value):
+    """Nombre compact pour les tuiles : 1 284 · 33,6 M · 1,2 Md."""
+    from core.key_figures import format_number
+
+    try:
+        return format_number(float(value), "")
+    except (TypeError, ValueError):
+        return value
